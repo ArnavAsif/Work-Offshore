@@ -1,0 +1,4100 @@
+{% comment %}
+  ============================================================
+  PREMIUM OFFSHORE CAREER TRAINING - PRODUCT PAGE SECTION
+  File: sections/product-offshore-training.liquid
+  Version: 2.0 Premium
+  ============================================================
+{% endcomment %}
+
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign product_image = product.featured_image %}
+
+<style>
+  /* ============================================================
+     CSS CUSTOM PROPERTIES & RESET
+  ============================================================ */
+  :root {
+    --navy: #061A36;
+    --navy-mid: #0A2347;
+    --navy-light: #0D2D5A;
+    --gold: #D4A437;
+    --gold-light: #E8C060;
+    --gold-dark: #B8892A;
+    --white: #FFFFFF;
+    --gray-100: #F8F9FA;
+    --gray-200: #E9ECEF;
+    --gray-400: #9CA3AF;
+    --gray-600: #6B7280;
+    --success: #22C55E;
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --shadow-gold: 0 4px 24px rgba(212, 164, 55, 0.15);
+    --shadow-navy: 0 8px 40px rgba(6, 26, 54, 0.4);
+    --border-radius: 12px;
+    --border-radius-lg: 20px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .offshore-product-page {
+    font-family: var(--font-primary);
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  .offshore-product-page *,
+  .offshore-product-page *::before,
+  .offshore-product-page *::after {
+    box-sizing: border-box;
+  }
+
+  /* ============================================================
+     TYPOGRAPHY
+  ============================================================ */
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 164, 55, 0.12);
+    border: 1px solid rgba(212, 164, 55, 0.3);
+    color: var(--gold);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .section-headline {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .section-headline .gold-text {
+    color: var(--gold);
+    position: relative;
+  }
+
+  .section-subheading {
+    font-size: clamp(16px, 2vw, 18px);
+    color: var(--gray-400);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto 48px;
+  }
+
+  .section-center {
+    text-align: center;
+  }
+
+  /* ============================================================
+     LAYOUT UTILITIES
+  ============================================================ */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .section-padding {
+    padding: 96px 0;
+  }
+
+  .section-padding-sm {
+    padding: 64px 0;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  /* ============================================================
+     SECTION 1: PRODUCT HERO
+  ============================================================ */
+  .product-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy) 100%);
+    padding: 80px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(212, 164, 55, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(13, 45, 90, 0.8) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .product-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 164, 55, 0.4), transparent);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Hero Left */
+  .hero-left {
+    padding-top: 16px;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .badge-bestseller {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--navy);
+  }
+
+  .badge-new {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #4ade80;
+  }
+
+  .hero-title {
+    font-size: clamp(28px, 4.5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: var(--gray-400);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    max-width: 500px;
+  }
+
+  /* Star Rating */
+  .hero-rating {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stars-row {
+    display: flex;
+    gap: 3px;
+  }
+
+  .star-icon {
+    color: var(--gold);
+    font-size: 18px;
+  }
+
+  .rating-score {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+  }
+
+  .rating-count {
+    font-size: 14px;
+    color: var(--gray-400);
+  }
+
+  .rating-divider {
+    color: rgba(255,255,255,0.2);
+  }
+
+  .students-count {
+    font-size: 14px;
+    color: var(--gray-400);
+  }
+
+  .students-count strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* Key Benefits */
+  .hero-benefits {
+    list-style: none;
+    margin-bottom: 36px;
+  }
+
+  .hero-benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .hero-benefit-item:last-child {
+    border-bottom: none;
+  }
+
+  .benefit-icon-wrap {
+    width: 32px;
+    height: 32px;
+    background: rgba(212, 164, 55, 0.1);
+    border: 1px solid rgba(212, 164, 55, 0.25);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .benefit-icon-wrap svg {
+    width: 16px;
+    height: 16px;
+    color: var(--gold);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .benefit-text strong {
+    display: block;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .benefit-text span {
+    font-size: 13px;
+    color: var(--gray-400);
+  }
+
+  /* Hero Right - Gallery */
+  .hero-right {
+    position: sticky;
+    top: 24px;
+  }
+
+  .product-gallery {
+    position: relative;
+  }
+
+  .gallery-main {
+    position: relative;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    background: var(--navy-light);
+    aspect-ratio: 4/3;
+    margin-bottom: 16px;
+    border: 1px solid rgba(212, 164, 55, 0.15);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,164,55,0.1);
+  }
+
+  .gallery-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease;
+    display: block;
+  }
+
+  .gallery-badge-overlay {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+  }
+
+  .discount-badge {
+    background: linear-gradient(135deg, #EF4444, #DC2626);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+  }
+
+  .gallery-thumbnails {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 2px;
+  }
+
+  .gallery-thumbnails::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-thumb {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition);
+    background: var(--navy-light);
+  }
+
+  .gallery-thumb:hover,
+  .gallery-thumb.active {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 164, 55, 0.2);
+  }
+
+  .gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Purchase Card */
+  .purchase-card {
+    background: rgba(13, 45, 90, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 164, 55, 0.2);
+    border-radius: var(--border-radius-lg);
+    padding: 28px;
+    margin-top: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-navy), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .purchase-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold));
+  }
+
+  .price-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .price-current {
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .price-compare {
+    font-size: 22px;
+    color: var(--gray-400);
+    text-decoration: line-through;
+    font-weight: 500;
+  }
+
+  .price-save-tag {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #4ade80;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .price-disclaimer {
+    font-size: 13px;
+    color: var(--gray-400);
+    margin-bottom: 24px;
+  }
+
+  /* Variant Picker */
+  .variant-section {
+    margin-bottom: 20px;
+  }
+
+  .variant-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .variant-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .variant-btn {
+    padding: 8px 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-primary);
+  }
+
+  .variant-btn:hover,
+  .variant-btn.selected {
+    border-color: var(--gold);
+    background: rgba(212, 164, 55, 0.1);
+    color: var(--gold);
+  }
+
+  /* CTA Buttons */
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 18px 28px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--navy);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    font-family: var(--font-primary);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(212, 164, 55, 0.3);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(212, 164, 55, 0.45);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px 28px;
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    font-family: var(--font-primary);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212, 164, 55, 0.06);
+    transform: translateY(-1px);
+  }
+
+  /* Trust Badges */
+  .trust-badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .trust-badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    text-align: center;
+    transition: var(--transition);
+  }
+
+  .trust-badge-item:hover {
+    background: rgba(212, 164, 55, 0.06);
+    border-color: rgba(212, 164, 55, 0.15);
+  }
+
+  .trust-badge-icon {
+    font-size: 20px;
+  }
+
+  .trust-badge-item span {
+    font-size: 11px;
+    color: var(--gray-400);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+  }
+
+  /* ============================================================
+     SECTION 2: WHAT YOU'LL LEARN
+  ============================================================ */
+  .learning-section {
+    background: var(--navy-mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .learning-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 164, 55, 0.3), transparent);
+  }
+
+  .learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .learning-card {
+    background: rgba(6, 26, 54, 0.6);
+    border: 1px solid rgba(212, 164, 55, 0.12);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .learning-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(212, 164, 55, 0.03) 0%, transparent 60%);
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .learning-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 164, 55, 0.35);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(212,164,55,0.15);
+  }
+
+  .learning-card:hover::before {
+    opacity: 1;
+  }
+
+  .learning-check {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+
+  .learning-check svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--navy);
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .learning-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .learning-card p {
+    font-size: 13px;
+    color: var(--gray-400);
+    line-height: 1.6;
+  }
+
+  /* ============================================================
+     SECTION 3: COURSE OVERVIEW
+  ============================================================ */
+  .overview-section {
+    background: var(--navy);
+    position: relative;
+  }
+
+  .overview-content h3 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .overview-content p {
+    font-size: 15px;
+    color: var(--gray-400);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .overview-highlights {
+    margin-top: 32px;
+  }
+
+  .overview-highlight-item {
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .overview-highlight-item:last-child {
+    border-bottom: none;
+  }
+
+  .highlight-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(212, 164, 55, 0.1);
+    border: 1px solid rgba(212, 164, 55, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+
+  .highlight-text h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .highlight-text p {
+    font-size: 14px;
+    color: var(--gray-400);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .overview-image-wrap {
+    position: relative;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .overview-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .overview-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(6,26,54,0.4) 0%, rgba(13,45,90,0.2) 100%);
+  }
+
+  .overview-image-stat {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: rgba(6, 26, 54, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 164, 55, 0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+
+  .overview-image-stat strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -0.03em;
+  }
+
+  .overview-image-stat span {
+    font-size: 13px;
+    color: var(--gray-400);
+  }
+
+  /* ============================================================
+     SECTION 4: WHO IS THIS FOR
+  ============================================================ */
+  .audience-section {
+    background: var(--navy-mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .audience-section::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212, 164, 55, 0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .audience-card {
+    background: rgba(6, 26, 54, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .audience-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+  }
+
+  .audience-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212, 164, 55, 0.25);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4), var(--shadow-gold);
+  }
+
+  .audience-card:hover::after {
+    transform: scaleX(1);
+  }
+
+  .audience-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, rgba(212, 164, 55, 0.12), rgba(212, 164, 55, 0.06));
+    border: 1px solid rgba(212, 164, 55, 0.2);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+    transition: var(--transition);
+  }
+
+  .audience-card:hover .audience-icon {
+    background: linear-gradient(135deg, rgba(212, 164, 55, 0.2), rgba(212, 164, 55, 0.1));
+    transform: scale(1.05);
+  }
+
+  .audience-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .audience-card p {
+    font-size: 14px;
+    color: var(--gray-400);
+    line-height: 1.7;
+  }
+
+  /* ============================================================
+     SECTION 5: WHAT'S INCLUDED
+  ============================================================ */
+  .included-section {
+    background: var(--navy);
+    position: relative;
+  }
+
+  .included-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .included-card {
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy-light));
+    border: 1px solid rgba(212, 164, 55, 0.15);
+    border-radius: var(--border-radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .included-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 164, 55, 0.5), transparent);
+  }
+
+  .included-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    border-color: rgba(212, 164, 55, 0.35);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--shadow-gold);
+  }
+
+  .included-icon-wrap {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(212, 164, 55, 0.15), rgba(212, 164, 55, 0.05));
+    border: 1px solid rgba(212, 164, 55, 0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 36px;
+    transition: var(--transition);
+    animation: pulseGold 3s infinite;
+  }
+
+  .included-card:hover .included-icon-wrap {
+    background: linear-gradient(135deg, rgba(212, 164, 55, 0.25), rgba(212, 164, 55, 0.1));
+    animation: none;
+    transform: rotate(5deg) scale(1.1);
+  }
+
+  @keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212, 164, 55, 0.2); }
+    50% { box-shadow: 0 0 0 12px rgba(212, 164, 55, 0); }
+  }
+
+  .included-card h4 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .included-card p {
+    font-size: 14px;
+    color: var(--gray-400);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .included-tag {
+    display: inline-block;
+    background: rgba(212, 164, 55, 0.1);
+    border: 1px solid rgba(212, 164, 55, 0.25);
+    color: var(--gold);
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ============================================================
+     SECTION 6: CURRICULUM ACCORDION
+  ============================================================ */
+  .curriculum-section {
+    background: var(--navy-mid);
+    position: relative;
+  }
+
+  .curriculum-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 40px;
+  }
+
+  .curriculum-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .curriculum-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--gray-400);
+  }
+
+  .curriculum-stat svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .accordion-item {
+    background: rgba(6, 26, 54, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .accordion-item.active {
+    border-color: rgba(212, 164, 55, 0.25);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+  }
+
+  .accordion-trigger {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 20px 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition);
+    font-family: var(--font-primary);
+  }
+
+  .accordion-trigger:hover {
+    background: rgba(212, 164, 55, 0.04);
+  }
+
+  .module-number {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+
+  .module-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .module-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .module-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .module-meta-item {
+    font-size: 13px;
+    color: var(--gray-400);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .accordion-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+
+  .accordion-arrow svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--gray-400);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.3s ease;
+  }
+
+  .accordion-item.active .accordion-arrow {
+    transform: rotate(180deg);
+    background: rgba(212, 164, 55, 0.1);
+  }
+
+  .accordion-item.active .accordion-arrow svg {
+    stroke: var(--gold);
+  }
+
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .accordion-item.active .accordion-content {
+    max-height: 500px;
+  }
+
+  .accordion-body {
+    padding: 0 24px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 16px;
+  }
+
+  .lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lesson-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--gray-400);
+    transition: var(--transition);
+  }
+
+  .lesson-item:hover {
+    background: rgba(212, 164, 55, 0.04);
+    color: var(--white);
+  }
+
+  .lesson-item-icon {
+    width: 28px;
+    height: 28px;
+    background: rgba(212, 164, 55, 0.1);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .lesson-duration {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--gray-600);
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
+     SECTION 7: BEFORE & AFTER
+  ============================================================ */
+  .comparison-section {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .comparison-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1px;
+    height: 80%;
+    background: linear-gradient(180deg, transparent, rgba(212, 164, 55, 0.3), transparent);
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .comparison-col {
+    background: rgba(6, 26, 54, 0.5);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--border-radius-lg);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .comparison-col.before-col {
+    border-color: rgba(239, 68, 68, 0.2);
+  }
+
+  .comparison-col.before-col::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #EF4444, #DC2626);
+  }
+
+  .comparison-col.after-col {
+    border-color: rgba(34, 197, 94, 0.2);
+  }
+
+  .comparison-col.after-col::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #22C55E, #16A34A);
+  }
+
+  .comparison-col-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .comparison-col-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .before-col .comparison-col-icon {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+  }
+
+  .after-col .comparison-col-icon {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+  }
+
+  .comparison-col-header h3 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .before-col .comparison-col-header h3 {
+    color: #F87171;
+  }
+
+  .after-col .comparison-col-header h3 {
+    color: #4ade80;
+  }
+
+  .comparison-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .comparison-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    transition: var(--transition);
+  }
+
+  .before-col .comparison-item {
+    background: rgba(239, 68, 68, 0.05);
+    border: 1px solid rgba(239, 68, 68, 0.1);
+    color: #FCA5A5;
+  }
+
+  .before-col .comparison-item:hover {
+    background: rgba(239, 68, 68, 0.08);
+  }
+
+  .after-col .comparison-item {
+    background: rgba(34, 197, 94, 0.05);
+    border: 1px solid rgba(34, 197, 94, 0.1);
+    color: #86EFAC;
+  }
+
+  .after-col .comparison-item:hover {
+    background: rgba(34, 197, 94, 0.08);
+  }
+
+  .comparison-item-symbol {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ============================================================
+     SECTION 8: TESTIMONIALS
+  ============================================================ */
+  .testimonials-section {
+    background: var(--navy-mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonials-section::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 40px;
+    font-size: 300px;
+    color: rgba(212, 164, 55, 0.04);
+    font-family: Georgia, serif;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .testimonials-slider-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonials-track {
+    display: flex;
+    gap: 24px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .testimonial-card {
+    flex-shrink: 0;
+    width: calc(33.333% - 16px);
+    background: rgba(6, 26, 54, 0.8);
+    border: 1px solid rgba(212, 164, 55, 0.12);
+    border-radius: var(--border-radius-lg);
+    padding: 32px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 164, 55, 0.4), transparent);
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 164, 55, 0.25);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3), var(--shadow-gold);
+  }
+
+  .testimonial-rating {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    color: var(--gray-200);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .testimonial-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(212, 164, 55, 0.3);
+  }
+
+  .testimonial-avatar-placeholder {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    border: 2px solid rgba(212, 164, 55, 0.3);
+    flex-shrink: 0;
+  }
+
+  .testimonial-info h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .testimonial-meta {
+    font-size: 13px;
+    color: var(--gray-400);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .testimonial-meta span {
+    color: var(--gold);
+  }
+
+  .slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .slider-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .slider-btn:hover {
+    background: rgba(212, 164, 55, 0.1);
+    border-color: rgba(212, 164, 55, 0.3);
+  }
+
+  .slider-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--white);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .slider-dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .slider-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+  }
+
+  .slider-dot.active {
+    background: var(--gold);
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  /* ============================================================
+     SECTION 9: TRUST & AUTHORITY
+  ============================================================ */
+  .stats-section {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(212, 164, 55, 0.05) 0%, transparent 70%);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-card {
+    background: rgba(6, 26, 54, 0.6);
+    border: 1px solid rgba(212, 164, 55, 0.15);
+    border-radius: var(--border-radius-lg);
+    padding: 36px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  }
+
+  .stat-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 164, 55, 0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3), var(--shadow-gold);
+  }
+
+  .stat-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .stat-number {
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--gray-400);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* ============================================================
+     SECTION 10: FAQ
+  ============================================================ */
+  .faq-section {
+    background: var(--navy-mid);
+    position: relative;
+  }
+
+  .faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: rgba(6, 26, 54, 0.6);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .faq-item.open {
+    border-color: rgba(212, 164, 55, 0.25);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+  }
+
+  .faq-trigger {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 20px 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-primary);
+    transition: var(--transition);
+  }
+
+  .faq-trigger:hover {
+    background: rgba(212, 164, 55, 0.03);
+  }
+
+  .faq-q-icon {
+    width: 32px;
+    height: 32px;
+    background: rgba(212, 164, 55, 0.1);
+    border: 1px solid rgba(212, 164, 55, 0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    flex-shrink: 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+  }
+
+  .faq-question {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .faq-chevron {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+
+  .faq-chevron svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--gray-400);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.3s ease;
+  }
+
+  .faq-item.open .faq-chevron {
+    transform: rotate(180deg);
+    background: rgba(212, 164, 55, 0.1);
+  }
+
+  .faq-item.open .faq-chevron svg {
+    stroke: var(--gold);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+  }
+
+  .faq-answer-body {
+    padding: 0 24px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 16px;
+    padding-left: 72px;
+  }
+
+  .faq-answer-body p {
+    font-size: 15px;
+    color: var(--gray-400);
+    line-height: 1.8;
+  }
+
+  /* ============================================================
+     SECTION 11: FINAL CTA
+  ============================================================ */
+  .final-cta-section {
+    background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 50%, var(--navy-mid) 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 120px 0;
+  }
+
+  .final-cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 10% 50%, rgba(212, 164, 55, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 50%, rgba(13, 45, 90, 0.9) 0%, transparent 50%);
+  }
+
+  .final-cta-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 164, 55, 0.5), transparent);
+  }
+
+  .final-cta-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .final-cta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 164, 55, 0.12);
+    border: 1px solid rgba(212, 164, 55, 0.35);
+    color: var(--gold);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .final-cta-headline {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  .final-cta-headline .gold-highlight {
+    color: var(--gold);
+    display: block;
+  }
+
+  .final-cta-subtext {
+    font-size: 18px;
+    color: var(--gray-400);
+    line-height: 1.7;
+    margin-bottom: 48px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .final-cta-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .final-benefit-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(6, 26, 54, 0.6);
+    border: 1px solid rgba(212, 164, 55, 0.2);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .final-benefit-tag .check {
+    color: var(--gold);
+    font-size: 15px;
+  }
+
+  .final-cta-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .final-price {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .final-price-compare {
+    font-size: 28px;
+    color: var(--gray-600);
+    text-decoration: line-through;
+    font-weight: 500;
+  }
+
+  .final-price-save {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #4ade80;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .final-cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-final-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 48px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--navy);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    font-family: var(--font-primary);
+    box-shadow: 0 8px 40px rgba(212, 164, 55, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-final-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .btn-final-primary:hover::before {
+    left: 100%;
+  }
+
+  .btn-final-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 16px 56px rgba(212, 164, 55, 0.5);
+  }
+
+  .btn-final-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 36px;
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    font-family: var(--font-primary);
+  }
+
+  .btn-final-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212, 164, 55, 0.05);
+  }
+
+  .final-guarantee {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--gray-400);
+  }
+
+  .final-guarantee .shield {
+    font-size: 20px;
+  }
+
+  /* ============================================================
+     MOBILE STICKY BAR
+  ============================================================ */
+  .mobile-sticky-bar {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(6, 26, 54, 0.97);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(212, 164, 55, 0.25);
+    padding: 12px 20px;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.5);
+  }
+
+  .mobile-sticky-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mobile-sticky-price {
+    flex: 1;
+  }
+
+  .mobile-sticky-price .current {
+    display: block;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  .mobile-sticky-price .compare {
+    font-size: 13px;
+    color: var(--gray-400);
+    text-decoration: line-through;
+  }
+
+  .mobile-sticky-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--navy);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+
+  .mobile-sticky-btn:hover {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  }
+
+  /* ============================================================
+     SECTION DIVIDERS
+  ============================================================ */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 164, 55, 0.2), transparent);
+  }
+
+  /* ============================================================
+     RESPONSIVE: TABLET (768px - 1024px)
+  ============================================================ */
+  @media (max-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .hero-right {
+      position: static;
+    }
+
+    .learning-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .audience-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .included-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .testimonial-card {
+      width: calc(50% - 12px);
+    }
+
+    .grid-2 {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .comparison-grid {
+      gap: 24px;
+    }
+
+    .curriculum-header {
+      grid-template-columns: 1fr;
+    }
+
+    .section-padding {
+      padding: 72px 0;
+    }
+  }
+
+  /* ============================================================
+     RESPONSIVE: MOBILE (max 768px)
+  ============================================================ */
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 16px;
+    }
+
+    .product-hero {
+      padding: 56px 0 80px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .hero-right {
+      position: static;
+    }
+
+    .purchase-card {
+      margin-bottom: 80px;
+    }
+
+    .mobile-sticky-bar {
+      display: block;
+    }
+
+    .learning-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .audience-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .included-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .comparison-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      width: calc(100vw - 60px);
+    }
+
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .grid-3 {
+      grid-template-columns: 1fr;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .trust-badges {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .section-padding {
+      padding: 56px 0;
+    }
+
+    .section-padding-sm {
+      padding: 40px 0;
+    }
+
+    .comparison-col {
+      padding: 28px 20px;
+    }
+
+    .final-cta-section {
+      padding: 80px 0;
+    }
+
+    .btn-final-primary {
+      padding: 18px 32px;
+      font-size: 16px;
+    }
+
+    .final-cta-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .final-price {
+      font-size: 40px;
+    }
+
+    .faq-answer-body {
+      padding-left: 24px;
+    }
+
+    .curriculum-stats {
+      gap: 12px;
+    }
+
+    .price-current {
+      font-size: 32px;
+    }
+
+    .section-divider {
+      display: none;
+    }
+
+    .comparison-section::before {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-badges {
+      gap: 6px;
+    }
+
+    .trust-badges {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+    }
+
+    .module-title {
+      font-size: 14px;
+    }
+
+    .accordion-trigger {
+      padding: 16px;
+    }
+
+    .accordion-body {
+      padding: 16px;
+    }
+  }
+
+  /* ============================================================
+     ANIMATIONS
+  ============================================================ */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .animate-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .animate-fade-up.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .animate-delay-1 { transition-delay: 0.1s; }
+  .animate-delay-2 { transition-delay: 0.2s; }
+  .animate-delay-3 { transition-delay: 0.3s; }
+  .animate-delay-4 { transition-delay: 0.4s; }
+
+  /* Gold shimmer on stat numbers */
+  .stat-number {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    animation: fadeIn 2s ease 1s both;
+  }
+
+  .scroll-indicator svg {
+    width: 24px;
+    height: 24px;
+    stroke: rgba(212, 164, 55, 0.4);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: bounceDown 2s ease infinite;
+  }
+
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+</style>
+
+<div class="offshore-product-page" id="offshore-product-page">
+
+  <!-- ============================================================
+       SECTION 1: PRODUCT HERO
+  ============================================================ -->
+  <section class="product-hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Hero Left: Product Info -->
+        <div class="hero-left">
+
+          <div class="hero-badges">
+            {% if section.settings.show_bestseller_badge %}
+              <span class="hero-badge badge-bestseller">
+                🏆 {{ section.settings.bestseller_text | default: 'Bestseller' }}
+              </span>
+            {% endif %}
+            {% if section.settings.show_new_badge %}
+              <span class="hero-badge badge-new">
+                ✦ {{ section.settings.new_badge_text | default: 'Updated 2024' }}
+              </span>
+            {% endif %}
+          </div>
+
+          <h1 class="hero-title">
+            {{ section.settings.hero_title | default: product.title }}
+            {% if section.settings.hero_title_highlight %}
+              <span>{{ section.settings.hero_title_highlight }}</span>
+            {% endif %}
+          </h1>
+
+          <p class="hero-subtitle">
+            {{ section.settings.hero_subtitle | default: 'The complete offshore career training system used by thousands of industry professionals worldwide.' }}
+          </p>
+
+          <!-- Star Rating -->
+          <div class="hero-rating">
+            <div class="stars-row">
+              {% assign rating = section.settings.product_rating | default: 5 %}
+              {% for i in (1..5) %}
+                <span class="star-icon">{% if i <= rating %}★{% else %}☆{% endif %}</span>
+              {% endfor %}
+            </div>
+            <span class="rating-score">{{ section.settings.rating_score | default: '4.9' }}</span>
+            <span class="rating-divider">|</span>
+            <span class="rating-count">{{ section.settings.rating_count | default: '(2,847 reviews)' }}</span>
+            <span class="rating-divider">|</span>
+            <span class="students-count">
+              <strong>{{ section.settings.students_count | default: '12,400+' }}</strong> students enrolled
+            </span>
+          </div>
+
+          <!-- Key Benefits -->
+          <ul class="hero-benefits">
+            {% for block in section.blocks %}
+              {% if block.type == 'hero_benefit' %}
+                <li class="hero-benefit-item">
+                  <div class="benefit-icon-wrap">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="benefit-text">
+                    <strong>{{ block.settings.benefit_title }}</strong>
+                    <span>{{ block.settings.benefit_desc }}</span>
+                  </div>
+                </li>
+              {% endif %}
+            {% else %}
+              <li class="hero-benefit-item">
+                <div class="benefit-icon-wrap">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="benefit-text">
+                  <strong>Industry-Recognised Training</strong>
+                  <span>Content built by offshore veterans with 20+ years of experience</span>
+                </div>
+              </li>
+              <li class="hero-benefit-item">
+                <div class="benefit-icon-wrap">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="benefit-text">
+                  <strong>Step-by-Step Career Roadmap</strong>
+                  <span>From zero to offshore-ready in a structured learning path</span>
+                </div>
+              </li>
+              <li class="hero-benefit-item">
+                <div class="benefit-icon-wrap">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="benefit-text">
+                  <strong>Professional CV & Interview Kit</strong>
+                  <span>Proven templates used by successful offshore workers</span>
+                </div>
+              </li>
+              <li class="hero-benefit-item">
+                <div class="benefit-icon-wrap">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="benefit-text">
+                  <strong>Lifetime Access & Free Updates</strong>
+                  <span>Access all future content additions at no extra cost</span>
+                </div>
+              </li>
+              <li class="hero-benefit-item">
+                <div class="benefit-icon-wrap">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="benefit-text">
+                  <strong>Direct Community Support</strong>
+                  <span>Private group access with mentors and fellow learners</span>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+
+        </div>
+
+        <!-- Hero Right: Gallery & Purchase -->
+        <div class="hero-right">
+
+          <!-- Product Gallery -->
+          <div class="product-gallery">
+            <div class="gallery-main" id="galleryMain">
+              {% if product.featured_image %}
+                <img
+                  src="{{ product.featured_image | img_url: '800x600', crop: 'center' }}"
+                  alt="{{ product.featured_image.alt | escape }}"
+                  class="gallery-main-img"
+                  id="mainGalleryImg"
+                  loading="eager"
+                  width="800"
+                  height="600"
+                >
+              {% else %}
+                <img
+                  src="{{ section.settings.hero_image | img_url: '800x600', crop: 'center' }}"
+                  alt="{{ product.title | escape }}"
+                  class="gallery-main-img"
+                  id="mainGalleryImg"
+                  loading="eager"
+                  width="800"
+                  height="600"
+                >
+              {% endif %}
+
+              <!-- Discount Badge -->
+              {% assign compare_price = current_variant.compare_at_price %}
+              {% assign sale_price = current_variant.price %}
+              {% if compare_price > sale_price %}
+                {% assign discount_amount = compare_price | minus: sale_price %}
+                {% assign discount_percent = discount_amount | times: 100 | divided_by: compare_price %}
+                <div class="gallery-badge-overlay">
+                  <span class="discount-badge">-{{ discount_percent }}% OFF</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Thumbnails -->
+            {% if product.images.size > 1 %}
+              <div class="gallery-thumbnails">
+                {% for image in product.images limit: 6 %}
+                  <div class="gallery-thumb {% if forloop.first %}active{% endif %}" 
+                       data-src="{{ image | img_url: '800x600', crop: 'center' }}"
+                       data-alt="{{ image.alt | escape }}"
+                       onclick="switchGalleryImage(this)">
+                    <img
+                      src="{{ image | img_url: '150x150', crop: 'center' }}"
+                      alt="{{ image.alt | escape }}"
+                      loading="lazy"
+                      width="72"
+                      height="72"
+                    >
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Purchase Card -->
+          <div class="purchase-card" id="purchaseCard">
+
+            <!-- Price -->
+            <div class="price-row">
+              <span class="price-current">{{ current_variant.price | money }}</span>
+              {% if current_variant.compare_at_price > current_variant.price %}
+                <span class="price-compare">{{ current_variant.compare_at_price | money }}</span>
+                <span class="price-save-tag">Save {{ discount_percent | default: '40' }}%</span>
+              {% endif %}
+            </div>
+            <p class="price-disclaimer">💳 One-time payment. Lifetime access. No subscriptions.</p>
+
+            <!-- Variant Picker -->
+            {% unless product.has_only_default_variant %}
+              {% for option in product.options_with_values %}
+                <div class="variant-section">
+                  <span class="variant-label">{{ option.name }}</span>
+                  <div class="variant-options">
+                    {% for value in option.values %}
+                      <button class="variant-btn {% if forloop.first %}selected{% endif %}"
+                              data-option="{{ option.name }}"
+                              data-value="{{ value }}"
+                              onclick="selectVariant(this)">
+                        {{ value }}
+                      </button>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endfor %}
+            {% endunless %}
+
+            <!-- CTA Buttons -->
+            <div class="cta-buttons">
+              {% form 'product', product %}
+                <input type="hidden" name="id" value="{{ current_variant.id }}" id="variantInput">
+
+                <button type="submit" name="add" class="btn-primary">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 01-8 0"></path>
+                  </svg>
+                  Add to Cart
+                </button>
+              {% endform %}
+
+              {% if additional_checkout_buttons %}
+                <div class="dynamic-checkout">
+                  {{ form | payment_button }}
+                </div>
+              {% endif %}
+
+              <a href="/checkout?id={{ current_variant.id }}&quantity=1" class="btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                Buy Now — Instant Access
+              </a>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="trust-badges">
+              <div class="trust-badge-item">
+                <span class="trust-badge-icon">🔒</span>
+                <span>Secure Payment</span>
+              </div>
+              <div class="trust-badge-item">
+                <span class="trust-badge-icon">⚡</span>
+                <span>Instant Access</span>
+              </div>
+              <div class="trust-badge-item">
+                <span class="trust-badge-icon">🔄</span>
+                <span>30-Day Guarantee</span>
+              </div>
+            </div>
+
+          </div><!-- /purchase-card -->
+
+        </div><!-- /hero-right -->
+
+      </div><!-- /hero-grid -->
+
+      <div class="scroll-indicator">
+        <svg viewBox="0 0 24 24">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+
+    </div><!-- /container -->
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       SECTION 2: WHAT YOU WILL LEARN
+  ============================================================ -->
+  <section class="learning-section section-padding">
+    <div class="container">
+
+      <div class="section-center">
+        <span class="section-tag">📚 Learning Outcomes</span>
+        <h2 class="section-headline">
+          What You Will <span class="gold-text">Learn & Master</span>
+        </h2>
+        <p class="section-subheading">
+          Every module is designed to give you real, practical skills that offshore employers look for when hiring.
+        </p>
+      </div>
+
+      <div class="learning-grid">
+
+        {% for block in section.blocks %}
+          {% if block.type == 'learning_outcome' %}
+            <div class="learning-card animate-fade-up animate-delay-{{ forloop.index | modulo: 4 | plus: 1 }}">
+              <div class="learning-check">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <h4>{{ block.settings.outcome_title }}</h4>
+              <p>{{ block.settings.outcome_desc }}</p>
+            </div>
+          {% endif %}
+        {% else %}
+          {% assign default_outcomes = 'Understand the offshore oil & gas industry structure and key roles,Build a professional offshore CV that gets interviews,Master offshore interview techniques and competency questions,Navigate BOSIET, OPITO and safety certifications with confidence,Learn how to find and apply for offshore vacancies effectively,Understand offshore rotations, pay structures and contract types,Develop industry contacts and grow your professional network,Decode offshore job boards and recruitment agency processes,Write compelling cover letters tailored to offshore employers,Build confidence for your first day offshore and beyond,Understand HSE protocols and offshore safety culture,Plan your long-term offshore career advancement strategy' | split: ',' %}
+          {% assign default_descs = 'Get a clear picture of the industry from upstream exploration to downstream production,Stand out from hundreds of applicants with a CV that shows offshore readiness,Walk into any offshore interview with rehearsed answers and proven frameworks,Know exactly which certifications to get and in what order to save time and money,Access hidden job markets and direct recruitment pathways used by insiders,Make informed decisions about rotations and negotiate better contracts from day one,Build a personal brand that attracts offshore opportunities on LinkedIn and beyond,Know which platforms work best and how to deal with agencies like a professional,Learn the art of targeted cover letters that bypass automated screening,Arrive offshore prepared mentally and physically for the unique environment,Understand your legal obligations and how to stay safe in high-risk environments,Map out your promotion path from roustabout to senior roles with clear milestones' | split: ',' %}
+
+          {% for outcome in default_outcomes %}
+            <div class="learning-card animate-fade-up animate-delay-{{ forloop.index | modulo: 4 | plus: 1 }}">
+              <div class="learning-check">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <h4>{{ outcome | strip }}</h4>
+              <p>{{ default_descs[forloop.index0] | strip }}</p>
+            </div>
+          {% endfor %}
+        {% endfor %}
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       SECTION 3: COURSE / PRODUCT OVERVIEW
+  ============================================================ -->
+  <section class="overview-section section-padding">
+    <div class="container">
+      <div class="grid-2">
+
+        <!-- Left: Description -->
+        <div class="overview-content">
+          <span class="section-tag">🎯 Course Overview</span>
+          <h2 class="section-headline" style="text-align:left; max-width: 100%;">
+            {{ section.settings.overview_title | default: 'Your Complete Offshore Career Blueprint' }}
+          </h2>
+
+          <p>{{ section.settings.overview_desc_1 | default: 'The offshore oil, gas, and energy industry offers some of the highest-paying careers available to skilled workers worldwide. But breaking in without the right knowledge, CV, and connections can feel impossible. This training changes that.' }}</p>
+
+          <p>{{ section.settings.overview_desc_2 | default: "Built by professionals with decades of firsthand offshore experience, this course gives you the insider knowledge that recruiters and hiring managers look for. Whether you're starting from scratch or looking to accelerate an existing offshore career, this is the most comprehensive resource available." }}</p>
+
+          <div class="overview-highlights">
+
+            <div class="overview-highlight-item">
+              <div class="highlight-icon">🌍</div>
+              <div class="highlight-text">
+                <h4>{{ section.settings.highlight_1_title | default: 'Global Career Opportunities' }}</h4>
+                <p>{{ section.settings.highlight_1_desc | default: 'Access careers on rigs and vessels worldwide including the North Sea, Gulf of Mexico, West Africa, Southeast Asia, and Middle East.' }}</p>
+              </div>
+            </div>
+
+            <div class="overview-highlight-item">
+              <div class="highlight-icon">📈</div>
+              <div class="highlight-text">
+                <h4>{{ section.settings.highlight_2_title | default: 'Massive Industry Demand' }}</h4>
+                <p>{{ section.settings.highlight_2_desc | default: 'The offshore energy sector is hiring aggressively. Thousands of positions are unfilled globally due to a shortage of properly trained candidates.' }}</p>
+              </div>
+            </div>
+
+            <div class="overview-highlight-item">
+              <div class="highlight-icon">💰</div>
+              <div class="highlight-text">
+                <h4>{{ section.settings.highlight_3_title | default: 'Premium Salary Outcomes' }}</h4>
+                <p>{{ section.settings.highlight_3_desc | default: 'Entry-level offshore roles start at £30,000–£60,000 per year with rapid progression potential to six-figure earnings in senior positions.' }}</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Image -->
+        <div class="overview-image-wrap animate-fade-up">
+          {% if section.settings.overview_image %}
+            <img
+              src="{{ section.settings.overview_image | img_url: '700x525', crop: 'center' }}"
+              alt="Offshore Industry"
+              loading="lazy"
+              width="700"
+              height="525"
+            >
+          {% elsif product.images[1] %}
+            <img
+              src="{{ product.images[1] | img_url: '700x525', crop: 'center' }}"
+              alt="Offshore Career Training"
+              loading="lazy"
+              width="700"
+              height="525"
+            >
+          {% else %}
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #0A2347, #061A36);display:flex;align-items:center;justify-content:center;min-height:400px;border-radius:20px;border:1px solid rgba(212,164,55,0.15);">
+              <div style="text-align:center;padding:40px;">
+                <div style="font-size:80px;margin-bottom:20px;">🛢️</div>
+                <p style="color:rgba(255,255,255,0.4);font-size:16px;">Offshore Industry Image</p>
+              </div>
+            </div>
+          {% endif %}
+          <div class="overview-image-overlay"></div>
+          <div class="overview-image-stat">
+            <strong>{{ section.settings.stat_number | default: '87%' }}</strong>
+            <span>{{ section.settings.stat_label | default: 'of graduates secured offshore roles within 90 days' }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       SECTION 4: WHO IS THIS FOR
+  ============================================================ -->
+  <section class="audience-section section-padding">
+    <div class="container">
+
+      <div class="section-center">
+        <span class="section-tag">👥 Who It's For</span>
+        <h2 class="section-headline">
+          Is This Course <span class="gold-text">Right for You?</span>
+        </h2>
+        <p class="section-subheading">
+          This training is designed for anyone serious about building a rewarding career in the offshore energy industry.
+        </p>
+      </div>
+
+      <div class="audience-grid">
+
+        <div class="audience-card animate-fade-up animate-delay-1">
+          <div class="audience-icon">🌱</div>
+          <h3>{{ section.settings.audience_1_title | default: 'Complete Beginners' }}</h3>
+          <p>{{ section.settings.audience_1_desc | default: 'No offshore experience? No problem. This course starts from the very basics and builds your knowledge step by step to industry-ready level.' }}</p>
+        </div>
+
+        <div class="audience-card animate-fade-up animate-delay-2">
+          <div class="audience-icon">⚙️</div>
+          <h3>{{ section.settings.audience_2_title | default: 'Experienced Workers' }}</h3>
+          <p>{{ section.settings.audience_2_desc | default: 'Trades workers, engineers, and technicians looking to transition their onshore skills into high-paying offshore roles and rotations.' }}</p>
+        </div>
+
+        <div class="audience-card animate-fade-up animate-delay-3">
+          <div class="audience-icon">🔍</div>
+          <h3>{{ section.settings.audience_3_title | default: 'Active Job Seekers' }}</h3>
+          <p>{{ section.settings.audience_3_desc | default: 'Struggling to land interviews? This course gives you the exact CV, cover letter, and application system to get noticed by offshore recruiters.' }}</p>
+        </div>
+
+        <div class="audience-card animate-fade-up animate-delay-4">
+          <div class="audience-icon">🛢️</div>
+          <h3>{{ section.settings.audience_4_title | default: 'Offshore Professionals' }}</h3>
+          <p>{{ section.settings.audience_4_desc | default: "Already working offshore but stuck in the same role? Learn how to position yourself for promotions, senior roles, and contractor opportunities." }}</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       SECTION 5: WHAT'S INCLUDED
+  ============================================================ -->
+  <section class="included-section section-padding">
+    <div class="container">
+
+      <div class="section-center">
+        <span class="section-tag">📦 What's Included</span>
+        <h2 class="section-headline">
+          Everything You Need to <span class="gold-text">Succeed Offshore</span>
+        </h2>
+        <p class="section-subheading">
+          A complete package of professional resources — not just a course, but your full offshore career toolkit.
+        </p>
+      </div>
+
+      <div class="included-grid">
+
+        {% assign included_icons = '🎬,📄,📝,🎁,♾️,🔄' | split: ',' %}
+        {% assign included_titles = 'Video Training,PDF Resources,CV Templates,Bonus Materials,Lifetime Access,Future Updates' | split: ',' %}
+        {% assign included_descs = 'High-quality video modules covering every aspect of entering and advancing in the offshore industry.,Comprehensive downloadable guides, checklists, and reference sheets you keep forever.,Professionally designed CV and cover letter templates used by successful offshore workers.,Exclusive bonus content including interview scripts, negotiation guides, and industry contacts.,Pay once and access everything forever. No monthly fees or expiry dates.,All new content added to the course is available to you automatically at no extra cost.' | split: ',' %}
+        {% assign included_tags = 'HD Video,Downloadable,Editable,Exclusive,Forever,Automatic' | split: ',' %}
+
+        {% for block in section.blocks %}
+          {% if block.type == 'included_item' %}
+            <div class="included-card animate-fade-up animate-delay-{{ forloop.index | modulo: 3 | plus: 1 }}">
+              <div class="included-icon-wrap">{{ block.settings.item_icon | default: '📦' }}</div>
+              <h4>{{ block.settings.item_title }}</h4>
+              <p>{{ block.settings.item_desc }}</p>
+              <span class="included-tag">{{ block.settings.item_tag | default: 'Included' }}</span>
+            </div>
+          {% endif %}
+        {% else %}
+          {% for title in included_titles %}
+            <div class="included-card animate-fade-up">
+              <div class="included-icon-wrap">{{ included_icons[forloop.index0] }}</div>
+              <h4>{{ title }}</h4>
+              <p>{{ included_descs[forloop.index0] }}</p>
+              <span class="included-tag">{{ included_tags[forloop.index0] }}</span>
+            </div>
+          {% endfor %}
+        {% endfor %}
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       SECTION 6: COURSE CURRICULUM
+  ============================================================ -->
+  <section class="curriculum-section section-padding">
+    <div class="container">
+
+      <div class="curriculum-header">
+        <div>
+          <span class="section-tag">📋 Course Curriculum</span>
+          <h2 class="section-headline" style="text-align:left; max-width:100%; margin-bottom: 0;">
+            Full Course <span class="gold-text">Content</span>
+          </h2>
+        </div>
+        <div class="curriculum-stats">
+          <div class="curriculum-stat">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            {{ section.settings.total_lessons | default: '64 Lessons' }}
+          </div>
+          <div class="curriculum-stat">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            {{ section.settings.total_duration | default: '12+ Hours' }}
+          </div>
+          <div class="curriculum-stat">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"></path><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"></path></svg>
+            {{ section.settings.total_modules | default: '8 Modules' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-list" id="curriculumAccordion">
+
+        {% for block in section.blocks %}
+          {% if block.type == 'curriculum_module' %}
+            <div class="accordion-item {% if forloop.first %}active{% endif %}" data-accordion>
+              <button class="accordion-trigger" onclick="toggleAccordion(this.parentElement)">
+                <div class="module-number">{{ forloop.index }}</div>
+                <div class="module-info">
+                  <span class="module-title">{{ block.settings.module_title | default: 'Module' }}</span>
+                  <div class="module-meta">
+                    <span class="module-meta-item">📹 {{ block.settings.lesson_count | default: '8 Lessons' }}</span>
+                    <span class="module-meta-item">⏱ {{ block.settings.duration | default: '90 mins' }}</span>
+                  </div>
+                </div>
+                <div class="accordion-arrow">
+                  <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-body">
+                  <div class="lesson-list">
+                    {% assign lessons = block.settings.lessons | split: '|' %}
+                    {% for lesson in lessons %}
+                      {% assign lesson_parts = lesson | split: '::' %}
+                      <div class="lesson-item">
+                        <div class="lesson-item-icon">🎬</div>
+                        <span>{{ lesson_parts[0] | strip }}</span>
+                        {% if lesson_parts[1] %}
+                          <span class="lesson-duration">{{ lesson_parts[1] | strip }}</span>
+                        {% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% else %}
+          <!-- Default Curriculum Modules -->
+          {% assign module_titles = 'Introduction to the Offshore Industry,Offshore Safety & HSE Fundamentals,Qualifications & Certifications Guide,Building Your Offshore CV & Profile,Job Search Strategy & Recruitment,Interview Mastery for Offshore Roles,Your First Days Offshore,Career Advancement & Long-Term Growth' | split: ',' %}
+          {% assign module_lessons = '6 Lessons,8 Lessons,7 Lessons,10 Lessons,9 Lessons,8 Lessons,7 Lessons,9 Lessons' | split: ',' %}
+          {% assign module_durations = '45 mins,75 mins,60 mins,90 mins,80 mins,70 mins,55 mins,85 mins' | split: ',' %}
+
+          {% assign default_lesson_sets = 'What is the offshore oil & gas industry?::8 min|Key sectors: drilling, production, construction, vessels::12 min|Understanding offshore roles and departments::10 min|How the industry is structured globally::9 min|Offshore vs onshore — key differences::7 min|Industry outlook and opportunities 2024::6 min,Understanding BOSIET and survival training::15 min|Key offshore safety legislation and rules::12 min|Permit to Work systems explained::10 min|Emergency procedures and muster points::11 min|Environmental responsibility offshore::9 min|Personal protective equipment guide::8 min|Incident reporting and near-miss culture::10 min|Working safely at height and over water::10 min,BOSIET/HUET — what you need and when::14 min|OPITO certifications explained::10 min|Medical fitness requirements for offshore work::8 min|STCW certifications for marine roles::11 min|GWO certifications for wind energy roles::9 min|Understanding your training budget::7 min|Planning your certification timeline::11 min,CV structure for offshore applications::18 min|Writing a strong professional summary::12 min|Listing your skills and competencies::10 min|How to present non-offshore experience::9 min|LinkedIn profile optimisation::14 min|Building your online professional presence::10 min|CV formatting and design principles::8 min|Tailoring your CV for each application::11 min|Cover letter framework and templates::12 min|Portfolio and reference strategy::6 min,Where offshore jobs are advertised::10 min|Top recruitment agencies to register with::8 min|Direct application strategies::11 min|Networking in the offshore industry::13 min|Working with headhunters effectively::9 min|Understanding offshore contract types::10 min|Salary benchmarking and negotiation::12 min|How to follow up on applications::7 min|Tracking your applications system::8 min,Understanding offshore interview formats::9 min|Competency-based interview frameworks::14 min|Top 20 offshore interview questions::20 min|Demonstrating safety awareness::8 min|Salary and contract negotiation::12 min|Video interview best practices::7 min|Post-interview follow-up strategy::6 min|Common interview mistakes to avoid::7 min,Before your first offshore trip checklist::10 min|What to pack and what not to pack::8 min|Understanding the offshore rotation system::9 min|Managing offshore communication::7 min|Offshore accommodation and lifestyle::8 min|Building relationships with your team::11 min|Handling offshore challenges::9 min,Moving from entry level to senior roles::12 min|Specialist skills that command higher pay::10 min|Building your offshore reputation::9 min|When and how to go contractor::14 min|International offshore opportunities::11 min|Offshore leadership and management path::10 min|Financial planning for offshore workers::13 min|Building passive income from offshore earnings::8 min|Creating your 5-year offshore plan::10 min' | split: ',' %}
+
+          {% for title in module_titles %}
+            <div class="accordion-item {% if forloop.first %}active{% endif %}" data-accordion>
+              <button class="accordion-trigger" onclick="toggleAccordion(this.parentElement)">
+                <div class="module-number">{{ forloop.index }}</div>
+                <div class="module-info">
+                  <span class="module-title">{{ title }}</span>
+                  <div class="module-meta">
+                    <span class="module-meta-item">📹 {{ module_lessons[forloop.index0] }}</span>
+                    <span class="module-meta-item">⏱ {{ module_durations[forloop.index0] }}</span>
+                  </div>
+                </div>
+                <div class="accordion-arrow">
+                  <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-body">
+                  <div class="lesson-list">
+                    {% assign module_lesson_list = default_lesson_sets[forloop.index0] | split: '|' %}
+                    {% for lesson in module_lesson_list %}
+                      {% assign lesson_parts = lesson | split: '::' %}
+                      <div class="lesson-item">
+                        <div class="lesson-item-icon">🎬</div>
+                        <span>{{ lesson_parts[0] | strip }}</span>
+                        {% if lesson_parts[1] %}
+                          <span class="lesson-duration">{{ lesson_parts[1] | strip }}</span>
+                        {% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% endfor %}
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       SECTION 7: BEFORE & AFTER
+  ============================================================ -->
+  <section class="comparison-section section-padding">
+    <div class="container">
+
+      <div class="section-center" style="margin-bottom: 60px;">
+        <span class="section-tag">🔄 Transformation</span>
+        <h2 class="section-headline">
+          Before This Course vs <span class="gold-text">After This Course</span>
+        </h2>
+        <p class="section-subheading">
+          See the exact transformation our students experience when they commit to this training.
+        </p>
+      </div>
+
+      <div class="comparison-grid">
+
+        <!-- Before -->
+        <div class="comparison-col before-col animate-fade-up animate-delay-1">
+          <div class="comparison-col-header">
+            <div class="comparison-col-icon">😓</div>
+            <h3>Before Training</h3>
+          </div>
+          <div class="comparison-items">
+            <div class="comparison-item"><span class="comparison-item-symbol">❌</span><span>No understanding of the offshore industry or how to enter it</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">❌</span><span>Weak, generic CV that gets ignored by offshore recruiters</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">❌</span><span>Low interview confidence and poor answers to tough questions</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">❌</span><span>No idea which certifications are needed or in what order</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">❌</span><span>Applying to jobs with no strategy and getting no responses</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">❌</span><span>No offshore network or connections to open doors</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">❌</span><span>Unclear career path with no direction or goals</span></div>
+          </div>
+        </div>
+
+        <!-- After -->
+        <div class="comparison-col after-col animate-fade-up animate-delay-2">
+          <div class="comparison-col-header">
+            <div class="comparison-col-icon">🚀</div>
+            <h3>After Training</h3>
+          </div>
+          <div class="comparison-items">
+            <div class="comparison-item"><span class="comparison-item-symbol">✅</span><span>Deep knowledge of the offshore industry and where you fit in</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">✅</span><span>Professional offshore CV that stands out and gets interviews</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">✅</span><span>Confident interview performance with rehearsed, compelling answers</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">✅</span><span>Clear certification roadmap tailored to your target role</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">✅</span><span>Structured job search system producing consistent interview offers</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">✅</span><span>Growing offshore network through proven outreach strategies</span></div>
+            <div class="comparison-item"><span class="comparison-item-symbol">✅</span><span>A clear 1, 3 and 5-year offshore career roadmap in place</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       SECTION 8: TESTIMONIALS
+  ============================================================ -->
+  <section class="testimonials-section section-padding">
+    <div class="container">
+
+      <div class="section-center">
+        <span class="section-tag">⭐ Success Stories</span>
+        <h2 class="section-headline">
+          What Our Students <span class="gold-text">Are Saying</span>
+        </h2>
+        <p class="section-subheading">
+          Real results from real people who invested in their offshore career and transformed their lives.
+        </p>
+      </div>
+
+      <div class="testimonials-slider-wrap">
+        <div class="testimonials-track" id="testimonialsTrack">
+
+          {% for block in section.blocks %}
+            {% if block.type == 'testimonial' %}
+              <div class="testimonial-card">
+                <div class="testimonial-rating">
+                  {% assign t_rating = block.settings.testimonial_rating | default: 5 %}
+                  {% for i in (1..5) %}
+                    <span style="color: var(--gold); font-size: 16px;">{% if i <= t_rating %}★{% else %}☆{% endif %}</span>
+                  {% endfor %}
+                </div>
+                <p class="testimonial-text">"{{ block.settings.testimonial_text }}"</p>
+                <div class="testimonial-author">
+                  {% if block.settings.testimonial_photo %}
+                    <img src="{{ block.settings.testimonial_photo | img_url: '100x100', crop: 'center' }}" alt="{{ block.settings.testimonial_name }}" class="testimonial-avatar" loading="lazy">
+                  {% else %}
+                    <div class="testimonial-avatar-placeholder">{{ block.settings.testimonial_name | upcase | slice: 0 }}</div>
+                  {% endif %}
+                  <div class="testimonial-info">
+                    <h4>{{ block.settings.testimonial_name | default: 'Student' }}</h4>
+                    <div class="testimonial-meta">
+                      <span>{{ block.settings.testimonial_role | default: 'Offshore Worker' }}</span>
+                      • {{ block.settings.testimonial_country | default: 'United Kingdom' }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% else %}
+            {% comment %} <!-- Default Testimonials -->
+            {% assign t_names = 'James Robertson,Maria Santos,Craig MacDonald,Aisha Okonkwo,Ryan Thornton,Liam O\'Brien,Fatima Al-Rashid,David Kowalski,Charlotte Hughes,Mohammed Al-Hassan' | split: ',' %}
+            {% assign t_roles = 'Roustabout,Deck Operator,Mechanical Technician,Production Operator,Offshore Medic,Electrical Technician,HSE Officer,Drilling Supervisor,Logistics Coordinator,Well Services Engineer' | split: ',' %}
+            {% assign t_countries = 'Scotland, UK,Brazil,Aberdeen, UK,Nigeria,Australia,Ireland,Saudi Arabia,Poland,Wales, UK,UAE' | split: ',' %}
+            {% assign t_texts = "This course genuinely changed my life. I'd been trying to break into offshore for 2 years with no success. Within 6 weeks of finishing the training I had my first offshore interview and landed a role on a North Sea platform. The CV templates alone are worth ten times the price.,I was skeptical at first but the content is absolutely world-class. The interview module especially gave me the exact framework I needed. I went from failing every offshore interview to getting three job offers in one month. Best investment I've ever made in my career.,Coming from an onshore engineering background I had no idea how to translate my skills for offshore employers. This course showed me exactly how to position myself and I was offered a Mechanical Technician contract within 8 weeks of completing the training.,As a woman trying to break into a male-dominated industry I had extra challenges. This course not only prepared me technically but gave me the confidence and professional tools I needed. Now working on a FPSO in West Africa. Incredible program.,The certification roadmap module alone saved me thousands of pounds. I had been planning to do expensive courses I didn't even need. This course told me exactly what to prioritize and in what order. Now working as an offshore medic in Southeast Asia.,The job search strategy section is absolute gold. I had been applying randomly with zero results. The system in this course transformed my approach completely. Four applications in, I got an interview. Six applications in, I had a signed contract.,What impressed me most was the real-world authenticity of the content. You can tell it was written by people who actually worked offshore. No fluff, no theory — pure practical knowledge that translates directly into results.,I used the CV template and the course content to redesign my entire professional profile. Within 3 months I was promoted to Drilling Supervisor. The career advancement module is particularly outstanding for people already working offshore.,The interview preparation content is exceptional. I practiced the competency questions from the course religiously and walked into my interview with complete confidence. Got the job offer before I even left the building.,Completed this course in two weeks and immediately applied the strategies. The recruiters I contacted actually commented on how professional my application materials were. Secured my first offshore contract within 45 days.' | split: ',' %} {% endcomment %}
+
+            {% for name in t_names %}
+              <div class="testimonial-card">
+                <div class="testimonial-rating">
+                  <span style="color: var(--gold); font-size: 16px;">★★★★★</span>
+                </div>
+                <p class="testimonial-text">"{{ t_texts[forloop.index0] | strip }}"</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar-placeholder">{{ name | upcase | slice: 0 }}</div>
+                  <div class="testimonial-info">
+                    <h4>{{ name }}</h4>
+                    <div class="testimonial-meta">
+                      <span>{{ t_roles[forloop.index0] }}</span>
+                      • {{ t_countries[forloop.index0] }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% endfor %}
+
+        </div>
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="slider-controls">
+        <button class="slider-btn" id="prevBtn" onclick="slideTestimonials(-1)" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <button class="slider-btn" id="nextBtn" onclick="slideTestimonials(1)" aria-label="Next">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       SECTION 9: TRUST & AUTHORITY STATS
+  ============================================================ -->
+  <section class="stats-section section-padding">
+    <div class="container">
+
+      <div class="section-center" style="margin-bottom: 60px;">
+        <span class="section-tag">🏆 Track Record</span>
+        <h2 class="section-headline">
+          Numbers That <span class="gold-text">Speak for Themselves</span>
+        </h2>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card animate-fade-up animate-delay-1">
+          <span class="stat-icon">👥</span>
+          <span class="stat-number" data-target="{{ section.settings.stat_students | default: '12400' }}">0</span>
+          <span class="stat-label">Students Trained<br>Worldwide</span>
+        </div>
+
+        <div class="stat-card animate-fade-up animate-delay-2">
+          <span class="stat-icon">📚</span>
+          <span class="stat-number" data-target="{{ section.settings.stat_courses | default: '8500' }}">0</span>
+          <span class="stat-label">Courses Sold<br>Globally</span>
+        </div>
+
+        <div class="stat-card animate-fade-up animate-delay-3">
+          <span class="stat-icon">✅</span>
+          <span class="stat-number" data-target="{{ section.settings.stat_success | default: '87' }}" data-suffix="%">0</span>
+          <span class="stat-label">Student Success<br>Rate</span>
+        </div>
+
+        <div class="stat-card animate-fade-up animate-delay-4">
+          <span class="stat-icon">⚓</span>
+          <span class="stat-number" data-target="{{ section.settings.stat_years | default: '20' }}" data-suffix="+">0</span>
+          <span class="stat-label">Years of Offshore<br>Experience</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       SECTION 10: FAQ
+  ============================================================ -->
+  <section class="faq-section section-padding">
+    <div class="container">
+
+      <div class="section-center">
+        <span class="section-tag">❓ FAQ</span>
+        <h2 class="section-headline">
+          Frequently Asked <span class="gold-text">Questions</span>
+        </h2>
+        <p class="section-subheading">
+          Everything you need to know before enrolling. Can't find your answer? Contact our support team.
+        </p>
+      </div>
+
+      <div class="faq-container">
+        <div class="faq-list" id="faqList">
+
+          {% for block in section.blocks %}
+            {% if block.type == 'faq_item' %}
+              <div class="faq-item" data-faq>
+                <button class="faq-trigger" onclick="toggleFaq(this.parentElement)">
+                  <div class="faq-q-icon">Q</div>
+                  <span class="faq-question">{{ block.settings.faq_question }}</span>
+                  <div class="faq-chevron">
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </div>
+                </button>
+                <div class="faq-answer">
+                  <div class="faq-answer-body">
+                    <p>{{ block.settings.faq_answer }}</p>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% else %}
+            <!-- Default FAQs -->
+            {% assign faq_questions = 'Do I get lifetime access to the course?,What is your refund policy?,Are all resources downloadable?,Can I access the course on mobile?,Is support available if I get stuck?,How long will it take to complete the course?,Do I need any prior offshore experience?,Will this course help me get a job?,Are there any hidden fees or subscriptions?,What format is the course content in?' | split: ',' %}
+            {% assign faq_answers = 'Yes, absolutely. Once you purchase the course you have unlimited lifetime access. This includes all current content and any future updates, additions, or bonus materials added to the course. You pay once and you own it forever.,We offer a full 30-day money-back guarantee. If you complete the course and feel it has not delivered value, simply contact our support team within 30 days of purchase for a complete no-questions-asked refund. We are confident you will love it.,Yes. All PDF guides, CV templates, checklists, worksheets, and reference materials are available to download and keep permanently. The video content is streamed but you can access it on any device at any time with an internet connection.,Yes. The course is fully optimised for mobile phones, tablets, and desktop computers. You can learn on the go, during your commute, or anywhere that suits you. The platform is responsive and designed for all screen sizes.,Absolutely. Every student gets access to our dedicated support team. You can submit questions directly through the platform and our team of offshore professionals will respond within 24-48 hours. Premium packages also include community group access.,The course is self-paced so you can go as fast or as slow as you like. Most students complete it in 2 to 4 weeks studying part-time. Focused students have completed it in as little as 7 days. There is no deadline and no expiry — take your time.,No prior offshore experience is required. The course starts from absolute fundamentals and builds progressively. It is equally beneficial for complete beginners and those with some offshore exposure who want to accelerate their career.,Our students have an 87% success rate in securing offshore work within 90 days of completing the course. While we cannot guarantee employment — as results depend on individual effort and circumstances — the tools, strategies, and resources provided are proven to work.,No hidden fees whatsoever. This is a one-time payment for lifetime access. No monthly subscriptions, no premium tier surprises, and no additional costs to access new content updates.,The course features HD video lessons, downloadable PDF guides, editable CV templates, interactive worksheets, and bonus interview preparation scripts. All content is professionally produced and designed for maximum learning retention.' | split: ',' %}
+
+            {% for question in faq_questions %}
+              <div class="faq-item {% if forloop.first %}open{% endif %}" data-faq>
+                <button class="faq-trigger" onclick="toggleFaq(this.parentElement)">
+                  <div class="faq-q-icon">Q</div>
+                  <span class="faq-question">{{ question | strip }}</span>
+                  <div class="faq-chevron">
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </div>
+                </button>
+                <div class="faq-answer">
+                  <div class="faq-answer-body">
+                    <p>{{ faq_answers[forloop.index0] | strip }}</p>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       SECTION 11: FINAL CTA
+  ============================================================ -->
+  <section class="final-cta-section">
+    <div class="container">
+      <div class="final-cta-inner">
+
+        <div class="final-cta-tag">
+          🚀 Limited Time Offer
+        </div>
+
+        <h2 class="final-cta-headline">
+          {{ section.settings.cta_headline | default: 'Your Offshore Career' }}
+          <span class="gold-highlight">{{ section.settings.cta_headline_gold | default: 'Starts Today.' }}</span>
+        </h2>
+
+        <p class="final-cta-subtext">
+          {{ section.settings.cta_subtext | default: "Join over 12,400 students who have already transformed their careers with this training. Every day you wait is another day without the offshore income you deserve." }}
+        </p>
+
+        <div class="final-cta-benefits">
+          <div class="final-benefit-tag"><span class="check">✓</span> Instant Digital Access</div>
+          <div class="final-benefit-tag"><span class="check">✓</span> Lifetime Updates</div>
+          <div class="final-benefit-tag"><span class="check">✓</span> 30-Day Money Back</div>
+          <div class="final-benefit-tag"><span class="check">✓</span> CV Templates Included</div>
+          <div class="final-benefit-tag"><span class="check">✓</span> Expert Support</div>
+          <div class="final-benefit-tag"><span class="check">✓</span> Mobile Friendly</div>
+        </div>
+
+        <div class="final-cta-price-row">
+          <span class="final-price">{{ current_variant.price | money }}</span>
+          {% if current_variant.compare_at_price > current_variant.price %}
+            <span class="final-price-compare">{{ current_variant.compare_at_price | money }}</span>
+            <span class="final-price-save">Save {{ discount_percent | default: '40' }}%</span>
+          {% endif %}
+        </div>
+
+        <div class="final-cta-buttons">
+          <a href="/checkout?id={{ current_variant.id }}&quantity=1" class="btn-final-primary">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            Get Instant Access Now
+          </a>
+          <a href="#purchaseCard" class="btn-final-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 01-8 0"></path>
+            </svg>
+            Add to Cart
+          </a>
+        </div>
+
+        <div class="final-guarantee">
+          <span class="shield">🛡️</span>
+          <span>100% secure checkout. 30-day money-back guarantee. No subscriptions. Cancel anytime.</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /offshore-product-page -->
+
+<!-- ============================================================
+     MOBILE STICKY BAR
+============================================================ -->
+<div class="mobile-sticky-bar" id="mobileStickyBar">
+  <div class="container">
+    <div class="mobile-sticky-inner">
+      <div class="mobile-sticky-price">
+        <span class="current">{{ current_variant.price | money }}</span>
+        {% if current_variant.compare_at_price > current_variant.price %}
+          <span class="compare">{{ current_variant.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+      <a href="/checkout?id={{ current_variant.id }}&quantity=1" class="mobile-sticky-btn">
+        ⚡ Buy Now
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============================================================
+  // GALLERY IMAGE SWITCHING
+  // ============================================================
+  window.switchGalleryImage = function(thumb) {
+    const mainImg = document.getElementById('mainGalleryImg');
+    if (!mainImg) return;
+
+    const newSrc = thumb.getAttribute('data-src');
+    const newAlt = thumb.getAttribute('data-alt') || '';
+
+    mainImg.style.opacity = '0';
+    setTimeout(function() {
+      mainImg.src = newSrc;
+      mainImg.alt = newAlt;
+      mainImg.style.opacity = '1';
+    }, 200);
+
+    document.querySelectorAll('.gallery-thumb').forEach(function(t) {
+      t.classList.remove('active');
+    });
+    thumb.classList.add('active');
+  };
+
+  // ============================================================
+  // VARIANT PICKER
+  // ============================================================
+  window.selectVariant = function(btn) {
+    const optionName = btn.getAttribute('data-option');
+    const siblings = document.querySelectorAll('[data-option="' + optionName + '"]');
+    siblings.forEach(function(s) { s.classList.remove('selected'); });
+    btn.classList.add('selected');
+  };
+
+  // ============================================================
+  // ACCORDION (CURRICULUM)
+  // ============================================================
+  window.toggleAccordion = function(item) {
+    const isActive = item.classList.contains('active');
+    // Close all
+    document.querySelectorAll('[data-accordion]').forEach(function(acc) {
+      acc.classList.remove('active');
+    });
+    // Open clicked if it was closed
+    if (!isActive) {
+      item.classList.add('active');
+    }
+  };
+
+  // ============================================================
+  // FAQ ACCORDION
+  // ============================================================
+  window.toggleFaq = function(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('[data-faq]').forEach(function(f) {
+      f.classList.remove('open');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+    }
+  };
+
+  // ============================================================
+  // TESTIMONIALS SLIDER
+  // ============================================================
+  var testimonialIndex = 0;
+  var testimonialAutoplay;
+  var cardsPerView = 3;
+
+  function getCardsPerView() {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+  }
+
+  function initSlider() {
+    cardsPerView = getCardsPerView();
+    var track = document.getElementById('testimonialsTrack');
+    var dotsContainer = document.getElementById('sliderDots');
+    if (!track || !dotsContainer) return;
+
+    var cards = track.querySelectorAll('.testimonial-card');
+    var totalCards = cards.length;
+    var maxIndex = Math.max(0, totalCards - cardsPerView);
+
+    // Generate dots
+    dotsContainer.innerHTML = '';
+    var totalDots = maxIndex + 1;
+    for (var i = 0; i < totalDots; i++) {
+      var dot = document.createElement('button');
+      dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.setAttribute('data-index', i);
+      dot.addEventListener('click', function() {
+        goToSlide(parseInt(this.getAttribute('data-index')));
+      });
+      dotsContainer.appendChild(dot);
+    }
+
+    goToSlide(0);
+  }
+
+  function goToSlide(index) {
+    cardsPerView = getCardsPerView();
+    var track = document.getElementById('testimonialsTrack');
+    if (!track) return;
+
+    var cards = track.querySelectorAll('.testimonial-card');
+    var totalCards = cards.length;
+    var maxIndex = Math.max(0, totalCards - cardsPerView);
+
+    testimonialIndex = Math.max(0, Math.min(index, maxIndex));
+
+    var cardWidth = cards[0] ? cards[0].offsetWidth : 0;
+    var gap = 24;
+    var offset = testimonialIndex * (cardWidth + gap);
+
+    track.style.transform = 'translateX(-' + offset + 'px)';
+
+    // Update dots
+    document.querySelectorAll('.slider-dot').forEach(function(dot, i) {
+      dot.classList.toggle('active', i === testimonialIndex);
+    });
+  }
+
+  window.slideTestimonials = function(direction) {
+    resetAutoplay();
+    goToSlide(testimonialIndex + direction);
+  };
+
+  function resetAutoplay() {
+    clearInterval(testimonialAutoplay);
+    testimonialAutoplay = setInterval(function() {
+      var track = document.getElementById('testimonialsTrack');
+      if (!track) return;
+      var cards = track.querySelectorAll('.testimonial-card');
+      var maxIndex = Math.max(0, cards.length - getCardsPerView());
+      var next = testimonialIndex + 1 > maxIndex ? 0 : testimonialIndex + 1;
+      goToSlide(next);
+    }, 5000);
+  }
+
+  // ============================================================
+  // INTERSECTION OBSERVER — ANIMATE ON SCROLL
+  // ============================================================
+  function initAnimations() {
+    var elements = document.querySelectorAll('.animate-fade-up');
+    if (!window.IntersectionObserver) {
+      elements.forEach(function(el) { el.classList.add('in-view'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    elements.forEach(function(el) { observer.observe(el); });
+  }
+
+  // ============================================================
+  // COUNTER ANIMATION
+  // ============================================================
+  function animateCounter(el, target, suffix) {
+    var duration = 2000;
+    var start = 0;
+    var startTime = null;
+    suffix = suffix || '';
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.floor(eased * target);
+
+      if (target >= 1000) {
+        el.textContent = current.toLocaleString() + suffix;
+      } else {
+        el.textContent = current + suffix;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        if (target >= 1000) {
+          el.textContent = target.toLocaleString() + suffix;
+        } else {
+          el.textContent = target + suffix;
+        }
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  function initCounters() {
+    var statNumbers = document.querySelectorAll('.stat-number[data-target]');
+    if (!window.IntersectionObserver) return;
+
+    var counterObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          var target = parseInt(el.getAttribute('data-target'));
+          var suffix = el.getAttribute('data-suffix') || '';
+          animateCounter(el, target, suffix);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    statNumbers.forEach(function(el) { counterObserver.observe(el); });
+  }
+
+  // ============================================================
+  // MOBILE STICKY BAR — HIDE WHEN PURCHASE CARD VISIBLE
+  // ============================================================
+  function initStickyBar() {
+    var stickyBar = document.getElementById('mobileStickyBar');
+    var purchaseCard = document.getElementById('purchaseCard');
+    if (!stickyBar || !purchaseCard) return;
+
+    if (!window.IntersectionObserver) return;
+
+    var cardObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          stickyBar.style.transform = 'translateY(100%)';
+          stickyBar.style.opacity = '0';
+        } else {
+          stickyBar.style.transform = 'translateY(0)';
+          stickyBar.style.opacity = '1';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    cardObserver.observe(purchaseCard);
+
+    // Add transition styles
+    stickyBar.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
+  }
+
+  // ============================================================
+  // SMOOTH SCROLL FOR ANCHOR LINKS
+  // ============================================================
+  function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var targetId = this.getAttribute('href').slice(1);
+        var target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
+
+  // ============================================================
+  // RESIZE HANDLER
+  // ============================================================
+  var resizeTimer;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      initSlider();
+    }, 150);
+  });
+
+  // ============================================================
+  // INIT ALL
+  // ============================================================
+  function init() {
+    initAnimations();
+    initCounters();
+    initSlider();
+    resetAutoplay();
+    initStickyBar();
+    initSmoothScroll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Offshore Product Page",
+  "tag": "section",
+  "class": "offshore-product-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Settings"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "Offshore Career Mastery"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_highlight",
+      "label": "Hero Title Gold Highlight",
+      "default": "The Complete Programme"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero Subtitle",
+      "default": "The complete offshore career training system used by thousands of industry professionals worldwide."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bestseller_badge",
+      "label": "Show Bestseller Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bestseller_text",
+      "label": "Bestseller Badge Text",
+      "default": "Bestseller"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_new_badge",
+      "label": "Show Update Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "new_badge_text",
+      "label": "Update Badge Text",
+      "default": "Updated 2024"
+    },
+    {
+      "type": "range",
+      "id": "product_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Star Rating (filled stars)",
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "rating_score",
+      "label": "Rating Score",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "rating_count",
+      "label": "Rating Count Text",
+      "default": "(2,847 reviews)"
+    },
+    {
+      "type": "text",
+      "id": "students_count",
+      "label": "Students Count",
+      "default": "12,400+"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image (overrides product image)"
+    },
+    {
+      "type": "header",
+      "content": "Course Overview Section"
+    },
+    {
+      "type": "text",
+      "id": "overview_title",
+      "label": "Overview Title",
+      "default": "Your Complete Offshore Career Blueprint"
+    },
+    {
+      "type": "textarea",
+      "id": "overview_desc_1",
+      "label": "Overview Description Paragraph 1"
+    },
+    {
+      "type": "textarea",
+      "id": "overview_desc_2",
+      "label": "Overview Description Paragraph 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "overview_image",
+      "label": "Overview Section Image"
+    },
+    {
+      "type": "text",
+      "id": "highlight_1_title",
+      "label": "Highlight 1 Title",
+      "default": "Global Career Opportunities"
+    },
+    {
+      "type": "textarea",
+      "id": "highlight_1_desc",
+      "label": "Highlight 1 Description"
+    },
+    {
+      "type": "text",
+      "id": "highlight_2_title",
+      "label": "Highlight 2 Title",
+      "default": "Massive Industry Demand"
+    },
+    {
+      "type": "textarea",
+      "id": "highlight_2_desc",
+      "label": "Highlight 2 Description"
+    },
+    {
+      "type": "text",
+      "id": "highlight_3_title",
+      "label": "Highlight 3 Title",
+      "default": "Premium Salary Outcomes"
+    },
+    {
+      "type": "textarea",
+      "id": "highlight_3_desc",
+      "label": "Highlight 3 Description"
+    },
+    {
+      "type": "text",
+      "id": "stat_number",
+      "label": "Overview Image Stat Number",
+      "default": "87%"
+    },
+    {
+      "type": "text",
+      "id": "stat_label",
+      "label": "Overview Image Stat Label",
+      "default": "of graduates secured offshore roles within 90 days"
+    },
+    {
+      "type": "header",
+      "content": "Audience Section"
+    },
+    {
+      "type": "text",
+      "id": "audience_1_title",
+      "label": "Audience 1 Title",
+      "default": "Complete Beginners"
+    },
+    {
+      "type": "textarea",
+      "id": "audience_1_desc",
+      "label": "Audience 1 Description"
+    },
+    {
+      "type": "text",
+      "id": "audience_2_title",
+      "label": "Audience 2 Title",
+      "default": "Experienced Workers"
+    },
+    {
+      "type": "textarea",
+      "id": "audience_2_desc",
+      "label": "Audience 2 Description"
+    },
+    {
+      "type": "text",
+      "id": "audience_3_title",
+      "label": "Audience 3 Title",
+      "default": "Active Job Seekers"
+    },
+    {
+      "type": "textarea",
+      "id": "audience_3_desc",
+      "label": "Audience 3 Description"
+    },
+    {
+      "type": "text",
+      "id": "audience_4_title",
+      "label": "Audience 4 Title",
+      "default": "Offshore Professionals"
+    },
+    {
+      "type": "textarea",
+      "id": "audience_4_desc",
+      "label": "Audience 4 Description"
+    },
+    {
+      "type": "header",
+      "content": "Curriculum Settings"
+    },
+    {
+      "type": "text",
+      "id": "total_lessons",
+      "label": "Total Lessons",
+      "default": "64 Lessons"
+    },
+    {
+      "type": "text",
+      "id": "total_duration",
+      "label": "Total Duration",
+      "default": "12+ Hours"
+    },
+    {
+      "type": "text",
+      "id": "total_modules",
+      "label": "Total Modules",
+      "default": "8 Modules"
+    },
+    {
+      "type": "header",
+      "content": "Trust Stats"
+    },
+    {
+      "type": "text",
+      "id": "stat_students",
+      "label": "Students Stat Number",
+      "default": "12400"
+    },
+    {
+      "type": "text",
+      "id": "stat_courses",
+      "label": "Courses Sold Number",
+      "default": "8500"
+    },
+    {
+      "type": "text",
+      "id": "stat_success",
+      "label": "Success Rate Number",
+      "default": "87"
+    },
+    {
+      "type": "text",
+      "id": "stat_years",
+      "label": "Years Experience Number",
+      "default": "20"
+    },
+    {
+      "type": "header",
+      "content": "Final CTA Section"
+    },
+    {
+      "type": "text",
+      "id": "cta_headline",
+      "label": "CTA Headline Line 1",
+      "default": "Your Offshore Career"
+    },
+    {
+      "type": "text",
+      "id": "cta_headline_gold",
+      "label": "CTA Headline Gold Text",
+      "default": "Starts Today."
+    },
+    {
+      "type": "textarea",
+      "id": "cta_subtext",
+      "label": "CTA Subtext",
+      "default": "Join over 12,400 students who have already transformed their careers with this training."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hero_benefit",
+      "name": "Hero Benefit",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "benefit_title",
+          "label": "Benefit Title",
+          "default": "Key Benefit"
+        },
+        {
+          "type": "text",
+          "id": "benefit_desc",
+          "label": "Benefit Description",
+          "default": "Short description of this benefit"
+        }
+      ]
+    },
+    {
+      "type": "learning_outcome",
+      "name": "Learning Outcome",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "text",
+          "id": "outcome_title",
+          "label": "Outcome Title",
+          "default": "Learning Outcome"
+        },
+        {
+          "type": "textarea",
+          "id": "outcome_desc",
+          "label": "Outcome Description",
+          "default": "Description of what the student will learn and achieve"
+        }
+      ]
+    },
+    {
+      "type": "included_item",
+      "name": "Included Item",
+      "limit": 9,
+      "settings": [
+        {
+          "type": "text",
+          "id": "item_icon",
+          "label": "Emoji Icon",
+          "default": "📦"
+        },
+        {
+          "type": "text",
+          "id": "item_title",
+          "label": "Item Title",
+          "default": "Included Item"
+        },
+        {
+          "type": "textarea",
+          "id": "item_desc",
+          "label": "Item Description",
+          "default": "Description of what is included"
+        },
+        {
+          "type": "text",
+          "id": "item_tag",
+          "label": "Item Tag",
+          "default": "Included"
+        }
+      ]
+    },
+    {
+      "type": "curriculum_module",
+      "name": "Curriculum Module",
+      "limit": 15,
+      "settings": [
+        {
+          "type": "text",
+          "id": "module_title",
+          "label": "Module Title",
+          "default": "Module Title"
+        },
+        {
+          "type": "text",
+          "id": "lesson_count",
+          "label": "Number of Lessons",
+          "default": "8 Lessons"
+        },
+        {
+          "type": "text",
+          "id": "duration",
+          "label": "Duration",
+          "default": "90 mins"
+        },
+        {
+          "type": "textarea",
+          "id": "lessons",
+          "label": "Lessons",
+          "default": "Lesson One Title::8 min|Lesson Two Title::10 min|Lesson Three Title::12 min"
+        }
+      ]
+    },
+    {
+      "type": "testimonial",
+      "name": "Student Testimonial",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "testimonial_photo",
+          "label": "Student Photo"
+        },
+        {
+          "type": "text",
+          "id": "testimonial_name",
+          "label": "Student Name",
+          "default": "Student Name"
+        },
+        {
+          "type": "text",
+          "id": "testimonial_role",
+          "label": "Student Role",
+          "default": "Offshore Worker"
+        },
+        {
+          "type": "text",
+          "id": "testimonial_country",
+          "label": "Country",
+          "default": "United Kingdom"
+        },
+        {
+          "type": "range",
+          "id": "testimonial_rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Rating",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "testimonial_text",
+          "label": "Review Text",
+          "default": "This course completely transformed my offshore career prospects. I cannot recommend it highly enough."
+        }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "limit": 15,
+      "settings": [
+        {
+          "type": "text",
+          "id": "faq_question",
+          "label": "Question",
+          "default": "Frequently asked question goes here?"
+        },
+        {
+          "type": "textarea",
+          "id": "faq_answer",
+          "label": "Answer",
+          "default": "Detailed answer to the frequently asked question goes here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Offshore Product Page",
+      "blocks": [
+        {
+          "type": "hero_benefit",
+          "settings": {
+            "benefit_title": "Industry-Recognised Training",
+            "benefit_desc": "Content built by offshore veterans with 20+ years experience"
+          }
+        },
+        {
+          "type": "hero_benefit",
+          "settings": {
+            "benefit_title": "Step-by-Step Career Roadmap",
+            "benefit_desc": "From zero to offshore-ready in a clear structured path"
+          }
+        },
+        {
+          "type": "hero_benefit",
+          "settings": {
+            "benefit_title": "Professional CV & Interview Kit",
+            "benefit_desc": "Proven templates used by successful offshore workers"
+          }
+        },
+        {
+          "type": "hero_benefit",
+          "settings": {
+            "benefit_title": "Lifetime Access & Free Updates",
+            "benefit_desc": "Pay once, access everything forever including future content"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

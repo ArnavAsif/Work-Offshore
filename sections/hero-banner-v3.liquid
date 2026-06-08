@@ -1,0 +1,824 @@
+{% comment %}
+  Custom Offshore Hero Section
+  Updated: Added Image pickers for blocks & fixed Theme Editor blank issue.
+{% endcomment %}
+
+{%- style -%}
+  .custom-hero-{{ section.id }} {
+    --padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+
+    --font-heading-desktop: {{ section.settings.heading_size_desktop }}px;
+    --font-heading-mobile: {{ section.settings.heading_size_mobile }}px;
+    --font-subheading-desktop: {{ section.settings.subheading_size_desktop }}px;
+    --font-subheading-mobile: {{ section.settings.subheading_size_mobile }}px;
+    --font-body-desktop: {{ section.settings.body_size_desktop }}px;
+    --font-body-mobile: {{ section.settings.body_size_mobile }}px;
+
+    --color-primary: {{ section.settings.primary_color }};
+    --color-text-white: #ffffff;
+    --color-bg-dark: #0a101d;
+    --color-border: rgba(255, 255, 255, 0.1);
+  }
+
+  .custom-hero-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    font-family: var(--font-body-family), sans-serif;
+    color: var(--color-text-white);
+    background-color: #000;
+    overflow: hidden;
+  }
+
+  /* Background Image & Overlay */
+  .ch-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  .ch-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .ch-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(3,9,20,0.95) 0%, rgba(3,9,20,0.8) 40%, rgba(3,9,20,0.2) 100%);
+    z-index: 2;
+  }
+
+  /* Main Container */
+  .ch-container {
+    position: relative;
+    z-index: 3;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--padding-top-desktop) 5% calc(var(--padding-bottom-desktop) + 80px) 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .ch-content { max-width: 700px; }
+
+  .ch-subtitle {
+    font-size: var(--font-subheading-desktop);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    display: block;
+  }
+
+  .ch-heading {
+    font-size: var(--font-heading-desktop);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 20px 0;
+    color: var(--color-text-white);
+  }
+  
+  .ch-heading span, .ch-description span { color: var(--color-primary); }
+
+  .ch-description {
+    font-size: var(--font-body-desktop);
+    line-height: 1.5;
+    margin-bottom: 40px;
+    max-width: 550px;
+  }
+
+  /* Hero Features */
+  .ch-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .ch-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ch-feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ch-feature-icon img {
+    width: 24px;
+    height: auto;
+    object-fit: contain;
+  }
+  .ch-feature-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--color-primary);
+  }
+  .ch-feature-text h4 {
+    margin: 0 0 5px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-white);
+  }
+  .ch-feature-text p {
+    margin: 0;
+    font-size: 13px;
+    color: #c4c4c4;
+    line-height: 1.4;
+  }
+
+  /* Buttons */
+  .ch-buttons {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .ch-btn {
+    padding: 14px 30px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .ch-btn-primary {
+    background-color: var(--color-primary);
+    color: #000;
+    border: 2px solid var(--color-primary);
+  }
+  .ch-btn-primary:hover {
+    background-color: transparent;
+    color: var(--color-primary);
+  }
+  .ch-btn-secondary {
+    background-color: transparent;
+    color: var(--color-text-white);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+  .ch-btn-secondary:hover {
+    border-color: var(--color-text-white);
+  }
+
+  /* Reviews */
+  .ch-reviews {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .ch-avatars { display: flex; }
+  .ch-avatars img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #1a2233;
+    margin-left: -12px;
+    object-fit: cover;
+  }
+  .ch-avatars img:first-child { margin-left: 0; }
+  .ch-review-text { font-size: 14px; }
+  .ch-stars {
+    color: var(--color-primary);
+    font-size: 18px;
+    margin-bottom: 3px;
+    display: block;
+  }
+
+  /* Video Button */
+  .ch-video-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: var(--color-text-white);
+    margin-bottom: 40px;
+  }
+  .ch-video-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-text-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+  .ch-video-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: #000;
+    margin-left: 4px;
+  }
+  .ch-video-btn:hover .ch-video-icon { transform: scale(1.1); }
+  .ch-video-text strong {
+    display: block;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  .ch-video-text span {
+    font-size: 13px;
+    color: #c4c4c4;
+  }
+
+  /* Bottom Stats Bar */
+  .ch-stats-wrapper {
+    position: relative;
+    z-index: 10;
+    max-width: 1300px;
+    margin: -80px auto 40px auto;
+    padding: 0 5%;
+  }
+  .ch-stats-container {
+    background-color: var(--color-bg-dark);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+  .ch-stat-item {
+    text-align: center;
+    flex: 1;
+    position: relative;
+  }
+  .ch-stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 10%;
+    height: 80%;
+    width: 1px;
+    background-color: var(--color-border);
+  }
+  .ch-stat-icon {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+  }
+  .ch-stat-icon img {
+    width: 32px;
+    height: auto;
+    object-fit: contain;
+  }
+  .ch-stat-icon svg {
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 1.5;
+  }
+  .ch-stat-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .ch-stat-text {
+    font-size: 13px;
+    color: #c4c4c4;
+    line-height: 1.4;
+    max-width: 180px;
+    margin: 0 auto;
+  }
+
+  /* Animations */
+  .ch-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .ch-animate.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .ch-delay-1 { transition-delay: 0.1s; }
+  .ch-delay-2 { transition-delay: 0.2s; }
+  .ch-delay-3 { transition-delay: 0.3s; }
+
+  /* Mobile Responsiveness */
+  @media screen and (max-width: 1024px) {
+    .ch-stats-container {
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 30px 20px;
+    }
+    .ch-stat-item { flex: 1 1 30%; }
+    .ch-stat-item::after { display: none; }
+  }
+
+  @media screen and (max-width: 768px) {
+    .ch-container {
+      padding: var(--padding-top-mobile) 5% calc(var(--padding-bottom-mobile) + 120px) 5%;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .ch-overlay {
+      background: linear-gradient(180deg, rgba(3,9,20,0.7) 0%, rgba(3,9,20,0.95) 100%);
+    }
+    .ch-subtitle { font-size: var(--font-subheading-mobile); }
+    .ch-heading { font-size: var(--font-heading-mobile); }
+    .ch-description { font-size: var(--font-body-mobile); }
+    
+    .ch-features { grid-template-columns: 1fr; }
+    .ch-buttons {
+      flex-direction: column;
+      width: 100%;
+    }
+    .ch-btn { text-align: center; }
+    .ch-video-btn { margin-top: 30px; }
+    .ch-stats-wrapper { margin-top: -100px; }
+    .ch-stat-item {
+      flex: 1 1 100%;
+      margin-bottom: 20px;
+    }
+    .ch-stat-item:last-child { margin-bottom: 0; }
+  }
+{%- endstyle -%}
+
+{% comment %}
+  FIX: Disable animation initially in Theme Editor so it doesn't go blank while editing.
+{% endcomment %}
+{% if request.design_mode %}
+  <style>
+    .custom-hero-{{ section.id }} .ch-animate {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition: none !important;
+    }
+  </style>
+{% endif %}
+
+<div class="custom-hero-{{ section.id }}">
+  
+  <!-- Background Image -->
+  <div class="ch-background">
+    {% if section.settings.bg_image != blank %}
+      {{ section.settings.bg_image | image_url: width: 2000 | image_tag: loading: 'lazy' }}
+    {% else %}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {% endif %}
+  </div>
+  <div class="ch-overlay"></div>
+
+  <!-- Main Hero Content -->
+  <div class="ch-container">
+    <div class="ch-content">
+      
+      {% if section.settings.subtitle != blank %}
+        <span class="ch-subtitle ch-animate">{{ section.settings.subtitle }}</span>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h1 class="ch-heading ch-animate ch-delay-1">
+          {{ section.settings.heading | replace: '[', '<span>' | replace: ']', '</span>' }}
+        </h1>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <div class="ch-description ch-animate ch-delay-2">
+          {{ section.settings.description | replace: '[', '<span>' | replace: ']', '</span>' }}
+        </div>
+      {% endif %}
+
+      <!-- Hero Features -->
+      <div class="ch-features ch-animate ch-delay-2">
+        {% for block in section.blocks %}
+          {% if block.type == 'hero_feature' %}
+            <div class="ch-feature-item">
+              <div class="ch-feature-icon">
+                {% if block.settings.image_icon != blank %}
+                  {{ block.settings.image_icon | image_url: width: 48 | image_tag }}
+                {% elsif block.settings.svg_icon != blank %}
+                  {{ block.settings.svg_icon }}
+                {% endif %}
+              </div>
+              <div class="ch-feature-text">
+                <h4>{{ block.settings.title }}</h4>
+                <p>{{ block.settings.text }}</p>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Buttons -->
+      <div class="ch-buttons ch-animate ch-delay-3">
+        {% if section.settings.btn1_text != blank %}
+          <a href="{{ section.settings.btn1_link }}" class="ch-btn ch-btn-primary">{{ section.settings.btn1_text }}</a>
+        {% endif %}
+        {% if section.settings.btn2_text != blank %}
+          <a href="{{ section.settings.btn2_link }}" class="ch-btn ch-btn-secondary">{{ section.settings.btn2_text }}</a>
+        {% endif %}
+      </div>
+
+      <!-- Reviews Avatars -->
+      <div class="ch-reviews ch-animate ch-delay-3">
+        <div class="ch-avatars">
+          {% if section.settings.avatar_1 != blank %}{{ section.settings.avatar_1 | image_url: width: 100 | image_tag }}{% endif %}
+          {% if section.settings.avatar_2 != blank %}{{ section.settings.avatar_2 | image_url: width: 100 | image_tag }}{% endif %}
+          {% if section.settings.avatar_3 != blank %}{{ section.settings.avatar_3 | image_url: width: 100 | image_tag }}{% endif %}
+          {% if section.settings.avatar_4 != blank %}{{ section.settings.avatar_4 | image_url: width: 100 | image_tag }}{% endif %}
+        </div>
+        <div class="ch-review-text">
+          <span class="ch-stars">★★★★★</span>
+          {{ section.settings.review_text }}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Video Button -->
+    {% if section.settings.video_link != blank %}
+      <a href="{{ section.settings.video_link }}" class="ch-video-btn ch-animate ch-delay-2">
+        <div class="ch-video-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="ch-video-text">
+          <strong>{{ section.settings.video_text }}</strong>
+          <span>{{ section.settings.video_subtext }}</span>
+        </div>
+      </a>
+    {% endif %}
+  </div>
+
+  <!-- Bottom Stats Bar -->
+  <div class="ch-stats-wrapper ch-animate ch-delay-3">
+    <div class="ch-stats-container">
+      {% for block in section.blocks %}
+        {% if block.type == 'stat_block' %}
+          <div class="ch-stat-item">
+            <div class="ch-stat-icon">
+              {% if block.settings.image_icon != blank %}
+                {{ block.settings.image_icon | image_url: width: 64 | image_tag }}
+              {% elsif block.settings.svg_icon != blank %}
+                {{ block.settings.svg_icon }}
+              {% endif %}
+            </div>
+            <span class="ch-stat-number">{{ block.settings.number }}</span>
+            <div class="ch-stat-text">{{ block.settings.text }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+<!-- Smooth Animation Script -->
+<script>
+  function initCustomHeroAnimations() {
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const animatedElements = document.querySelectorAll('.custom-hero-{{ section.id }} .ch-animate:not(.is-visible)');
+    animatedElements.forEach(el => observer.observe(el));
+  }
+
+  // Run on page load
+  document.addEventListener("DOMContentLoaded", initCustomHeroAnimations);
+  
+  // Re-run inside Theme Editor when section reloads
+  document.addEventListener("shopify:section:load", initCustomHeroAnimations);
+</script>
+
+{% schema %}
+{
+  "name": "Custom Offshore Hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Primary/Accent Color",
+      "default": "#E5B049"
+    },
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "BETTER PAY. MORE FREEDOM. A LIFE FEW GET TO EXPERIENCE."
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Start Your Offshore [Career in Norway]",
+      "info": "Wrap text in [ ] brackets to make it colored."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Learn the exact steps, prepare the right way and get hired for [high paying offshore jobs.]",
+      "info": "Wrap text in [ ] brackets to make it colored."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "btn1_text",
+      "label": "Primary Button Text",
+      "default": "EXPLORE GUIDES"
+    },
+    {
+      "type": "url",
+      "id": "btn1_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "btn2_text",
+      "label": "Secondary Button Text",
+      "default": "VIEW PACKAGES"
+    },
+    {
+      "type": "url",
+      "id": "btn2_link",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Video Button (Right Side)"
+    },
+    {
+      "type": "text",
+      "id": "video_text",
+      "label": "Video Text",
+      "default": "WATCH INTRO"
+    },
+    {
+      "type": "text",
+      "id": "video_subtext",
+      "label": "Video Subtext",
+      "default": "See how it works"
+    },
+    {
+      "type": "url",
+      "id": "video_link",
+      "label": "Video Link"
+    },
+    {
+      "type": "header",
+      "content": "Review Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_1",
+      "label": "Avatar 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_2",
+      "label": "Avatar 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_3",
+      "label": "Avatar 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_4",
+      "label": "Avatar 4"
+    },
+    {
+      "type": "text",
+      "id": "review_text",
+      "label": "Review Text",
+      "default": "Trusted by 1,000+ people who started their offshore career"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 30,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Size",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_desktop",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle Size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "body_size_desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description Size",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Typography (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_mobile",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle Size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "body_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Description Size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Spacing (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 250,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding (Behind Stats)",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Spacing (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 250,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 120
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hero_feature",
+      "name": "Hero Feature",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_icon",
+          "label": "Upload Image Icon (Recommended)"
+        },
+        {
+          "type": "html",
+          "id": "svg_icon",
+          "label": "Or SVG Code (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Feature description goes here."
+        }
+      ]
+    },
+    {
+      "type": "stat_block",
+      "name": "Stat Box",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_icon",
+          "label": "Upload Image Icon (Recommended)"
+        },
+        {
+          "type": "html",
+          "id": "svg_icon",
+          "label": "Or SVG Code (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Highlighted Number",
+          "default": "300,000+"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text Under Number",
+          "default": "People worldwide work on offshore platforms"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Offshore Hero",
+      "blocks": [
+        { "type": "hero_feature" },
+        { "type": "hero_feature" },
+        { "type": "hero_feature" },
+        { "type": "stat_block" },
+        { "type": "stat_block" },
+        { "type": "stat_block" },
+        { "type": "stat_block" },
+        { "type": "stat_block" }
+      ]
+    }
+  ]
+}
+{% endschema %}

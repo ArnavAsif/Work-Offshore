@@ -1,0 +1,866 @@
+{% comment %}
+  ============================================================
+  PREMIUM RESULTS SECTION — CINEMATIC WAVE + STATS
+  Ultra refined | Organic waves | Crisp SVG rings
+  ============================================================
+{% endcomment %}
+
+<style>
+/* ============================================================
+   SECTION
+============================================================ */
+.prs {
+  position: relative;
+  background: {{ section.settings.outer_bg }};
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ============================================================
+   WAVE CANVAS — TOP
+============================================================ */
+.prs__wave-top,
+.prs__wave-bot {
+  display: block;
+  position: relative;
+  z-index: 2;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.prs__wave-top canvas,
+.prs__wave-bot canvas {
+  display: block;
+  width: 100%;
+}
+
+/* ============================================================
+   CONTENT BAND
+============================================================ */
+.prs__band {
+  background: {{ section.settings.band_bg }};
+  position: relative;
+  z-index: 1;
+}
+
+.prs__band-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: {{ section.settings.band_pad_v }}px {{ section.settings.band_pad_h }}px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 100px;
+  align-items: center;
+  min-height: {{ section.settings.band_min_height }}px;
+}
+
+/* ============================================================
+   LEFT
+============================================================ */
+.prs__left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.prs__eyebrow {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-size: {{ section.settings.eyebrow_size }}px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: {{ section.settings.eyebrow_color }};
+  line-height: 1;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1),
+              transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+
+.prs__title {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-size: {{ section.settings.title_size }}px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: {{ section.settings.title_color }};
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1) 0.07s,
+              transform 0.85s cubic-bezier(0.16,1,0.3,1) 0.07s;
+}
+
+.prs__body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-size: {{ section.settings.body_size }}px;
+  font-weight: 600;
+  line-height: 1.75;
+  color: {{ section.settings.body_color }};
+  max-width: 460px;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1) 0.14s,
+              transform 0.85s cubic-bezier(0.16,1,0.3,1) 0.14s;
+}
+
+/* ============================================================
+   RIGHT
+============================================================ */
+.prs__right {
+  display: flex;
+  flex-direction: column;
+  gap: {{ section.settings.stat_gap }}px;
+}
+
+/* ============================================================
+   STAT ROW
+============================================================ */
+.prs__stat {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1),
+              transform 0.75s cubic-bezier(0.16,1,0.3,1);
+}
+
+.prs__stat:nth-child(1) { transition-delay: 0.12s; }
+.prs__stat:nth-child(2) { transition-delay: 0.22s; }
+.prs__stat:nth-child(3) { transition-delay: 0.32s; }
+
+/* ── Visible state ── */
+.prs.is-visible .prs__eyebrow,
+.prs.is-visible .prs__title,
+.prs.is-visible .prs__body {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.prs.is-visible .prs__stat {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================================
+   RING — SVG CIRCLE
+============================================================ */
+.prs__ring-wrap {
+  flex-shrink: 0;
+  position: relative;
+  width: {{ section.settings.ring_size }}px;
+  height: {{ section.settings.ring_size }}px;
+}
+
+.prs__ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  display: block;
+  overflow: visible;
+}
+
+.prs__ring-track {
+  fill: none;
+  stroke: {{ section.settings.ring_track }};
+  stroke-width: {{ section.settings.ring_stroke }};
+}
+
+.prs__ring-arc {
+  fill: none;
+  stroke: {{ section.settings.ring_color }};
+  stroke-width: {{ section.settings.ring_stroke }};
+  stroke-linecap: round;
+  stroke-dasharray: 0 1000;
+  transition: stroke-dasharray 1.6s cubic-bezier(0.16,1,0.3,1);
+  will-change: stroke-dasharray;
+}
+
+.prs__ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.prs__ring-num {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-size: {{ section.settings.ring_num_size }}px;
+  font-weight: 800;
+  color: {{ section.settings.ring_num_color }};
+  letter-spacing: -0.03em;
+  line-height: 1;
+  display: inline-block;
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.prs__ring-pct {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-size: {{ section.settings.ring_num_size | times: 0.5 | round }}px;
+  font-weight: 700;
+  color: {{ section.settings.ring_num_color }};
+  opacity: 0.65;
+  align-self: flex-start;
+  margin-top: 4px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+/* ============================================================
+   STAT TEXT
+============================================================ */
+.prs__stat-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-size: {{ section.settings.stat_text_size }}px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: {{ section.settings.stat_text_color }};
+  flex: 1;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 960px) {
+  .prs__band-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+    padding: {{ section.settings.band_pad_v }}px 36px;
+  }
+  .prs__left { align-items: center; }
+  .prs__body { max-width: 100%; }
+  .prs__stat { text-align: left; justify-content: flex-start; }
+  .prs__right { align-items: stretch; }
+}
+
+@media (max-width: 540px) {
+  .prs__band-inner { padding: 48px 20px; }
+  .prs__stat { gap: 18px; }
+}
+</style>
+
+<!-- ====================================================
+     HTML
+===================================================== -->
+<section
+  class="prs"
+  id="prs-{{ section.id }}"
+  aria-labelledby="prs-title-{{ section.id }}"
+>
+
+  <!-- TOP WAVE CANVAS -->
+  <div class="prs__wave-top">
+    <canvas
+      id="prs-wave-top-{{ section.id }}"
+      height="{{ section.settings.wave_height }}"
+      aria-hidden="true"
+    ></canvas>
+  </div>
+
+  <!-- BAND -->
+  <div class="prs__band">
+    <div class="prs__band-inner">
+
+      <!-- LEFT -->
+      <div class="prs__left">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="prs__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h2 class="prs__title" id="prs-title-{{ section.id }}">
+            {{ section.settings.title }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.body != blank -%}
+          <p class="prs__body">{{ section.settings.body }}</p>
+        {%- endif -%}
+      </div>
+
+      <!-- RIGHT -->
+      <div class="prs__right">
+        {%- for i in (1..3) -%}
+          {%- liquid
+            case i
+              when 1
+                assign pct  = section.settings.s1_pct
+                assign txt  = section.settings.s1_txt
+              when 2
+                assign pct  = section.settings.s2_pct
+                assign txt  = section.settings.s2_txt
+              when 3
+                assign pct  = section.settings.s3_pct
+                assign txt  = section.settings.s3_txt
+            endcase
+          -%}
+          {%- if txt != blank -%}
+            <div class="prs__stat" data-pct="{{ pct }}">
+
+              <!-- Ring -->
+              <div
+                class="prs__ring-wrap"
+                role="img"
+                aria-label="{{ pct }}%"
+              >
+                {%- liquid
+                  assign half = section.settings.ring_size | divided_by: 2
+                  assign r    = half | minus: section.settings.ring_stroke | minus: 2
+                  assign circ = r | times: 6.283185
+                -%}
+                <svg
+                  class="prs__ring-svg"
+                  viewBox="0 0 {{ section.settings.ring_size }} {{ section.settings.ring_size }}"
+                  aria-hidden="true"
+                >
+                  <!-- Track -->
+                  <circle
+                    class="prs__ring-track"
+                    cx="{{ half }}"
+                    cy="{{ half }}"
+                    r="{{ r }}"
+                  />
+                  <!-- Arc -->
+                  <circle
+                    class="prs__ring-arc"
+                    cx="{{ half }}"
+                    cy="{{ half }}"
+                    r="{{ r }}"
+                    data-circ="{{ circ }}"
+                    data-pct="{{ pct }}"
+                  />
+                </svg>
+                <div class="prs__ring-label" aria-hidden="true">
+                  <span class="prs__ring-num" data-target="{{ pct }}">0</span>
+                  <span class="prs__ring-pct">%</span>
+                </div>
+              </div>
+
+              <!-- Text -->
+              <p class="prs__stat-text">{{ txt }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM WAVE CANVAS -->
+  <div class="prs__wave-bot">
+    <canvas
+      id="prs-wave-bot-{{ section.id }}"
+      height="{{ section.settings.wave_height }}"
+      aria-hidden="true"
+    ></canvas>
+  </div>
+
+</section>
+
+<!-- ====================================================
+     JAVASCRIPT
+===================================================== -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── Config ── */
+  const SID        = {{ section.id | json }};
+  const OUTER_BG   = {{ section.settings.outer_bg   | json }};
+  const BAND_BG    = {{ section.settings.band_bg     | json }};
+  const WAVE_H     = {{ section.settings.wave_height }};
+  const WAVE_SPEED = {{ section.settings.wave_speed  }};      /* ms per full cycle */
+  const WAVE_AMP   = {{ section.settings.wave_amplitude }};   /* px */
+  const WAVE_FREQ  = {{ section.settings.wave_frequency }};   /* waves across width */
+
+  const section = document.getElementById('prs-' + SID);
+  if (!section) return;
+
+  /* ====================================================
+     WAVE — Canvas-based organic sine morph
+  ==================================================== */
+  function initWave(canvasEl, fromColor, toColor, flip) {
+    if (!canvasEl) return;
+
+    const ctx = canvasEl.getContext('2d');
+    let W, H;
+    let raf;
+
+    /* Multiple overlapping sine layers for depth */
+    const LAYERS = [
+      { freq: WAVE_FREQ,       amp: WAVE_AMP,        speed: 1,    phase: 0    },
+      { freq: WAVE_FREQ * 1.6, amp: WAVE_AMP * 0.5,  speed: 1.4,  phase: 2.1  },
+      { freq: WAVE_FREQ * 0.7, amp: WAVE_AMP * 0.35, speed: 0.75, phase: 1.05 },
+    ];
+
+    function resize() {
+      W = canvasEl.offsetWidth || window.innerWidth;
+      H = WAVE_H;
+      canvasEl.width  = W * window.devicePixelRatio;
+      canvasEl.height = H * window.devicePixelRatio;
+      canvasEl.style.height = H + 'px';
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    }
+
+    function draw(ts) {
+      ctx.clearRect(0, 0, W, H);
+
+      const t = ts / WAVE_SPEED;
+
+      /* Build composite wave = sum of layers */
+      ctx.beginPath();
+
+      const steps = W * 2;
+      const dx    = W / steps;
+
+      /* Start corner */
+      if (flip) {
+        ctx.moveTo(0, H);
+      } else {
+        ctx.moveTo(0, 0);
+      }
+
+      for (let i = 0; i <= steps; i++) {
+        const x = i * dx;
+        let y = 0;
+        LAYERS.forEach(l => {
+          y += Math.sin((x / W) * Math.PI * 2 * l.freq + t * l.speed + l.phase) * l.amp;
+        });
+
+        const baseY = flip ? 0 : H;
+        const wy    = baseY + (flip ? 1 : -1) * (WAVE_AMP * 1.2 / 2 + y);
+        ctx.lineTo(x, wy);
+      }
+
+      /* Close to fill */
+      if (flip) {
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+      } else {
+        ctx.lineTo(W, 0);
+        ctx.lineTo(0, 0);
+      }
+
+      ctx.closePath();
+      ctx.fillStyle = toColor;
+      ctx.fill();
+
+      raf = requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', () => { resize(); }, { passive: true });
+    raf = requestAnimationFrame(draw);
+  }
+
+  const canTop = document.getElementById('prs-wave-top-' + SID);
+  const canBot = document.getElementById('prs-wave-bot-' + SID);
+
+  /* Top wave: outer → band */
+  initWave(canTop, OUTER_BG, BAND_BG, false);
+  /* Bottom wave: band → outer (flipped) */
+  initWave(canBot, BAND_BG, OUTER_BG, true);
+
+  /* ====================================================
+     INTERSECTION OBSERVER → trigger animations
+  ==================================================== */
+  let triggered = false;
+
+  const io = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !triggered) {
+      triggered = true;
+      section.classList.add('is-visible');
+      animateRings();
+      io.disconnect();
+    }
+  }, { threshold: 0.2 });
+
+  io.observe(section);
+
+  /* ====================================================
+     RING + COUNT-UP ANIMATION
+  ==================================================== */
+  function easeOutExpo(t) {
+    return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  }
+
+  function animateRings() {
+    const arcs    = section.querySelectorAll('.prs__ring-arc');
+    const numEls  = section.querySelectorAll('.prs__ring-num');
+
+    arcs.forEach((arc, idx) => {
+      const pct   = parseFloat(arc.dataset.pct)  || 0;
+      const circ  = parseFloat(arc.dataset.circ) || 283;
+      const dash  = (pct / 100) * circ;
+      const delay = 150 + idx * 130;
+
+      setTimeout(() => {
+        arc.style.strokeDasharray = dash.toFixed(2) + ' ' + circ.toFixed(2);
+      }, delay);
+    });
+
+    numEls.forEach((el, idx) => {
+      const target  = parseFloat(el.dataset.target) || 0;
+      const delay   = 150 + idx * 130;
+      const dur     = 1500;
+      const start   = performance.now();
+
+      function tick(now) {
+        const elapsed  = now - start - delay;
+        if (elapsed < 0) { requestAnimationFrame(tick); return; }
+
+        const progress = Math.min(elapsed / dur, 1);
+        const eased    = easeOutExpo(progress);
+        el.textContent = Math.round(eased * target);
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = target;
+          el.style.transform = 'scale(1.18)';
+          setTimeout(() => { el.style.transform = 'scale(1)'; }, 250);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    });
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Results Wave Section",
+  "tag": "section",
+  "class": "prs-section-wrap",
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "━━  Colors  ━━"
+    },
+    {
+      "type": "color",
+      "id": "outer_bg",
+      "label": "Page / Outer Background",
+      "default": "#111318"
+    },
+    {
+      "type": "color",
+      "id": "band_bg",
+      "label": "Band Background",
+      "default": "#f2c12e"
+    },
+
+    {
+      "type": "header",
+      "content": "━━  Wave Settings  ━━"
+    },
+    {
+      "type": "range",
+      "id": "wave_height",
+      "min": 40,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "label": "Wave Height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "wave_amplitude",
+      "min": 4,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Wave Amplitude (height of ripple)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "wave_frequency",
+      "min": 1,
+      "max": 6,
+      "step": 0.5,
+      "label": "Wave Frequency (number of waves)",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "wave_speed",
+      "min": 2000,
+      "max": 9000,
+      "step": 500,
+      "unit": "ms",
+      "label": "Wave Speed (higher = slower)",
+      "default": 7000
+    },
+
+    {
+      "type": "header",
+      "content": "━━  Band Layout  ━━"
+    },
+    {
+      "type": "range",
+      "id": "band_pad_v",
+      "min": 20,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Band Vertical Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "band_pad_h",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Band Horizontal Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "band_min_height",
+      "min": 200,
+      "max": 700,
+      "step": 20,
+      "unit": "px",
+      "label": "Band Minimum Height",
+      "default": 380
+    },
+    {
+      "type": "range",
+      "id": "stat_gap",
+      "min": 12,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "label": "Gap Between Stats",
+      "default": 36
+    },
+
+    {
+      "type": "header",
+      "content": "━━  Left Column Text  ━━"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Label",
+      "default": "Results"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#c0392b"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Eyebrow Font Size",
+      "default": 13
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Title",
+      "default": "PROVEN RESULTS"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#0d0f14"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 48
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body Text",
+      "default": "Over 300 people have trusted us and are already working on offshore platforms today. Thanks to our guidance, they landed their first contracts faster, increased their earnings, and gained the freedom they always dreamed of."
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body Text Color",
+      "default": "#1c1f28"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Body Font Size",
+      "default": 15
+    },
+
+    {
+      "type": "header",
+      "content": "━━  Stat 1  ━━"
+    },
+    {
+      "type": "range",
+      "id": "s1_pct",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "label": "Percentage",
+      "default": 94
+    },
+    {
+      "type": "textarea",
+      "id": "s1_txt",
+      "label": "Description",
+      "default": "Noticed that an improved CV significantly increased responses from offshore companies."
+    },
+
+    {
+      "type": "header",
+      "content": "━━  Stat 2  ━━"
+    },
+    {
+      "type": "range",
+      "id": "s2_pct",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "label": "Percentage",
+      "default": 92
+    },
+    {
+      "type": "textarea",
+      "id": "s2_txt",
+      "label": "Description",
+      "default": "Received an interview invitation within the first 6 weeks of using the package."
+    },
+
+    {
+      "type": "header",
+      "content": "━━  Stat 3  ━━"
+    },
+    {
+      "type": "range",
+      "id": "s3_pct",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "label": "Percentage",
+      "default": 95
+    },
+    {
+      "type": "textarea",
+      "id": "s3_txt",
+      "label": "Description",
+      "default": "Confirmed that Telegram access and job offers shortened their path to the first contract."
+    },
+
+    {
+      "type": "header",
+      "content": "━━  Ring Style  ━━"
+    },
+    {
+      "type": "range",
+      "id": "ring_size",
+      "min": 64,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "label": "Ring Diameter",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "ring_stroke",
+      "min": 3,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "label": "Ring Stroke Width",
+      "default": 6
+    },
+    {
+      "type": "color",
+      "id": "ring_track",
+      "label": "Ring Track Color",
+      "default": "rgba(0,0,0,0.12)"
+    },
+    {
+      "type": "color",
+      "id": "ring_color",
+      "label": "Ring Progress Color",
+      "default": "#0d0f14"
+    },
+    {
+      "type": "color",
+      "id": "ring_num_color",
+      "label": "Ring Number Color",
+      "default": "#0d0f14"
+    },
+    {
+      "type": "range",
+      "id": "ring_num_size",
+      "min": 12,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Ring Number Font Size",
+      "default": 22
+    },
+
+    {
+      "type": "header",
+      "content": "━━  Stat Text  ━━"
+    },
+    {
+      "type": "color",
+      "id": "stat_text_color",
+      "label": "Stat Text Color",
+      "default": "#1c1f28"
+    },
+    {
+      "type": "range",
+      "id": "stat_text_size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Stat Text Font Size",
+      "default": 14
+    }
+
+  ],
+  "presets": [
+    {
+      "name": "Results Wave Section"
+    }
+  ]
+}
+{% endschema %}

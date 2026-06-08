@@ -1,0 +1,417 @@
+{% comment %}
+  Section 02: What You Will Learn
+  Offshore Career Training - Premium Product Page
+{% endcomment %}
+
+<style>
+  .wyl-section {
+    background-color: {{ section.settings.bg_color }};
+    padding: {{ section.settings.section_padding_desktop }}px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wyl-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, {{ section.settings.gold_color }}, transparent);
+  }
+
+  .wyl-container {
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .wyl-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .wyl-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: {{ section.settings.eyebrow_size_desktop }}px;
+    font-weight: 700;
+    color: {{ section.settings.gold_color }};
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .wyl-eyebrow::before,
+  .wyl-eyebrow::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: {{ section.settings.gold_color }};
+    opacity: 0.5;
+  }
+
+  .wyl-title {
+    font-size: {{ section.settings.title_size_desktop }}px;
+    font-weight: 800;
+    color: {{ section.settings.text_color }};
+    line-height: 1.2;
+    font-family: 'Georgia', serif;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+
+  .wyl-desc {
+    font-size: {{ section.settings.desc_size_desktop }}px;
+    color: {{ section.settings.muted_color }};
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .wyl-grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+    gap: 20px;
+  }
+
+  .wyl-card {
+    background: {{ section.settings.card_bg_color }};
+    border: 1px solid rgba(212,164,55,0.12);
+    border-left: 3px solid {{ section.settings.gold_color }};
+    border-radius: 8px;
+    padding: 22px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+  }
+
+  .wyl-card:hover {
+    transform: translateY(-3px);
+    border-left-color: {{ section.settings.gold_color }};
+    border-color: {{ section.settings.gold_color }};
+    box-shadow: 0 8px 32px rgba(212,164,55,0.12);
+  }
+
+  .wyl-check-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    background: {{ section.settings.gold_color }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .wyl-check-icon svg {
+    width: 12px;
+    height: 12px;
+    stroke: #061A36;
+    fill: none;
+    stroke-width: 3;
+  }
+
+  .wyl-card-text {
+    font-size: {{ section.settings.card_text_size_desktop }}px;
+    color: {{ section.settings.text_color }};
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
+  @media (max-width: 1024px) {
+    .wyl-grid {
+      grid-template-columns: repeat({{ section.settings.columns_tablet }}, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .wyl-section {
+      padding: {{ section.settings.section_padding_mobile }}px 0;
+    }
+
+    .wyl-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .wyl-title {
+      font-size: {{ section.settings.title_size_mobile }}px;
+    }
+
+    .wyl-desc {
+      font-size: {{ section.settings.desc_size_mobile }}px;
+    }
+
+    .wyl-card-text {
+      font-size: {{ section.settings.card_text_size_mobile }}px;
+    }
+
+    .wyl-eyebrow {
+      font-size: {{ section.settings.eyebrow_size_mobile }}px;
+    }
+
+    .wyl-header {
+      margin-bottom: 36px;
+    }
+  }
+</style>
+
+<section class="wyl-section" id="wyl-{{ section.id }}">
+  <div class="wyl-container">
+    <div class="wyl-header">
+      <div class="wyl-eyebrow">{{ section.settings.eyebrow | default: 'Learning Outcomes' }}</div>
+      <h2 class="wyl-title">{{ section.settings.title | default: 'What You Will Learn' }}</h2>
+      {% if section.settings.description != blank %}
+        <p class="wyl-desc">{{ section.settings.description }}</p>
+      {% endif %}
+    </div>
+
+    <div class="wyl-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'outcome' %}
+          <div class="wyl-card" {{ block.shopify_attributes }}>
+            <div class="wyl-check-icon">
+              <svg viewBox="0 0 12 12"><polyline points="1 6 4.5 9.5 11 2.5"/></svg>
+            </div>
+            <span class="wyl-card-text">{{ block.settings.outcome_text }}</span>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "02 - What You Will Learn",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#071E3D"
+    },
+    {
+      "type": "color",
+      "id": "gold_color",
+      "label": "Gold / Accent Color",
+      "default": "#D4A437"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted Text Color",
+      "default": "#A8BACF"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background",
+      "default": "#0A2347"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_desktop",
+      "label": "Section Padding Desktop",
+      "min": 40,
+      "max": 140,
+      "step": 10,
+      "default": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_mobile",
+      "label": "Section Padding Mobile",
+      "min": 30,
+      "max": 100,
+      "step": 10,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Font Sizes - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "label": "Title Size (Desktop)",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size_desktop",
+      "label": "Eyebrow Size (Desktop)",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_size_desktop",
+      "label": "Description Size (Desktop)",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "default": 17,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_text_size_desktop",
+      "label": "Card Text Size (Desktop)",
+      "min": 13,
+      "max": 20,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Font Sizes - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "Title Size (Mobile)",
+      "min": 20,
+      "max": 44,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size_mobile",
+      "label": "Eyebrow Size (Mobile)",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_size_mobile",
+      "label": "Description Size (Mobile)",
+      "min": 13,
+      "max": 18,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_text_size_mobile",
+      "label": "Card Text Size (Mobile)",
+      "min": 13,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Grid Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns (Desktop)",
+      "options": [
+        { "value": "2", "label": "2 Columns" },
+        { "value": "3", "label": "3 Columns" },
+        { "value": "4", "label": "4 Columns" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "columns_tablet",
+      "label": "Columns (Tablet)",
+      "options": [
+        { "value": "1", "label": "1 Column" },
+        { "value": "2", "label": "2 Columns" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Label",
+      "default": "Learning Outcomes"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "What You Will Learn"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Section Description"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "outcome",
+      "name": "Learning Outcome",
+      "settings": [
+        {
+          "type": "text",
+          "id": "outcome_text",
+          "label": "Outcome Text",
+          "default": "Understand offshore industry structure and key roles"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "02 - What You Will Learn",
+      "blocks": [
+        { "type": "outcome", "settings": { "outcome_text": "Understand offshore industry structure and key roles" } },
+        { "type": "outcome", "settings": { "outcome_text": "Build a professional, ATS-ready offshore CV" } },
+        { "type": "outcome", "settings": { "outcome_text": "Master offshore interview techniques and common questions" } },
+        { "type": "outcome", "settings": { "outcome_text": "Navigate offshore recruitment agencies effectively" } },
+        { "type": "outcome", "settings": { "outcome_text": "Understand safety certifications and medical requirements" } },
+        { "type": "outcome", "settings": { "outcome_text": "Identify high-demand roles in oil, gas, and marine sectors" } },
+        { "type": "outcome", "settings": { "outcome_text": "Create a compelling LinkedIn profile for offshore jobs" } },
+        { "type": "outcome", "settings": { "outcome_text": "Understand offshore pay structures and contracts" } },
+        { "type": "outcome", "settings": { "outcome_text": "Write effective cover letters for offshore applications" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

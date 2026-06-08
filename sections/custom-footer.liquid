@@ -1,0 +1,498 @@
+{% comment %}
+  ============================================================
+  WORK OFFSHORE — PREMIUM FOOTER
+  4 Columns | Gradient Top Border | Customizable via Editor
+  ============================================================
+{% endcomment %}
+
+<style>
+/* ============================================================
+   CSS VARIABLES (Mapped from Theme Editor)
+============================================================ */
+#shopify-section-{{ section.id }} {
+  --wo-ft-bg: {{ section.settings.bg_color }};
+  --wo-ft-heading: {{ section.settings.heading_color }};
+  --wo-ft-text: {{ section.settings.text_color }};
+  --wo-ft-hover: {{ section.settings.hover_color }};
+  --wo-ft-accent: {{ section.settings.accent_color }};
+  
+  --wo-ft-pad-top-desk: {{ section.settings.pad_top_desk }}px;
+  --wo-ft-pad-bot-desk: {{ section.settings.pad_bot_desk }}px;
+  --wo-ft-pad-x-desk: {{ section.settings.pad_x_desk }}px;
+
+  --wo-ft-pad-top-mob: {{ section.settings.pad_top_mob }}px;
+  --wo-ft-pad-bot-mob: {{ section.settings.pad_bot_mob }}px;
+  --wo-ft-pad-x-mob: {{ section.settings.pad_x_mob }}px;
+}
+
+/* ============================================================
+   SECTION LAYOUT
+============================================================ */
+.wo-footer {
+  position: relative;
+  background-color: var(--wo-ft-bg);
+  padding: var(--wo-ft-pad-top-desk) var(--wo-ft-pad-x-desk) var(--wo-ft-pad-bot-desk);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  color: var(--wo-ft-text);
+  overflow: hidden;
+}
+
+/* Top Gradient Line */
+.wo-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02) 0%, var(--wo-ft-accent) 50%, rgba(255,255,255,0.02) 100%);
+  opacity: 0.6;
+}
+
+.wo-footer__inner {
+  max-width: 1540px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+/* ============================================================
+   COLUMN HEADINGS
+============================================================ */
+.wo-ft-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wo-ft-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 24px 0;
+}
+
+/* ============================================================
+   BLOCK: BRAND INFO
+============================================================ */
+.wo-ft-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.wo-ft-logo {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.wo-ft-logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.wo-ft-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--wo-ft-text);
+  margin: 0;
+  max-width: 90%;
+}
+
+/* ============================================================
+   BLOCK: MENU
+============================================================ */
+.wo-ft-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wo-ft-menu__link {
+  color: var(--wo-ft-text);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.25s ease;
+}
+
+.wo-ft-menu__link:hover {
+  color: var(--wo-ft-hover);
+}
+
+/* ============================================================
+   BLOCK: CONNECT (ICONS + COPYRIGHT)
+============================================================ */
+.wo-ft-connect {
+  display: flex;
+  flex-direction: column;
+}
+
+.wo-ft-icons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.wo-ft-icon {
+  color: var(--wo-ft-text);
+  transition: color 0.25s ease, transform 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wo-ft-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.wo-ft-icon:hover {
+  color: var(--wo-ft-hover);
+  transform: translateY(-2px);
+}
+
+.wo-ft-copy {
+  font-family: 'Space Mono', 'Courier New', Courier, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1024px) {
+  .wo-footer__inner {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wo-footer {
+    padding: var(--wo-ft-pad-top-mob) var(--wo-ft-pad-x-mob) var(--wo-ft-pad-bot-mob);
+  }
+  .wo-footer__inner {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+  .wo-ft-desc {
+    max-width: 100%;
+  }
+}
+</style>
+
+<footer class="wo-footer" role="contentinfo">
+  <div class="wo-footer__inner">
+    
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        
+        <!-- BLOCK 1: BRAND INFO -->
+        {%- when 'brand' -%}
+          <div class="wo-ft-brand" {{ block.shopify_attributes }}>
+            {%- if block.settings.logo != blank -%}
+              <a href="{{ routes.root_url }}" class="wo-ft-logo" style="max-width: {{ block.settings.logo_width }}px;">
+                <img src="{{ block.settings.logo | image_url: width: 400 }}" alt="{{ shop.name }}" loading="lazy">
+              </a>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="wo-ft-desc">{{ block.settings.text | newline_to_br }}</p>
+            {%- endif -%}
+          </div>
+
+        <!-- BLOCK 2: MENU -->
+        {%- when 'menu' -%}
+          <div class="wo-ft-col" {{ block.shopify_attributes }}>
+            {%- if block.settings.title != blank -%}
+              <h3 class="wo-ft-title">{{ block.settings.title }}</h3>
+            {%- endif -%}
+            
+            {%- if block.settings.menu != blank -%}
+              <ul class="wo-ft-menu">
+                {%- for link in linklists[block.settings.menu].links -%}
+                  <li><a href="{{ link.url }}" class="wo-ft-menu__link">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+
+        <!-- BLOCK 3: CONNECT (SOCIAL & COPYRIGHT) -->
+        {%- when 'connect' -%}
+          <div class="wo-ft-connect" {{ block.shopify_attributes }}>
+            {%- if block.settings.title != blank -%}
+              <h3 class="wo-ft-title">{{ block.settings.title }}</h3>
+            {%- endif -%}
+            
+            <div class="wo-ft-icons">
+              {%- if block.settings.url_globe != blank -%}
+                <a href="{{ block.settings.url_globe }}" class="wo-ft-icon" aria-label="Website" target="_blank">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    <path d="M2 12h20"></path>
+                  </svg>
+                </a>
+              {%- endif -%}
+              
+              {%- if block.settings.url_mail != blank -%}
+                <a href="{{ block.settings.url_mail }}" class="wo-ft-icon" aria-label="Email">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </a>
+              {%- endif -%}
+
+              {%- if block.settings.url_briefcase != blank -%}
+                <a href="{{ block.settings.url_briefcase }}" class="wo-ft-icon" aria-label="Careers/Jobs" target="_blank">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                </a>
+              {%- endif -%}
+            </div>
+
+            {%- if block.settings.copyright != blank -%}
+              <div class="wo-ft-copy">
+                &copy; {{ 'now' | date: "%Y" }} {{ block.settings.copyright | newline_to_br }}
+              </div>
+            {%- endif -%}
+          </div>
+
+      {%- endcase -%}
+    {%- endfor -%}
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "WO Premium Footer",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "━━ Colors ━━"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#0a0b0d"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text & Link Color",
+      "default": "#8a8d98"
+    },
+    {
+      "type": "color",
+      "id": "hover_color",
+      "label": "Hover Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Top Gradient Line Color",
+      "default": "#e8a020"
+    },
+    {
+      "type": "header",
+      "content": "━━ Padding (Desktop) ━━"
+    },
+    {
+      "type": "range",
+      "id": "pad_top_desk",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_bot_desk",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_x_desk",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Horizontal Padding",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "━━ Padding (Mobile) ━━"
+    },
+    {
+      "type": "range",
+      "id": "pad_top_mob",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "pad_bot_mob",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "pad_x_mob",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Horizontal Padding",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand Info",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo Image"
+        },
+        {
+          "type": "range",
+          "id": "logo_width",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "px",
+          "label": "Logo Max Width",
+          "default": 100
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description Text",
+          "default": "Precision in every nautical mile. The global standard for offshore career transition."
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Navigation Menu",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Heading",
+          "default": "EXPLORE"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Select Menu"
+        }
+      ]
+    },
+    {
+      "type": "connect",
+      "name": "Connect / Social",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Heading",
+          "default": "CONNECT"
+        },
+        {
+          "type": "url",
+          "id": "url_globe",
+          "label": "Globe Icon URL"
+        },
+        {
+          "type": "url",
+          "id": "url_mail",
+          "label": "Mail Icon URL",
+          "info": "Example: mailto:info@domain.com"
+        },
+        {
+          "type": "url",
+          "id": "url_briefcase",
+          "label": "Briefcase Icon URL"
+        },
+        {
+          "type": "textarea",
+          "id": "copyright",
+          "label": "Copyright Text",
+          "default": "WORK OFFSHORE. ALL RIGHTS RESERVED.\nPRECISION IN EVERY NAUTICAL MILE.",
+          "info": "The current year is added automatically before this text."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WO Premium Footer",
+      "blocks": [
+        {
+          "type": "brand"
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "title": "EXPLORE"
+          }
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "title": "SUPPORT"
+          }
+        },
+        {
+          "type": "connect"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

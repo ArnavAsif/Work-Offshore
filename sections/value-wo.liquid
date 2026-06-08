@@ -1,0 +1,505 @@
+{% comment %}
+  ============================================================
+  WORK OFFSHORE — VALUE PROPOSITION SECTION
+  Customizable typography, padding, and colors via Theme Editor
+  ============================================================
+{% endcomment %}
+
+<style>
+/* ============================================================
+   CSS VARIABLES (Mapped from Theme Editor)
+============================================================ */
+#shopify-section-{{ section.id }} {
+  /* Colors */
+  --wo-vp-bg: {{ section.settings.bg_color }};
+  --wo-vp-card-bg: {{ section.settings.card_bg }};
+  --wo-vp-accent: {{ section.settings.accent_color }};
+  --wo-vp-text-main: {{ section.settings.text_color_main }};
+  --wo-vp-text-sub: {{ section.settings.text_color_sub }};
+  
+  /* Desktop Typography */
+  --wo-vp-title-desk: {{ section.settings.title_size_desktop }}px;
+  --wo-vp-card-title-desk: {{ section.settings.card_title_size_desktop }}px;
+
+  /* Mobile Typography */
+  --wo-vp-title-mob: {{ section.settings.title_size_mobile }}px;
+  --wo-vp-card-title-mob: {{ section.settings.card_title_size_mobile }}px;
+
+  /* Desktop Padding */
+  --wo-vp-pad-top-desk: {{ section.settings.pad_top_desktop }}px;
+  --wo-vp-pad-bot-desk: {{ section.settings.pad_bot_desktop }}px;
+  --wo-vp-pad-x-desk: {{ section.settings.pad_x_desktop }}px;
+
+  /* Mobile Padding */
+  --wo-vp-pad-top-mob: {{ section.settings.pad_top_mobile }}px;
+  --wo-vp-pad-bot-mob: {{ section.settings.pad_bot_mobile }}px;
+  --wo-vp-pad-x-mob: {{ section.settings.pad_x_mobile }}px;
+}
+
+/* ============================================================
+   SECTION LAYOUT
+============================================================ */
+.wo-value-prop {
+  background-color: var(--wo-vp-bg);
+  padding: var(--wo-vp-pad-top-desk) var(--wo-vp-pad-x-desk) var(--wo-vp-pad-bot-desk);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  color: var(--wo-vp-text-main);
+}
+
+.wo-vp-inner {
+  max-width: 1540px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   HEADER AREA
+============================================================ */
+.wo-vp-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.wo-vp-subtitle {
+  color: var(--wo-vp-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.wo-vp-title {
+  font-size: var(--wo-vp-title-desk);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--wo-vp-text-main);
+}
+
+/* ============================================================
+   GRID & CARDS
+============================================================ */
+.wo-vp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.wo-vp-card {
+  background: var(--wo-vp-card-bg);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent; /* Default no visible border */
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease;
+}
+
+.wo-vp-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* Highlighted Card (Gold Border) */
+.wo-vp-card--highlight {
+  border-color: var(--wo-vp-accent);
+}
+
+/* Icons */
+.wo-vp-icon {
+  margin-bottom: 24px;
+  color: var(--wo-vp-accent);
+  display: flex;
+  align-items: center;
+}
+
+.wo-vp-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Card Content */
+.wo-vp-card-title {
+  font-size: var(--wo-vp-card-title-desk);
+  font-weight: 700;
+  color: var(--wo-vp-text-main);
+  margin: 0 0 16px 0;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.wo-vp-card-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--wo-vp-text-sub);
+  margin: 0;
+}
+
+/* ============================================================
+   RESPONSIVE (MOBILE SPECIFIC)
+============================================================ */
+@media (max-width: 1024px) {
+  .wo-vp-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wo-value-prop {
+    padding: var(--wo-vp-pad-top-mob) var(--wo-vp-pad-x-mob) var(--wo-vp-pad-bot-mob);
+  }
+  .wo-vp-title {
+    font-size: var(--wo-vp-title-mob);
+  }
+  .wo-vp-card-title {
+    font-size: var(--wo-vp-card-title-mob);
+  }
+  .wo-vp-card {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 500px) {
+  .wo-vp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<section class="wo-value-prop">
+  <div class="wo-vp-inner">
+    
+    <!-- Section Header -->
+    <div class="wo-vp-header">
+      {%- if section.settings.subtitle != blank -%}
+        <span class="wo-vp-subtitle">{{ section.settings.subtitle }}</span>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h2 class="wo-vp-title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="wo-vp-grid">
+      {%- for block in section.blocks -%}
+        <div class="wo-vp-card {% if block.settings.highlight %}wo-vp-card--highlight{% endif %}" {{ block.shopify_attributes }}>
+          
+          <!-- Icon Output -->
+          <div class="wo-vp-icon">
+            {%- if block.settings.custom_svg != blank -%}
+              {{ block.settings.custom_svg }}
+            {%- else -%}
+              {%- case block.settings.icon -%}
+                {%- when 'salary' -%}
+                  <svg viewBox="0 0 24 24">
+                    <rect x="2" y="6" width="20" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2" />
+                    <path d="M6 12h.01M18 12h.01" />
+                  </svg>
+                {%- when 'umbrella' -%}
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2v12" />
+                    <path d="M12 14a2 2 0 002 2" />
+                    <path d="M22 12A10 10 0 002 12h20z" />
+                  </svg>
+                {%- when 'compass' -%}
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                  </svg>
+                {%- when 'growth' -%}
+                  <svg viewBox="0 0 24 24">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                    <polyline points="16 7 22 7 22 13" />
+                  </svg>
+              {%- endcase -%}
+            {%- endif -%}
+          </div>
+
+          <!-- Text Content -->
+          {%- if block.settings.title != blank -%}
+            <h3 class="wo-vp-card-title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          
+          {%- if block.settings.text != blank -%}
+            <div class="wo-vp-card-desc">
+              {{ block.settings.text }}
+            </div>
+          {%- endif -%}
+          
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "WO Value Proposition",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "━━ Content ━━"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "THE VALUE PROPOSITION"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Why the Ocean Calls."
+    },
+    {
+      "type": "header",
+      "content": "━━ Colors ━━"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background",
+      "default": "#0d1015"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Gold)",
+      "default": "#e8a020"
+    },
+    {
+      "type": "color",
+      "id": "text_color_main",
+      "label": "Main Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color_sub",
+      "label": "Sub Text Color",
+      "default": "#8a8d98"
+    },
+    {
+      "type": "header",
+      "content": "━━ Typography (Desktop) ━━"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Main Title Size",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Title Size",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "━━ Typography (Mobile) ━━"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 18,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Main Title Size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Title Size",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "━━ Padding (Desktop) ━━"
+    },
+    {
+      "type": "range",
+      "id": "pad_top_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_bot_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_x_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Horizontal Padding",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "━━ Padding (Mobile) ━━"
+    },
+    {
+      "type": "range",
+      "id": "pad_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "pad_bot_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "pad_x_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Horizontal Padding",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Value Prop Card",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Enable Gold Border (Highlight)",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Select Built-in Icon",
+          "options": [
+            { "value": "salary", "label": "Money / Salary" },
+            { "value": "umbrella", "label": "Umbrella / Freedom" },
+            { "value": "compass", "label": "Compass / Adventure" },
+            { "value": "growth", "label": "Arrow / Growth" }
+          ],
+          "default": "salary"
+        },
+        {
+          "type": "html",
+          "id": "custom_svg",
+          "label": "Custom SVG Code (Optional)",
+          "info": "Overrides the built-in icon above. Paste raw SVG code."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Card Description",
+          "default": "Explain the benefit or value proposition here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WO Value Proposition",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "highlight": true,
+            "icon": "salary",
+            "title": "High Salary",
+            "text": "Exceptional compensation packages with offshore tax benefits that accelerate wealth building."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "highlight": false,
+            "icon": "umbrella",
+            "title": "Freedom",
+            "text": "The 2:4 rotation gives you 8 months of vacation per year to travel, rest, or pursue passions."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "highlight": false,
+            "icon": "compass",
+            "title": "Adventure",
+            "text": "Work on the frontiers of engineering in one of the most challenging environments on Earth."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "highlight": false,
+            "icon": "growth",
+            "title": "Growth",
+            "text": "Elite training and career progression paths that are impossible to find in traditional onshore roles."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

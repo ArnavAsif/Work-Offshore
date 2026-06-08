@@ -1,0 +1,1328 @@
+{% comment %}
+  Section 01: Product Hero
+  Offshore Career Training - Premium Product Page
+{% endcomment %}
+
+<style>
+  :root {
+    --ph-bg: {{ section.settings.bg_color }};
+    --ph-gold: {{ section.settings.gold_color }};
+    --ph-text: {{ section.settings.text_color }};
+    --ph-muted: {{ section.settings.muted_color }};
+    --ph-card-bg: {{ section.settings.card_bg_color }};
+    --ph-title-size-desktop: {{ section.settings.title_size_desktop }}px;
+    --ph-title-size-mobile: {{ section.settings.title_size_mobile }}px;
+    --ph-subtitle-size-desktop: {{ section.settings.subtitle_size_desktop }}px;
+    --ph-subtitle-size-mobile: {{ section.settings.subtitle_size_mobile }}px;
+    --ph-body-size-desktop: {{ section.settings.body_size_desktop }}px;
+    --ph-body-size-mobile: {{ section.settings.body_size_mobile }}px;
+    --ph-price-size-desktop: {{ section.settings.price_size_desktop }}px;
+    --ph-price-size-mobile: {{ section.settings.price_size_mobile }}px;
+  }
+
+  .ph-section {
+    background-color: var(--ph-bg);
+    padding: 80px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ph-left{
+    order: 2;
+}
+
+  .ph-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ph-gold), transparent);
+  }
+
+  .ph-container {
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .ph-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  /* LEFT SIDE */
+  .ph-badge-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .ph-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ph-badge--discount {
+    background: var(--ph-gold);
+    color: #061A36;
+  }
+
+  .ph-badge--new {
+    background: transparent;
+    border: 1px solid var(--ph-gold);
+    color: var(--ph-gold);
+  }
+
+  .ph-title {
+    font-size: var(--ph-title-size-desktop);
+    font-weight: 800;
+    color: var(--ph-text);
+    line-height: 1.15;
+    margin: 0 0 14px;
+    font-family: 'Georgia', serif;
+    letter-spacing: -0.02em;
+  }
+
+  .ph-subtitle {
+    font-size: var(--ph-subtitle-size-desktop);
+    color: var(--ph-muted);
+    margin: 0 0 24px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .ph-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .ph-stars {
+    display: flex;
+    gap: 3px;
+  }
+
+  .ph-star {
+    color: var(--ph-gold);
+  }
+
+  .ph-star svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  .ph-rating-text {
+    color: var(--ph-text);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .ph-students-text {
+    color: var(--ph-muted);
+    font-size: 13px;
+    padding-left: 14px;
+    border-left: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .ph-benefits {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ph-benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--ph-muted);
+    font-size: var(--ph-body-size-desktop);
+    line-height: 1.5;
+  }
+
+  .ph-benefit-icon {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    color: var(--ph-gold);
+    margin-top: 1px;
+  }
+
+  /* ── Product Description ── */
+  .ph-description-wrap {
+    margin-top: 36px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(212,164,55,0.18);
+    position: relative;
+  }
+
+  .ph-description-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ph-gold);
+    margin-bottom: 18px;
+  }
+
+  .ph-description-label::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--ph-gold);
+    opacity: 0.4;
+  }
+
+  .ph-description-body {
+  color: var(--ph-muted);
+  font-size: var(--ph-body-size-desktop);
+  line-height: 1.8;
+  position: relative;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 8px;
+  transition: max-height 0.4s ease;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ph-gold) transparent;
+}
+/* Custom scrollbar — premium look */
+.ph-description-body::-webkit-scrollbar {
+  width: 6px;
+}
+.ph-description-body::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.04);
+  border-radius: 3px;
+}
+.ph-description-body::-webkit-scrollbar-thumb {
+  background: rgba(212,164,55,0.5);
+  border-radius: 3px;
+}
+.ph-description-body::-webkit-scrollbar-thumb:hover {
+  background: var(--ph-gold);
+}
+
+/* Collapsed state */
+.ph-description-body.ph-desc--collapsed {
+  max-height: 260px;
+  overflow: hidden;
+  padding-right: 0;
+}
+
+.ph-description-body.ph-desc--collapsed::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--ph-bg));
+  pointer-events: none;
+}
+  /* Rich text inside description */
+  .ph-description-body h1,
+  .ph-description-body h2,
+  .ph-description-body h3,
+  .ph-description-body h4 {
+    color: var(--ph-text);
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    margin: 20px 0 10px;
+    line-height: 1.3;
+  }
+
+  .ph-description-body h2 { font-size: calc(var(--ph-body-size-desktop) + 4px); }
+  .ph-description-body h3 { font-size: calc(var(--ph-body-size-desktop) + 2px); }
+  .ph-description-body h4 { font-size: var(--ph-body-size-desktop); }
+
+  .ph-description-body p {
+    margin: 0 0 14px;
+  }
+
+  .ph-description-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ph-description-body strong, 
+  .ph-description-body b {
+    color: var(--ph-text);
+    font-weight: 700;
+  }
+
+  .ph-description-body em {
+    color: var(--ph-gold);
+    font-style: normal;
+  }
+
+  .ph-description-body ul,
+  .ph-description-body ol {
+    padding-left: 0;
+    margin: 0 0 16px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ph-description-body ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-left: 0;
+  }
+
+  .ph-description-body ul li::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    min-width: 6px;
+    border-radius: 50%;
+    background: var(--ph-gold);
+    margin-top: 8px;
+  }
+
+  .ph-description-body ol {
+    counter-reset: ph-desc-counter;
+  }
+
+  .ph-description-body ol li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    counter-increment: ph-desc-counter;
+  }
+
+  .ph-description-body ol li::before {
+    content: counter(ph-desc-counter);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    background: rgba(212,164,55,0.12);
+    border: 1px solid rgba(212,164,55,0.3);
+    border-radius: 50%;
+    color: var(--ph-gold);
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .ph-description-body a {
+    color: var(--ph-gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ph-description-body a:hover {
+    opacity: 0.8;
+  }
+
+  .ph-description-body blockquote {
+    border-left: 3px solid var(--ph-gold);
+    margin: 16px 0;
+    padding: 12px 16px;
+    background: rgba(212,164,55,0.06);
+    border-radius: 0 6px 6px 0;
+    font-style: italic;
+    color: var(--ph-muted);
+  }
+
+  .ph-description-body hr {
+    border: none;
+    border-top: 1px solid rgba(212,164,55,0.18);
+    margin: 20px 0;
+  }
+
+  /* Read more toggle */
+  .ph-read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    background: none;
+    border: none;
+    color: var(--ph-gold);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    letter-spacing: 0.03em;
+    transition: opacity 0.2s;
+  }
+
+  .ph-read-more-btn:hover {
+    opacity: 0.75;
+  }
+
+  .ph-read-more-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.5;
+    transition: transform 0.25s ease;
+  }
+
+  .ph-read-more-btn.expanded svg {
+    transform: rotate(180deg);
+  }
+
+  /* PURCHASE CARD */
+  .ph-purchase-card {
+    background: var(--ph-card-bg);
+    border: 1px solid rgba(212,164,55,0.25);
+    border-radius: 12px;
+    padding: 32px;
+    position: relative;
+  }
+
+  .ph-purchase-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--ph-gold);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .ph-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .ph-price {
+    font-size: var(--ph-price-size-desktop);
+    font-weight: 800;
+    color: var(--ph-gold);
+    font-family: 'Georgia', serif;
+  }
+
+  .ph-price-compare {
+    font-size: 18px;
+    color: var(--ph-muted);
+    text-decoration: line-through;
+    font-weight: 400;
+  }
+
+  .ph-savings-text {
+    font-size: 13px;
+    color: #4ade80;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  /* Gallery */
+  .ph-gallery {
+    position: relative;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,164,55,0.15);
+  }
+
+  .ph-main-image {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.35s ease;
+  }
+
+  /* Aspect ratio via setting */
+  {% case section.settings.image_aspect_ratio %}
+    {% when '1/1' %}
+      .ph-main-image { aspect-ratio: 1 / 1; }
+    {% when '4/3' %}
+      .ph-main-image { aspect-ratio: 4 / 3; }
+    {% when '16/9' %}
+      .ph-main-image { aspect-ratio: 16 / 9; }
+    {% when '3/2' %}
+      .ph-main-image { aspect-ratio: 3 / 2; }
+    {% when '3/4' %}
+      .ph-main-image { aspect-ratio: 3 / 4; }
+    {% when '2/3' %}
+      .ph-main-image { aspect-ratio: 2 / 3; }
+    {% else %}
+      .ph-main-image { aspect-ratio: 4 / 3; }
+  {% endcase %}
+
+  .ph-thumbnails {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .ph-thumb {
+    width: 72px;
+    height: 54px;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+    opacity: 0.65;
+    background: rgba(255,255,255,0.05);
+    flex-shrink: 0;
+  }
+
+  .ph-thumb.active,
+  .ph-thumb:hover {
+    border-color: var(--ph-gold);
+    opacity: 1;
+  }
+
+  .ph-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Trust Badges */
+  .ph-trust-badges {
+    display: none;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .ph-trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: rgba(212,164,55,0.08);
+    border: 1px solid rgba(212,164,55,0.2);
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--ph-gold);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .ph-trust-badge svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    flex-shrink: 0;
+  }
+
+  /* Variant Picker */
+  .ph-variants {
+    margin-bottom: 20px;
+  }
+
+  .ph-variant-label {
+    font-size: 13px;
+    color: var(--ph-muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ph-variant-select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,164,55,0.3);
+    color: var(--ph-text);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .ph-variant-select:focus {
+    border-color: var(--ph-gold);
+  }
+
+  /* Buttons */
+  .ph-btn-buy {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--ph-gold);
+    color: #061A36;
+    font-weight: 800;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: opacity 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+
+  .ph-btn-buy:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    color: #061A36;
+  }
+
+  .ph-btn-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    color: var(--ph-gold);
+    font-weight: 700;
+    font-size: 15px;
+    border: 2px solid var(--ph-gold);
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background 0.2s, color 0.2s, opacity 0.2s;
+  }
+
+  .ph-btn-cart:hover:not(:disabled) {
+    background: rgba(212,164,55,0.1);
+  }
+
+  .ph-btn-cart:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .ph-btn-cart--loading .ph-btn-spinner {
+    display: inline-block;
+  }
+
+  .ph-btn-spinner {
+    display: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(212,164,55,0.3);
+    border-top-color: var(--ph-gold);
+    border-radius: 50%;
+    animation: ph-spin 0.6s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes ph-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .ph-guarantee {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    color: var(--ph-muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .ph-guarantee svg {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    stroke: var(--ph-gold);
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  /* Sticky mobile bar */
+  .ph-sticky-mobile {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: var(--ph-bg);
+    border-top: 2px solid var(--ph-gold);
+    padding: 12px 16px;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ph-sticky-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ph-gold);
+    white-space: nowrap;
+  }
+
+  .ph-sticky-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px;
+    background: var(--ph-gold);
+    color: #061A36;
+    font-weight: 800;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+
+  .ph-sticky-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .ph-sticky-btn .ph-btn-spinner {
+    border-color: rgba(6,26,54,0.3);
+    border-top-color: #061A36;
+  }
+
+  @media (max-width: 900px) {
+    .ph-section {
+      padding: 40px 0 80px;
+    }
+
+    .ph-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .ph-title {
+      font-size: var(--ph-title-size-mobile);
+    }
+
+    .ph-subtitle {
+      font-size: var(--ph-subtitle-size-mobile);
+    }
+
+    .ph-price {
+      font-size: var(--ph-price-size-mobile);
+    }
+
+    .ph-benefit-item {
+      font-size: var(--ph-body-size-mobile);
+    }
+
+    .ph-description-body {
+      font-size: var(--ph-body-size-mobile);
+    }
+
+    .ph-purchase-card {
+      position: static;
+    }
+
+    .ph-sticky-mobile {
+      display: flex;
+    }
+    .ph-description-body {
+    max-height: 360px;
+  }
+  }
+</style>
+
+<section class="ph-section" id="ph-{{ section.id }}">
+  <div class="ph-container">
+    <div class="ph-grid">
+
+      <!-- LEFT SIDE -->
+      <div class="ph-left">
+
+        <!-- Top Badges -->
+        <div class="ph-badge-row">
+          {% if product.compare_at_price > product.price %}
+            {% assign savings_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+            <span class="ph-badge ph-badge--discount">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                <polyline points="17 6 23 6 23 12"/>
+              </svg>
+              {{ savings_pct }}% OFF
+            </span>
+          {% endif %}
+          {% if section.settings.show_new_badge %}
+            <span class="ph-badge ph-badge--new">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              {{ section.settings.new_badge_text | default: 'Best Seller' }}
+            </span>
+          {% endif %}
+        </div>
+
+        <h1 class="ph-title">{{ product.title }}</h1>
+        <p class="ph-subtitle">{{ section.settings.subtitle | default: product.metafields.custom.subtitle | default: 'The most comprehensive offshore career training program available online.' }}</p>
+
+        <!-- Rating -->
+        <div class="ph-rating-row">
+          <div class="ph-stars">
+            {% for i in (1..5) %}
+              <span class="ph-star">
+                <svg viewBox="0 0 24 24">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </span>
+            {% endfor %}
+          </div>
+          <span class="ph-rating-text">{{ section.settings.rating }}</span>
+          <span class="ph-students-text">
+            {{ section.settings.students_count }}
+            {{ section.settings.students_label }}
+          </span>
+        </div>
+
+        <!-- Benefits -->
+        <ul class="ph-benefits">
+          {% for block in section.blocks %}
+            {% if block.type == 'benefit' %}
+              <li class="ph-benefit-item" {{ block.shopify_attributes }}>
+                <span class="ph-benefit-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+                {{ block.settings.benefit_text }}
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+
+        <!-- ── Purchase Card (moved above description) ── -->
+        <div class="ph-purchase-card">
+
+          <!-- Price -->
+          <div class="ph-price-row">
+            <span class="ph-price">{{ product.price | money }}</span>
+            {% if product.compare_at_price > product.price %}
+              <span class="ph-price-compare">{{ product.compare_at_price | money }}</span>
+            {% endif %}
+          </div>
+          {% if product.compare_at_price > product.price %}
+            {% assign saved = product.compare_at_price | minus: product.price %}
+            <p class="ph-savings-text">You save {{ saved | money }} today</p>
+          {% endif %}
+
+          <!-- Trust Badges -->
+          <div class="ph-trust-badges">
+            <span class="ph-trust-badge">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Secure Payment
+            </span>
+            <span class="ph-trust-badge">
+              <svg viewBox="0 0 24 24">
+                <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              Instant Access
+            </span>
+            <span class="ph-trust-badge">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              Guaranteed
+            </span>
+          </div>
+
+          <!-- Variant Picker -->
+          {% if product.has_only_default_variant == false %}
+            {% for option in product.options_with_values %}
+              <div class="ph-variants">
+                <div class="ph-variant-label">{{ option.name }}</div>
+                <select
+                  class="ph-variant-select"
+                  id="ph-option-{{ forloop.index }}-{{ section.id }}"
+                  name="options[{{ option.name | escape }}]"
+                >
+                  {% for value in option.values %}
+                    <option value="{{ value | escape }}">{{ value }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <!-- Hidden variant ID -->
+          <input
+            type="hidden"
+            id="ph-variant-id-{{ section.id }}"
+            value="{{ product.selected_or_first_available_variant.id }}"
+          >
+
+          <!-- Buy Now -->
+          {% form 'product', product, id: 'ph-buynow-form-{{ section.id }}', novalidate: true %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            {{ form | payment_button }}
+          {% endform %}
+          <!-- Add To Cart -->
+          <button
+            type="button"
+            class="ph-btn-cart"
+            id="ph-atc-btn-{{ section.id }}"
+            aria-label="Add to cart"
+          >
+            <div class="ph-btn-spinner" id="ph-atc-spinner-{{ section.id }}"></div>
+            <svg
+              id="ph-atc-icon-{{ section.id }}"
+              width="16" height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span id="ph-atc-text-{{ section.id }}">Add To Cart</span>
+          </button>
+
+          <!-- Guarantee -->
+          <div class="ph-guarantee">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10" stroke-width="2"/>
+            </svg>
+            <span>{{ section.settings.guarantee_text | default: '30-day money back guarantee. No questions asked.' }}</span>
+          </div>
+
+        </div>
+        <!-- ── End Purchase Card ── -->
+
+        <!-- ── Product Description ── -->
+        {% if product.description != blank %}
+          <div class="ph-description-wrap">
+
+            <div class="ph-description-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              About This Course
+            </div>
+
+            <div
+              class="ph-description-body ph-desc--collapsed"
+              id="ph-desc-body-{{ section.id }}"
+            >
+              {{ product.description }}
+            </div>
+
+            <button
+              type="button"
+              class="ph-read-more-btn"
+              id="ph-read-more-{{ section.id }}"
+              aria-expanded="false"
+            >
+              <span id="ph-read-more-text-{{ section.id }}">Read More</span>
+              <svg viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+
+          </div>
+        {% endif %}
+        <!-- ── End Description ── -->
+
+      </div>
+
+      <!-- RIGHT SIDE (Image only) -->
+      <div class="ph-right">
+
+        <!-- Image Gallery -->
+        <div class="ph-gallery">
+          <img
+            id="ph-main-img-{{ section.id }}"
+            class="ph-main-image"
+            src="{{ product.featured_image | image_url: width: 800 }}"
+            alt="{{ product.featured_image.alt | escape }}"
+            width="800"
+            loading="eager"
+          >
+        </div>
+
+        {% if product.images.size > 1 %}
+          <div class="ph-thumbnails">
+            {% for image in product.images limit: 6 %}
+              <div
+                class="ph-thumb {% if forloop.first %}active{% endif %}"
+                onclick="phSwitchImg('{{ image | image_url: width: 800 }}', this, '{{ section.id }}')"
+              >
+                <img
+                  src="{{ image | image_url: width: 150 }}"
+                  alt="{{ image.alt | escape }}"
+                  width="150"
+                  loading="lazy"
+                >
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Sticky Mobile Bar -->
+<div class="ph-sticky-mobile" id="ph-sticky-{{ section.id }}">
+  <span class="ph-sticky-price">{{ product.price | money }}</span>
+  <button
+    type="button"
+    class="ph-sticky-btn"
+    id="ph-sticky-btn-{{ section.id }}"
+  >
+    <div class="ph-btn-spinner" id="ph-sticky-spinner-{{ section.id }}"></div>
+    <span id="ph-sticky-text-{{ section.id }}">Add To Cart</span>
+  </button>
+</div>
+
+<script>
+  /* ── Image Gallery ── */
+  function phSwitchImg(src, thumbEl, sectionId) {
+    var mainImg = document.getElementById('ph-main-img-' + sectionId);
+    mainImg.style.opacity = '0';
+    setTimeout(function () {
+      mainImg.src = src;
+      mainImg.style.opacity = '1';
+    }, 200);
+    var thumbs = thumbEl.closest('.ph-thumbnails').querySelectorAll('.ph-thumb');
+    thumbs.forEach(function (t) { t.classList.remove('active'); });
+    thumbEl.classList.add('active');
+  }
+
+  /* ── Read More Toggle ── */
+  (function () {
+    var sectionId  = '{{ section.id }}';
+    var descBody   = document.getElementById('ph-desc-body-'    + sectionId);
+    var readBtn    = document.getElementById('ph-read-more-'    + sectionId);
+    var readBtnTxt = document.getElementById('ph-read-more-text-' + sectionId);
+
+    if (!descBody || !readBtn) return;
+
+    /* Hide toggle if content is short enough */
+    if (descBody.scrollHeight <= 170) {
+      descBody.classList.remove('ph-desc--collapsed');
+      readBtn.style.display = 'none';
+      return;
+    }
+
+    var expanded = false;
+
+    readBtn.addEventListener('click', function () {
+      expanded = !expanded;
+
+      if (expanded) {
+        descBody.classList.remove('ph-desc--collapsed');
+        readBtnTxt.textContent = 'Show Less';
+        readBtn.classList.add('expanded');
+        readBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        descBody.classList.add('ph-desc--collapsed');
+        readBtnTxt.textContent = 'Read More';
+        readBtn.classList.remove('expanded');
+        readBtn.setAttribute('aria-expanded', 'false');
+        /* Scroll back to description top */
+        descBody.closest('.ph-description-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  })();
+
+  /* ── Add To Cart + Open Drawer ── */
+  (function () {
+    var sectionId     = '{{ section.id }}';
+    var atcBtn        = document.getElementById('ph-atc-btn-'       + sectionId);
+    var atcText       = document.getElementById('ph-atc-text-'      + sectionId);
+    var atcIcon       = document.getElementById('ph-atc-icon-'      + sectionId);
+    var atcSpinner    = document.getElementById('ph-atc-spinner-'   + sectionId);
+    var stickyBtn     = document.getElementById('ph-sticky-btn-'    + sectionId);
+    var stickyText    = document.getElementById('ph-sticky-text-'   + sectionId);
+    var stickySpinner = document.getElementById('ph-sticky-spinner-'+ sectionId);
+    var variantInput  = document.getElementById('ph-variant-id-'    + sectionId);
+
+    /* Variant selects */
+    {% unless product.has_only_default_variant %}
+      var variantData = {{ product.variants | json }};
+
+      function getSelectedVariant() {
+        var selected = {};
+        document.querySelectorAll('[id^="ph-option-"][id$="-{{ section.id }}"]').forEach(function (sel, i) {
+          selected[i] = sel.value;
+        });
+        return variantData.find(function (v) {
+          return v.options.every(function (opt, i) { return opt === selected[i]; });
+        });
+      }
+
+      document.querySelectorAll('[id^="ph-option-"][id$="-{{ section.id }}"]').forEach(function (sel) {
+        sel.addEventListener('change', function () {
+          var variant = getSelectedVariant();
+          if (variant && variantInput) variantInput.value = variant.id;
+        });
+      });
+    {% endunless %}
+
+    /* Loading state helpers */
+    function setLoading(on) {
+      if (atcBtn)        atcBtn.disabled                  = on;
+      if (atcBtn)        atcBtn.classList.toggle('ph-btn-cart--loading', on);
+      if (atcSpinner)    atcSpinner.style.display         = on ? 'inline-block' : 'none';
+      if (atcIcon)       atcIcon.style.display            = on ? 'none'         : 'inline-block';
+      if (atcText)       atcText.textContent              = on ? 'Adding...'    : 'Add To Cart';
+      if (stickyBtn)     stickyBtn.disabled               = on;
+      if (stickySpinner) stickySpinner.style.display      = on ? 'inline-block' : 'none';
+      if (stickyText)    stickyText.textContent           = on ? 'Adding...'    : 'Add To Cart';
+    }
+
+    async function addToCartAndOpenDrawer() {
+      var variantId = variantInput ? variantInput.value : null;
+      if (!variantId) { console.warn('[PH] No variant ID'); return; }
+
+      setLoading(true);
+      try {
+        var res = await fetch('/cart/add.js', {
+          method  : 'POST',
+          headers : { 'Content-Type': 'application/json' },
+          body    : JSON.stringify({ id: parseInt(variantId, 10), quantity: 1 })
+        });
+        if (!res.ok) {
+          var errData = await res.json().catch(function () { return {}; });
+          throw new Error(errData.description || 'Add to cart failed');
+        }
+        document.dispatchEvent(new CustomEvent('wo:open-cart'));
+      } catch (err) {
+        console.error('[PH] ATC error:', err);
+        alert(err.message || 'Could not add to cart. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    if (atcBtn)    atcBtn.addEventListener('click',    addToCartAndOpenDrawer);
+    if (stickyBtn) stickyBtn.addEventListener('click', addToCartAndOpenDrawer);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "01 - Product Hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#061A36"
+    },
+    {
+      "type": "color",
+      "id": "gold_color",
+      "label": "Gold / Accent Color",
+      "default": "#D4A437"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted / Body Text Color",
+      "default": "#A8BACF"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Purchase Card Background",
+      "default": "#0A2347"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Main Image Aspect Ratio",
+      "options": [
+        { "value": "1/1",  "label": "Square (1:1)" },
+        { "value": "4/3",  "label": "Landscape (4:3)" },
+        { "value": "3/2",  "label": "Photo (3:2)" },
+        { "value": "16/9", "label": "Widescreen (16:9)" },
+        { "value": "3/4",  "label": "Portrait (3:4)" },
+        { "value": "2/3",  "label": "Tall Portrait (2:3)" }
+      ],
+      "default": "4/3"
+    },
+    {
+      "type": "header",
+      "content": "Font Sizes — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "label": "Title Size (Desktop)",
+      "min": 28, "max": 72, "step": 2, "default": 48, "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size_desktop",
+      "label": "Subtitle Size (Desktop)",
+      "min": 14, "max": 28, "step": 1, "default": 18, "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size_desktop",
+      "label": "Body Text Size (Desktop)",
+      "min": 12, "max": 20, "step": 1, "default": 15, "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "price_size_desktop",
+      "label": "Price Size (Desktop)",
+      "min": 24, "max": 56, "step": 2, "default": 36, "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Font Sizes — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "Title Size (Mobile)",
+      "min": 22, "max": 48, "step": 2, "default": 32, "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size_mobile",
+      "label": "Subtitle Size (Mobile)",
+      "min": 13, "max": 22, "step": 1, "default": 16, "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size_mobile",
+      "label": "Body Text Size (Mobile)",
+      "min": 12, "max": 18, "step": 1, "default": 14, "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "price_size_mobile",
+      "label": "Price Size (Mobile)",
+      "min": 22, "max": 44, "step": 2, "default": 28, "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Product Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Rating (e.g. 4.9)",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "students_count",
+      "label": "Students Count",
+      "default": "2,400+"
+    },
+    {
+      "type": "text",
+      "id": "students_label",
+      "label": "Students Label",
+      "default": "students enrolled"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_new_badge",
+      "label": "Show Best Seller Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "new_badge_text",
+      "label": "Badge Label",
+      "default": "Best Seller"
+    },
+    {
+      "type": "textarea",
+      "id": "guarantee_text",
+      "label": "Guarantee Text",
+      "default": "30-day money back guarantee. No questions asked."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "benefit_text",
+          "label": "Benefit Text",
+          "default": "Industry-recognized certification included"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "01 - Product Hero",
+      "blocks": [
+        { "type": "benefit", "settings": { "benefit_text": "Industry-recognized certification included" } },
+        { "type": "benefit", "settings": { "benefit_text": "Professional CV templates for offshore roles" } },
+        { "type": "benefit", "settings": { "benefit_text": "Interview preparation with real scenarios" } },
+        { "type": "benefit", "settings": { "benefit_text": "Lifetime access with future updates" } },
+        { "type": "benefit", "settings": { "benefit_text": "Direct job placement guidance included" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

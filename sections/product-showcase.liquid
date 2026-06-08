@@ -1,0 +1,856 @@
+{% comment %}
+  ============================================================
+  WORK OFFSHORE — PRODUCT SHOWCASE SECTION
+  Updated: Added "Add to Cart" / "Adding..." text in buttons
+  ============================================================
+{% endcomment %}
+
+{%- liquid
+  assign col = collections[section.settings.collection]
+  assign product_limit = section.settings.product_limit
+  assign highlight_index = section.settings.highlight_index | plus: 0
+-%}
+
+<style>
+/* ============================================================
+   CSS VARIABLES (Mapped from Theme Editor)
+============================================================ */
+:root {
+  /* Background & Accents */
+  --wo-sc-bg: {{ section.settings.bg_color }};
+  --wo-sc-card-bg: {{ section.settings.card_bg }};
+  --wo-sc-card-top: {{ section.settings.card_top_bg }};
+  --wo-sc-accent: {{ section.settings.accent_color }};
+  
+  /* Text Colors */
+  --wo-sc-text-main: {{ section.settings.text_color_main }};
+  --wo-sc-text-sub: {{ section.settings.text_color_sub }};
+  --wo-sc-text-hover: {{ section.settings.text_color_hover }}; /* Text Hover */
+  
+  --wo-sc-border: rgba(255, 255, 255, 0.04);
+
+  /* Normal Button */
+  --wo-sc-btn-bg: {{ section.settings.btn_bg_color }};
+  --wo-sc-btn-icon: {{ section.settings.btn_icon_color }};
+  --wo-sc-btn-hover-bg: {{ section.settings.btn_hover_bg }};
+  --wo-sc-btn-hover-icon: {{ section.settings.btn_hover_icon }};
+
+  /* Highlight Button */
+  --wo-sc-btn-hl-bg: {{ section.settings.btn_highlight_bg_color }};
+  --wo-sc-btn-hl-icon: {{ section.settings.btn_highlight_icon_color }};
+  --wo-sc-btn-hl-hover-bg: {{ section.settings.btn_hl_hover_bg }};
+  --wo-sc-btn-hl-hover-icon: {{ section.settings.btn_hl_hover_icon }};
+
+  /* Desktop Typography */
+  --wo-sc-title-desk: {{ section.settings.title_size_desktop }}px;
+  --wo-sc-card-title-desk: {{ section.settings.card_title_size_desktop }}px;
+
+  /* Mobile Typography */
+  --wo-sc-title-mob: {{ section.settings.title_size_mobile }}px;
+  --wo-sc-card-title-mob: {{ section.settings.card_title_size_mobile }}px;
+
+  /* Desktop Padding */
+  --wo-sc-pad-top-desk: {{ section.settings.pad_top_desktop }}px;
+  --wo-sc-pad-bot-desk: {{ section.settings.pad_bot_desktop }}px;
+  --wo-sc-pad-x-desk: {{ section.settings.pad_x_desktop }}px;
+
+  /* Mobile Padding */
+  --wo-sc-pad-top-mob: {{ section.settings.pad_top_mobile }}px;
+  --wo-sc-pad-bot-mob: {{ section.settings.pad_bot_mobile }}px;
+  --wo-sc-pad-x-mob: {{ section.settings.pad_x_mobile }}px;
+}
+
+/* ============================================================
+   SECTION LAYOUT
+============================================================ */
+.wo-showcase {
+  background-color: var(--wo-sc-bg);
+  padding: var(--wo-sc-pad-top-desk) var(--wo-sc-pad-x-desk) var(--wo-sc-pad-bot-desk);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  color: var(--wo-sc-text-main);
+}
+
+.wo-showcase__inner {
+  max-width: 1540px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   HEADER AREA
+============================================================ */
+.wo-showcase__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.wo-showcase__title-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wo-showcase__subtitle {
+  color: var(--wo-sc-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.wo-showcase__title {
+  font-size: var(--wo-sc-title-desk);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--wo-sc-text-main);
+}
+
+.wo-showcase__link {
+  color: var(--wo-sc-text-sub);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease;
+  margin-bottom: 6px;
+}
+
+/* Text Hover for Section Link */
+.wo-showcase__link:hover {
+  color: var(--wo-sc-text-hover);
+}
+
+/* ============================================================
+   GRID & CARDS
+============================================================ */
+.wo-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.wo-card {
+  background: var(--wo-sc-card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease;
+  border: 1px solid var(--wo-sc-border);
+}
+
+.wo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Card Media (Top Half) */
+.wo-card__media {
+  height: 550px;
+  background: linear-gradient(180deg, var(--wo-sc-card-top) 0%, var(--wo-sc-card-bg) 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--wo-sc-border);
+}
+
+.wo-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.wo-card:hover .wo-card__media img {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+.wo-card__icon-fallback {
+  width: 64px;
+  height: 64px;
+  stroke: rgba(255,255,255,0.15);
+  stroke-width: 1.2;
+  fill: none;
+  transition: stroke 0.4s ease, transform 0.6s ease;
+}
+
+.wo-card:hover .wo-card__icon-fallback {
+  stroke: rgba(255,255,255,0.3);
+  transform: scale(1.1);
+}
+
+/* Badges */
+.wo-card__badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+.wo-badge-gold { background: var(--wo-sc-accent); color: #000; }
+.wo-badge-white { background: #ffffff; color: #000; }
+
+/* Card Content (Bottom Half) */
+.wo-card__info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.wo-card__title {
+  font-size: var(--wo-sc-card-title-desk);
+  font-weight: 700;
+  color: var(--wo-sc-text-main);
+  text-decoration: none;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease; /* Smooth transition added */
+}
+
+/* Text Hover for Product Title */
+.wo-card__title:hover {
+  color: var(--wo-sc-text-hover);
+}
+
+.wo-card__desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--wo-sc-text-sub);
+  margin-bottom: 24px;
+  display: none;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Card Footer (Price & Button) */
+.wo-card__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wo-card__price {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--wo-sc-accent);
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   ADD TO CART BUTTONS (NORMAL & HIGHLIGHT)
+============================================================ */
+.wo-card__add-btn {
+  height: 38px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Space between text and icon */
+  background: var(--wo-sc-btn-bg);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--wo-sc-btn-icon);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+
+.wo-card__add-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* Normal Button Hover */
+.wo-card__add-btn:hover:not(:disabled) {
+  background: var(--wo-sc-btn-hover-bg);
+  color: var(--wo-sc-btn-hover-icon);
+  border-color: transparent;
+  transform: scale(1.04);
+}
+
+/* Active state for all buttons */
+.wo-card__add-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.wo-card__add-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Highlight Card Specific Styling */
+.wo-card--highlight .wo-card__media {
+  background: linear-gradient(180deg, rgba(232, 160, 32, 0.15) 0%, var(--wo-sc-card-bg) 100%);
+}
+
+.wo-card--highlight .wo-card__icon-fallback {
+  stroke: var(--wo-sc-accent);
+  opacity: 0.8;
+  fill: rgba(232, 160, 32, 0.1); 
+}
+
+/* Highlight Button Base */
+.wo-card--highlight .wo-card__add-btn {
+  background: var(--wo-sc-btn-hl-bg);
+  border-color: var(--wo-sc-btn-hl-bg);
+  color: var(--wo-sc-btn-hl-icon);
+}
+
+/* Highlight Button Hover */
+.wo-card--highlight .wo-card__add-btn:hover:not(:disabled) {
+  background: var(--wo-sc-btn-hl-hover-bg);
+  color: var(--wo-sc-btn-hl-hover-icon);
+  border-color: transparent;
+  transform: scale(1.04);
+  box-shadow: 0 4px 15px rgba(232, 160, 32, 0.3);
+}
+
+/* Loading Spinner */
+.wo-btn-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: wo-sc-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes wo-sc-spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   RESPONSIVE (MOBILE SPECIFIC)
+============================================================ */
+@media (max-width: 1100px) {
+  .wo-showcase__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .wo-showcase {
+    padding: var(--wo-sc-pad-top-mob) var(--wo-sc-pad-x-mob) var(--wo-sc-pad-bot-mob);
+  }
+  .wo-showcase__subtitle{
+   text-align: center;
+}
+  .wo-showcase__title {
+    font-size: var(--wo-sc-title-mob);
+    text-align: center;
+  }
+  .wo-card__title {
+    font-size: var(--wo-sc-card-title-mob);
+  }
+  .wo-showcase__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .wo-card__add-btn {
+    padding: 0 12px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wo-showcase__grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<section class="wo-showcase">
+  <div class="wo-showcase__inner">
+    
+    <!-- Section Header -->
+    <div class="wo-showcase__header">
+      <div class="wo-showcase__title-area">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="wo-showcase__subtitle">{{ section.settings.subtitle }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="wo-showcase__title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+      </div>
+      
+      {%- if section.settings.link_text != blank and section.settings.link_url != blank -%}
+        <a href="{{ section.settings.link_url }}" class="wo-showcase__link">{{ section.settings.link_text }} &rarr;</a>
+      {%- endif -%}
+    </div>
+
+    <!-- Products Grid -->
+    <div class="wo-showcase__grid">
+      {%- if col != blank and col.products_count > 0 -%}
+        {%- for product in col.products limit: product_limit -%}
+          {%- liquid
+            assign is_highlight = false
+            if forloop.index == highlight_index
+              assign is_highlight = true
+            endif
+          -%}
+          
+          <div class="wo-card {% if is_highlight %}wo-card--highlight{% endif %}">
+            
+            <!-- Media Area -->
+            <a href="{{ product.url }}" class="wo-card__media">
+              {%- if product.tags contains 'Best Seller' or product.tags contains 'best seller' -%}
+                <span class="wo-card__badge wo-badge-gold">Best Seller</span>
+              {%- elsif product.tags contains 'Most Popular' or product.tags contains 'most popular' -%}
+                <span class="wo-card__badge wo-badge-white">Most Popular</span>
+              {%- endif -%}
+
+              {%- if product.featured_image -%}
+                <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
+              {%- else -%}
+                <svg class="wo-card__icon-fallback" viewBox="0 0 24 24">
+                  {%- if forloop.index == 1 -%}
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  {%- elsif forloop.index == 2 -%}
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                  {%- elsif forloop.index == 3 -%}
+                    <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+                    <polyline points="17 2 12 7 7 2"/>
+                    <line x1="12" y1="11" x2="12" y2="17"/>
+                    <line x1="9" y1="14" x2="15" y2="14"/>
+                  {%- else -%}
+                    <path d="M6 3h12l4 6-10 12L2 9l4-6z"/>
+                    <path d="M2 9h20"/>
+                    <path d="M12 21V9"/>
+                    <path d="M6 3l6 6"/>
+                    <path d="M18 3l-6 6"/>
+                  {%- endif -%}
+                </svg>
+              {%- endif -%}
+            </a>
+
+            <!-- Info Area -->
+            <div class="wo-card__info">
+              <a href="{{ product.url }}" class="wo-card__title">{{ product.title }}</a>
+              
+              <div class="wo-card__desc">
+                {%- if product.metafields.custom.short_description != blank -%}
+                  {{ product.metafields.custom.short_description }}
+                {%- else -%}
+                  {{ product.description | strip_html | truncate: 110 }}
+                {%- endif -%}
+              </div>
+
+              <!-- Footer (Price + Add) -->
+              <div class="wo-card__footer">
+                <span class="wo-card__price">{{ product.price | money | replace: '.', 'TEMP' | replace: ',', '.' | replace: 'TEMP', ',' }}</span>
+                
+                {%- if product.available -%}
+                  <button class="wo-card__add-btn wo-ajax-add" data-variant-id="{{ product.selected_or_first_available_variant.id }}" aria-label="Add to cart">
+                    <span>Add to Cart</span>
+                    <svg viewBox="0 0 24 24">
+                       <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" fill="none" stroke="currentColor" stroke-width="2"/>
+                       <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2"/>
+                       <path d="M12 10v6M9 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                {%- else -%}
+                  <button class="wo-card__add-btn" disabled aria-label="Sold Out">
+                    <span>Sold Out</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  </button>
+                {%- endif -%}
+              </div>
+            </div>
+
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- ONBOARDING / EMPTY STATE -->
+        {%- for i in (1..4) -%}
+          <div class="wo-card {% if forloop.index == 4 %}wo-card--highlight{% endif %}">
+            <div class="wo-card__media">
+               <svg class="wo-card__icon-fallback" viewBox="0 0 24 24">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+               </svg>
+            </div>
+            <div class="wo-card__info">
+              <span class="wo-card__title">Example Product {{ i }}</span>
+              <p class="wo-card__desc">This is a placeholder description. Select a collection in the section settings to display real products.</p>
+              <div class="wo-card__footer">
+                <span class="wo-card__price">{{ 3990 | money | replace: '.', 'TEMP' | replace: ',', '.' | replace: 'TEMP', ',' }}</span>
+                <button class="wo-card__add-btn" disabled>
+                   <span>Sold Out</span>
+                   <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2"/><path d="M12 10v6M9 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const addButtons = document.querySelectorAll('.wo-ajax-add');
+
+  addButtons.forEach(btn => {
+    btn.addEventListener('click', async function(e) {
+      e.preventDefault();
+      
+      const variantId = this.getAttribute('data-variant-id');
+      if (!variantId) return;
+
+      const originalHTML = this.innerHTML;
+      this.innerHTML = '<span>Adding...</span><div class="wo-btn-spinner"></div>';
+      this.disabled = true;
+
+      try {
+        const res = await fetch(window.Shopify.routes.root + 'cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: variantId, quantity: 1 })
+        });
+
+        if (!res.ok) throw new Error('Failed to add item to cart');
+
+        // Allow Header fetch interceptor to catch up
+        setTimeout(() => {
+          // Note: IDs and Class updated to match the latest header code!
+          const deskCartBtn = document.getElementById('wo-cart-desk');
+          const mobCartBtn = document.getElementById('wo-cart-mob');
+          const cartDrawer = document.getElementById('wo-cart-drawer');
+          
+          // Check if drawer is closed using the new 'is-open' class
+          if (cartDrawer && !cartDrawer.classList.contains('is-open')) {
+            const isDeskVisible = deskCartBtn && window.getComputedStyle(deskCartBtn).display !== 'none';
+            
+            // Programmatically click the visible button to trigger header's built-in open function
+            if (isDeskVisible) {
+              deskCartBtn.click();
+            } else if (mobCartBtn) {
+              mobCartBtn.click();
+            }
+          }
+        }, 120);
+
+      } catch (err) {
+        console.error('[WO Showcase Error]:', err);
+        alert('There was an issue adding this item to the cart.');
+      } finally {
+        this.innerHTML = originalHTML;
+        this.disabled = false;
+      }
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "WO Product Showcase",
+  "tag": "section",
+  "class": "section-wo-showcase",
+  "settings": [
+    {
+      "type": "header",
+      "content": "━━ Content ━━"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "STORE"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Premium Career Resources."
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link Text",
+      "default": "View All Products"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "label": "Number of products to show",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "highlight_index",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "label": "Highlight Product Number",
+      "info": "Applies the gold gradient/button to the Nth product in the grid.",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "━━ Main Colors ━━"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#0a0b0d"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background",
+      "default": "#111317"
+    },
+    {
+      "type": "color",
+      "id": "card_top_bg",
+      "label": "Card Gradient Top",
+      "default": "#1c1f26"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Gold)",
+      "default": "#e8a020"
+    },
+    {
+      "type": "color",
+      "id": "text_color_main",
+      "label": "Main Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color_sub",
+      "label": "Sub Text Color",
+      "default": "#8a8d98"
+    },
+    {
+      "type": "header",
+      "content": "━━ Hover Colors ━━"
+    },
+    {
+      "type": "color",
+      "id": "text_color_hover",
+      "label": "Text/Link Hover Color",
+      "default": "#e8a020"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Normal Button Background",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "btn_icon_color",
+      "label": "Normal Button Text/Icon Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg",
+      "label": "Normal Button Hover Background",
+      "default": "rgba(255,255,255,0.12)"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_icon",
+      "label": "Normal Button Hover Text/Icon Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_highlight_bg_color",
+      "label": "Highlight Button Background",
+      "default": "#e8a020"
+    },
+    {
+      "type": "color",
+      "id": "btn_highlight_icon_color",
+      "label": "Highlight Button Text/Icon Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_hl_hover_bg",
+      "label": "Highlight Button Hover Background",
+      "default": "#f5b031"
+    },
+    {
+      "type": "color",
+      "id": "btn_hl_hover_icon",
+      "label": "Highlight Button Hover Text/Icon Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "━━ Typography (Desktop) ━━"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Main Title Size",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Title Size",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "━━ Typography (Mobile) ━━"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 18,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Main Title Size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Title Size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "━━ Padding (Desktop) ━━"
+    },
+    {
+      "type": "range",
+      "id": "pad_top_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_bot_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_x_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Horizontal Padding",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "━━ Padding (Mobile) ━━"
+    },
+    {
+      "type": "range",
+      "id": "pad_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "pad_bot_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "pad_x_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Horizontal Padding",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "WO Product Showcase",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

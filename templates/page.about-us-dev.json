@@ -1,0 +1,374 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-about-2-page",
+      "blocks": {
+        "d4bab6c1-ab4b-442b-8884-47890038f054": {
+          "type": "content",
+          "settings": {
+            "title": "",
+            "content": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque non nulla nulla de tincidunt risus morbi ultricies est ditae odio mmultrices.",
+            "content_max_width": 550,
+            "align": "center",
+            "content_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "d4bab6c1-ab4b-442b-8884-47890038f054"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "full",
+        "padding_full_width": 0,
+        "show_breadcrumb": true,
+        "breadcrumb_color": "#ffffff",
+        "breadcrumb_alignment": "center",
+        "show_page_title": true,
+        "page_title_color": "#ffffff",
+        "page_title_alignment": "center",
+        "about_bg_image_height": 270,
+        "enable_parallax": true,
+        "menu": "",
+        "menu_bar_background": "#fafafa",
+        "menu_bar_border": "rgba(0,0,0,0)",
+        "menu_item_background": "",
+        "menu_item_text_color": "#3c3c3c",
+        "menu_item_background_color_h": "",
+        "menu_item_text_color_h": "#232323",
+        "mg_top_desktop": 0,
+        "mg_top_tablet": 0,
+        "mg_top_mobile": 0,
+        "mg_bottom_desktop": 0,
+        "mg_bottom_tablet": 0,
+        "mg_bottom_mobile": 0
+      }
+    },
+    "1647318656cd128338": {
+      "type": "rich-text",
+      "blocks": {
+        "164731865614d84454-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "About Me",
+            "heading_size": 30,
+            "heading_size_mb": 24,
+            "heading_line_height": 1,
+            "heading_color": "#f7ca5d"
+          }
+        }
+      },
+      "block_order": [
+        "164731865614d84454-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "container",
+        "padding_full_width": 0,
+        "enable_border_top": false,
+        "enable_border_bottom": false,
+        "color_border_bottom": "#000000",
+        "enable_minus_mg_top": false,
+        "minus_spacing_top": -100,
+        "rich_text_bg": "#000000",
+        "rich_text_bg_gradient": "",
+        "enable_column": false,
+        "content_align": "center",
+        "mg_top_desktop": 60,
+        "mg_top_tablet": 50,
+        "mg_top_mobile": 35,
+        "mg_bottom_desktop": 60,
+        "mg_bottom_tablet": 40,
+        "mg_bottom_mobile": 35
+      }
+    },
+    "image_banner_NnjwPd": {
+      "type": "image-banner",
+      "blocks": {
+        "small_img_Hg6a8F": {
+          "type": "smallImg",
+          "settings": {
+            "row_reverse": false,
+            "image_width": "25",
+            "image": "shopify://shop_images/WhatsApp_Image_2025-07-09_at_1.17.12_PM_1_75e5e3ab-009a-47aa-8304-172feb0956af.webp",
+            "flying_effect": false,
+            "small_img_block_style": "style_3",
+            "enable_divider": true,
+            "divider_bg_color": "",
+            "content_spacing_right": 50,
+            "button_spacing_left": 50,
+            "button_pos_from_center": 0,
+            "content_pos_from_center": 0,
+            "divider_position_from_center": 0,
+            "small_banner_bg_color": "",
+            "mg_bottom_icon": 25,
+            "image_behavior": "none",
+            "sub_title": "",
+            "letter_spacing_sub_title": "",
+            "font_size_sub_title": 14,
+            "font_size_sub_title_mb": 14,
+            "margin_bottom_sub_title": 14,
+            "margin_bottom_sub_title_mb": 14,
+            "sub_heading_font": "font_1",
+            "font_weight_sub_title": "700",
+            "sub_title_position": "sub_title_above",
+            "color_sub_title": "#232323",
+            "heading": "About Me",
+            "letter_spacing_heading": "",
+            "font_size_heading": 40,
+            "font_size_heading_mb": 30,
+            "margin_bottom_heading": 20,
+            "margin_bottom_heading_mb": 15,
+            "font_weight_heading": "600",
+            "color_heading": "#f8c53a",
+            "text": "I’m Patricius, 33 years old, and I’ve been working offshore for the past 6 years with three different companies. It’s more than just a job — it’s something I’m genuinely proud of. The environment is fantastic, the pay is great, and with a 2-weeks-on / 4-weeks-off schedule, I get plenty of time to actually live life.\n\n<br/>\n\nWorking offshore has brought me a lot of satisfaction — but getting into the industry wasn’t easy. I had no idea where to start, wasted time following bad advice, and made mistakes that could’ve been avoided. That’s exactly why I created this guide: to give you a clear, proven path without all the guesswork. Just what actually works — straight from someone who’s been through it.",
+            "font_size_des": 18,
+            "font_size_des_mb": 19,
+            "line_height_des": 26,
+            "margin_bottom_des": 35,
+            "margin_bottom_des_mb": 25,
+            "color_des": "#ffffff",
+            "content_width": 975,
+            "align": "left",
+            "enable_content_border": false,
+            "content_border_color": "#232323",
+            "video_link": "",
+            "adaptive_height_video": "56",
+            "icon_style": "style_1",
+            "color_icon": "#fff",
+            "bg_color_icon": "#000",
+            "button_style": "style_1",
+            "btn_text": "",
+            "link": "",
+            "button_1_width": 235,
+            "enable_button_custom_border": false,
+            "button_color": "#fff",
+            "button_border": "#232323",
+            "button_background": "#232323",
+            "button_background_gradient": "",
+            "button_color_hover": "#fff",
+            "button_border_hover": "#232323",
+            "button_background_hover": "#232323",
+            "button_background_gradient_hover": "",
+            "btn_2_text": "Shop Now",
+            "link_btn_2": "",
+            "button_2_width": 235,
+            "button_2_color": "#fff",
+            "button_2_border": "#232323",
+            "button_2_background": "#232323",
+            "button_2_background_gradient": "",
+            "button_2_color_hover": "#fff",
+            "button_2_border_hover": "#232323",
+            "button_2_background_hover": "#232323",
+            "button_2_background_gradient_hover": "",
+            "button_2_spacing_top": 10
+          }
+        }
+      },
+      "block_order": [
+        "small_img_Hg6a8F"
+      ],
+      "custom_css": [
+        "div#halo-image-banner-template--27967436718452__image_banner_NnjwPd {background: #041529;}"
+      ],
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "id_section": "",
+        "container": "1570",
+        "padding_full_width": 0,
+        "display_type": "slide",
+        "enable_arrows": false,
+        "arrows_position": "",
+        "enable_dots": false,
+        "enable_autoplay": false,
+        "list_gap": 0,
+        "image_banner_title": "",
+        "enable_border_title": false,
+        "color_title": "#202020",
+        "fontsize_title": 24,
+        "fontsize_title_mb": 20,
+        "margin_bottom_title": 25,
+        "image_banner_des": "",
+        "color_des": "#202020",
+        "fontsize_des": 16,
+        "title_align": "center",
+        "style_bg": "none",
+        "bg_color": "#041529",
+        "bg_color_gradient": "",
+        "mg_top_desktop": 50,
+        "mg_top_tablet": 50,
+        "mg_top_mobile": 50,
+        "mg_bottom_desktop": 50,
+        "mg_bottom_tablet": 50,
+        "mg_bottom_mobile": 50
+      }
+    },
+    "rich_text_9e8jDz": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_dXD9FM": {
+          "type": "heading",
+          "settings": {
+            "heading": "IMPORTANT Notice:",
+            "heading_size": 30,
+            "heading_size_mb": 30,
+            "heading_line_height": 1.3,
+            "heading_color": "#232323"
+          }
+        },
+        "text_KpDXda": {
+          "type": "text",
+          "settings": {
+            "text": "<p>All of my products and services including the Guide, ProBundle, and the Elite Program  are based on my personal offshore experience and industry knowledge. I do not speak on behalf of my employer, and I do not offer jobs. My role is to provide guidance, training, tools, and support to help you become a strong candidate..</p>",
+            "text_size": 18,
+            "text_size_mb": 19,
+            "text_font_weight": "400",
+            "text_line_height": 1.5,
+            "margin_top_text": 20,
+            "text_color": "#3c3c3c",
+            "text_width": "800px"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dXD9FM",
+        "text_KpDXda"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "container": "container",
+        "padding_full_width": 0,
+        "enable_border_top": false,
+        "enable_border_bottom": false,
+        "color_border_bottom": "#e8e8e8",
+        "enable_minus_mg_top": false,
+        "minus_spacing_top": -100,
+        "rich_text_bg": "#fff",
+        "rich_text_bg_gradient": "",
+        "enable_column": false,
+        "content_align": "center",
+        "mg_top_desktop": 50,
+        "mg_top_tablet": 50,
+        "mg_top_mobile": 50,
+        "mg_bottom_desktop": 50,
+        "mg_bottom_tablet": 50,
+        "mg_bottom_mobile": 50
+      }
+    },
+    "bento_masonry_ykcnzf": {
+      "type": "bento-masonry",
+      "blocks": {
+        "image_p3k6HL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC09722-web.webp",
+            "video": ""
+          }
+        },
+        "image_MQwWPC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_3552.avif",
+            "video": ""
+          }
+        },
+        "image_R7c4Nx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_34.png",
+            "video": ""
+          }
+        },
+        "image_EbfaLn": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_3551.avif",
+            "video": ""
+          }
+        },
+        "image_3fktAq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_3553.jpg",
+            "video": ""
+          }
+        },
+        "image_mVUXpa": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_3557_458c19db-93c0-4a9d-adec-73cfd052134c.webp",
+            "video": ""
+          }
+        },
+        "image_Ywmfhk": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_3885.webp",
+            "video": ""
+          }
+        },
+        "image_yH7Wec": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Gjoa_platform-1024x662-1.webp",
+            "video": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_p3k6HL",
+        "image_MQwWPC",
+        "image_R7c4Nx",
+        "image_EbfaLn",
+        "image_3fktAq",
+        "image_mVUXpa",
+        "image_Ywmfhk",
+        "image_yH7Wec"
+      ],
+      "name": "Bento Masonry",
+      "settings": {
+        "title": "Reflections Of Experiences",
+        "subtitle": "A visually engaging look back at our collaborative moments.",
+        "header_align": "center",
+        "header_margin": 40,
+        "title_color": "#f8c53a",
+        "title_size_dt": 40,
+        "title_size_mb": 32,
+        "title_weight": "600",
+        "sub_color": "#ffffff",
+        "sub_size_dt": 18,
+        "sub_size_mb": 19,
+        "sub_weight": "400",
+        "container_width": 1540,
+        "cols_desktop": 4,
+        "row_height_dt": 240,
+        "gap_dt": 16,
+        "row_height_mb": 200,
+        "gap_mb": 12,
+        "bg_color": "#041529",
+        "border_radius": 24,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_top_mb": 20,
+        "padding_bottom_mb": 20,
+        "hover_zoom": 1.1
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1647318656cd128338",
+    "image_banner_NnjwPd",
+    "rich_text_9e8jDz",
+    "bento_masonry_ykcnzf"
+  ]
+}

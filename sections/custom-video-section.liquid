@@ -1,0 +1,657 @@
+{%- comment -%}
+  Premium Video Showcase with Theme Editor Controls & Auto-Thumbnails
+{%- endcomment -%}
+
+<style>
+  /* Dynamic Settings from Theme Editor */
+  #PVS-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top_desk }}px;
+    padding-bottom: {{ section.settings.padding_bottom_desk }}px;
+    --accent-color: {{ section.settings.accent_color }};
+    --transition-speed: 0.3s;
+    overflow: hidden;
+  }
+
+  #PVS-{{ section.id }} .pvs-title {
+    color: {{ section.settings.title_color }};
+    font-size: {{ section.settings.title_size_desk }}px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+
+  #PVS-{{ section.id }} .pvs-subtitle {
+    color: {{ section.settings.subtitle_color }};
+    font-size: {{ section.settings.subtitle_size_desk }}px;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Structural & Shared Styling */
+  .pvs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .pvs-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  /* Main Player Area */
+  .pvs-main-player-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid color-mix(in srgb, var(--accent-color) 20%, transparent);
+    transition: opacity 0.4s ease-in-out;
+  }
+
+  .pvs-main-player-wrapper.is-transitioning {
+    opacity: 0.5;
+  }
+
+  .pvs-main-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    transition: transform 0.5s ease;
+  }
+
+  .pvs-main-player-wrapper:hover .pvs-main-thumbnail {
+    transform: scale(1.02);
+  }
+
+  .pvs-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background-color: color-mix(in srgb, var(--accent-color) 90%, transparent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    border: none;
+    outline: none;
+    transition: all var(--transition-speed) ease;
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent-color) 40%, transparent);
+  }
+
+  .pvs-play-btn::before {
+    content: '';
+    position: absolute;
+    top: -10px; left: -10px; right: -10px; bottom: -10px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    animation: pvs-pulse 2s infinite;
+  }
+
+  @keyframes pvs-pulse {
+    0% { transform: scale(0.9); opacity: 1; }
+    100% { transform: scale(1.3); opacity: 0; }
+  }
+
+  .pvs-play-btn:hover {
+    background-color: var(--accent-color);
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--accent-color) 80%, transparent);
+  }
+
+  .pvs-play-icon {
+    width: 0;
+    height: 0;
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    border-left: 24px solid #fff; /* White play icon triangle */
+    margin-left: 6px;
+  }
+
+  .pvs-video-embed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    border: none;
+    background: #000;
+  }
+
+  /* Slider Area (Thumbnails Only) */
+  .pvs-slider-wrapper {
+    display: none;
+    position: relative;
+    width: 100%;
+  }
+
+  .pvs-slider {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 10px 0;
+  }
+  
+  .pvs-slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pvs-thumb-item {
+    flex: 0 0 240px;
+    scroll-snap-align: start;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    transition: all var(--transition-speed) ease;
+    border: 2px solid transparent;
+    outline: none;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+
+  .pvs-thumb-item.is-active {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--accent-color) 60%, transparent);
+  }
+
+  .pvs-thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-speed) ease;
+  }
+
+  .pvs-thumb-item:not(.is-active):hover img {
+    transform: scale(1.1);
+  }
+
+  .pvs-thumb-item::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    transition: background var(--transition-speed) ease;
+    pointer-events: none;
+  }
+
+  .pvs-thumb-item:hover::after,
+  .pvs-thumb-item.is-active::after {
+    background: transparent;
+  }
+
+  .pvs-thumb-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--accent-color);
+    z-index: 2;
+    transition: opacity var(--transition-speed);
+  }
+
+  .pvs-thumb-item:hover .pvs-thumb-play-icon,
+  .pvs-thumb-item.is-active .pvs-thumb-play-icon {
+    opacity: 0;
+  }
+
+  .pvs-thumb-play-icon::before {
+    content: '';
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 10px solid var(--accent-color);
+    margin-left: 3px;
+  }
+
+  /* Mobile Overrides */
+  @media screen and (max-width: 768px) {
+    #PVS-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mob }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mob }}px;
+    }
+    #PVS-{{ section.id }} .pvs-title {
+      font-size: {{ section.settings.title_size_mob }}px;
+    }
+    #PVS-{{ section.id }} .pvs-subtitle {
+      font-size: {{ section.settings.subtitle_size_mob }}px;
+    }
+    .pvs-thumb-item {
+      flex: 0 0 160px;
+    }
+    .pvs-play-btn {
+      width: 60px;
+      height: 60px;
+    }
+    .pvs-play-icon {
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 18px solid #fff;
+    }
+  }
+</style>
+
+<div id="PVS-{{ section.id }}">
+  <div class="pvs-container">
+    
+    <div class="pvs-header">
+      {% if section.settings.title != blank %}
+        <h2 class="pvs-title">{{ section.settings.title }}</h2>
+      {% endif %}
+      {% if section.settings.subtitle != blank %}
+        <p class="pvs-subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+    </div>
+
+    {% if section.blocks.size > 0 %}
+      
+      {%- comment -%} Determine first video thumbnail logic {%- endcomment -%}
+      {%- assign first_video = section.blocks.first -%}
+      {%- assign first_thumb_url = '' -%}
+      
+      {%- if first_video.settings.thumbnail != blank -%}
+        {%- assign first_thumb_url = first_video.settings.thumbnail | img_url: '1200x' -%}
+      {%- elsif first_video.settings.video_type == 'youtube' -%}
+        {%- assign yt_url = first_video.settings.video_url -%}
+        {%- assign yt_id = '' -%}
+        {%- if yt_url contains 'watch?v=' -%}
+          {%- assign yt_id = yt_url | split: 'v=' | last | split: '&' | first -%}
+        {%- elsif yt_url contains 'youtu.be/' -%}
+          {%- assign yt_id = yt_url | split: 'youtu.be/' | last | split: '?' | first -%}
+        {%- elsif yt_url contains 'shorts/' -%}
+          {%- assign yt_id = yt_url | split: 'shorts/' | last | split: '?' | first -%}
+        {%- elsif yt_url contains 'embed/' -%}
+          {%- assign yt_id = yt_url | split: 'embed/' | last | split: '?' | first -%}
+        {%- endif -%}
+        
+        {%- if yt_id != blank -%}
+          {%- assign first_thumb_url = 'https://img.youtube.com/vi/' | append: yt_id | append: '/maxresdefault.jpg' -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      <!-- Main Player -->
+      <div class="pvs-main-player-wrapper" 
+           id="PVS-MainPlayer-{{ section.id }}"
+           data-video-type="{{ first_video.settings.video_type }}"
+           data-video-url="{{ first_video.settings.video_url }}">
+        
+        {% if first_thumb_url != blank %}
+          <!-- onerror dynamically falls back to standard res if max res doesn't exist -->
+          <img class="pvs-main-thumbnail" 
+               src="{{ first_thumb_url }}" 
+               alt="Video Thumbnail" 
+               loading="lazy"
+               onerror="this.onerror=null; this.src='https://img.youtube.com/vi/{{ yt_id }}/hqdefault.jpg';">
+        {% else %}
+          <div class="pvs-main-thumbnail" style="background:#000;"></div>
+        {% endif %}
+        
+        <button class="pvs-play-btn" aria-label="Play Video" tabindex="0">
+          <span class="pvs-play-icon"></span>
+        </button>
+      </div>
+
+      <!-- Slider Thumbnails -->
+      <div class="pvs-slider-wrapper">
+        <div class="pvs-slider" role="list">
+          {% for block in section.blocks %}
+            
+            {%- comment -%} Thumbnail extraction logic per block {%- endcomment -%}
+            {%- assign thumb_url = '' -%}
+            {%- assign fallback_url = '' -%}
+            
+            {%- if block.settings.thumbnail != blank -%}
+              {%- assign thumb_url = block.settings.thumbnail | img_url: '600x' -%}
+            {%- elsif block.settings.video_type == 'youtube' -%}
+              {%- assign yt_url = block.settings.video_url -%}
+              {%- assign yt_id = '' -%}
+              {%- if yt_url contains 'watch?v=' -%}
+                {%- assign yt_id = yt_url | split: 'v=' | last | split: '&' | first -%}
+              {%- elsif yt_url contains 'youtu.be/' -%}
+                {%- assign yt_id = yt_url | split: 'youtu.be/' | last | split: '?' | first -%}
+              {%- elsif yt_url contains 'shorts/' -%}
+                {%- assign yt_id = yt_url | split: 'shorts/' | last | split: '?' | first -%}
+              {%- elsif yt_url contains 'embed/' -%}
+                {%- assign yt_id = yt_url | split: 'embed/' | last | split: '?' | first -%}
+              {%- endif -%}
+              
+              {%- if yt_id != blank -%}
+                {%- assign thumb_url = 'https://img.youtube.com/vi/' | append: yt_id | append: '/maxresdefault.jpg' -%}
+                {%- assign fallback_url = 'https://img.youtube.com/vi/' | append: yt_id | append: '/hqdefault.jpg' -%}
+              {%- endif -%}
+            {%- endif -%}
+
+            <div class="pvs-thumb-item {% if forloop.first %}is-active{% endif %}" 
+                 role="listitem"
+                 tabindex="0"
+                 data-video-type="{{ block.settings.video_type }}"
+                 data-video-url="{{ block.settings.video_url }}"
+                 data-image-url="{{ thumb_url }}"
+                 data-image-fallback="{{ fallback_url }}"
+                 {{ block.shopify_attributes }}>
+              
+              {% if thumb_url != blank %}
+                <img src="{{ thumb_url }}" 
+                     alt="Video Thumbnail" 
+                     loading="lazy"
+                     {% if fallback_url != blank %}onerror="this.onerror=null; this.src='{{ fallback_url }}';"{% endif %}>
+              {% else %}
+                <div style="width:100%; height:100%; background:#1a1a1a;"></div>
+              {% endif %}
+              
+              <div class="pvs-thumb-play-icon"></div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <p style="text-align:center;">Please add video blocks to this section.</p>
+    {% endif %}
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sectionId = '{{ section.id }}';
+    const sectionEl = document.getElementById(`PVS-${sectionId}`);
+    if (!sectionEl) return;
+
+    const mainPlayerWrapper = sectionEl.querySelector(`#PVS-MainPlayer-${sectionId}`);
+    if(!mainPlayerWrapper) return;
+    
+    const playBtn = mainPlayerWrapper.querySelector('.pvs-play-btn');
+    const mainThumbnail = mainPlayerWrapper.querySelector('.pvs-main-thumbnail');
+    const thumbnails = sectionEl.querySelectorAll('.pvs-thumb-item');
+
+    // Utility: Parse YouTube URL to create perfect Embed link
+    function getYouTubeEmbedUrl(url) {
+      let videoId = '';
+      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|shorts\/)([^#&?]*).*/;
+      const match = url.match(regExp);
+      
+      if (match && match[2].length === 11) {
+        videoId = match[2];
+      }
+      
+      if(videoId) {
+        return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+      }
+      return null;
+    }
+
+    // Handle Playing Video
+    function playVideo() {
+      const type = mainPlayerWrapper.getAttribute('data-video-type');
+      const url = mainPlayerWrapper.getAttribute('data-video-url');
+      
+      const existingMedia = mainPlayerWrapper.querySelector('.pvs-video-embed');
+      if (existingMedia) existingMedia.remove();
+
+      let mediaElement;
+
+      if (type === 'youtube') {
+        const embedUrl = getYouTubeEmbedUrl(url);
+        if(!embedUrl) {
+           alert("Invalid YouTube URL");
+           return;
+        }
+        mediaElement = document.createElement('iframe');
+        mediaElement.src = embedUrl;
+        mediaElement.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+        mediaElement.setAttribute('allowfullscreen', '');
+      } else if (type === 'mp4') {
+        mediaElement = document.createElement('video');
+        mediaElement.src = url;
+        mediaElement.controls = true;
+        mediaElement.autoplay = true;
+        mediaElement.playsInline = true;
+      }
+
+      if (mediaElement) {
+        mediaElement.classList.add('pvs-video-embed');
+        mainPlayerWrapper.appendChild(mediaElement);
+      }
+    }
+
+    // Handle Switching Videos via Thumbnails
+    function switchVideo(thumb) {
+      if (thumb.classList.contains('is-active')) return;
+
+      thumbnails.forEach(t => t.classList.remove('is-active'));
+      thumb.classList.add('is-active');
+
+      thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+      const newType = thumb.getAttribute('data-video-type');
+      const newUrl = thumb.getAttribute('data-video-url');
+      const newImg = thumb.getAttribute('data-image-url');
+      const newFallback = thumb.getAttribute('data-image-fallback');
+
+      mainPlayerWrapper.classList.add('is-transitioning');
+      
+      setTimeout(() => {
+        const existingMedia = mainPlayerWrapper.querySelector('.pvs-video-embed');
+        if (existingMedia) existingMedia.remove();
+
+        mainPlayerWrapper.setAttribute('data-video-type', newType);
+        mainPlayerWrapper.setAttribute('data-video-url', newUrl);
+        
+        if (newImg && mainThumbnail) {
+          mainThumbnail.src = newImg;
+          if(newFallback) {
+            mainThumbnail.setAttribute('onerror', `this.onerror=null; this.src='${newFallback}';`);
+          } else {
+            mainThumbnail.removeAttribute('onerror');
+          }
+        }
+
+        mainPlayerWrapper.classList.remove('is-transitioning');
+      }, 300);
+    }
+
+    playBtn.addEventListener('click', playVideo);
+    
+    playBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        playVideo();
+      }
+    });
+
+    thumbnails.forEach(thumb => {
+      thumb.addEventListener('click', function() { switchVideo(this); });
+      thumb.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          switchVideo(this);
+        }
+      });
+    });
+
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Offshore Video Showcase",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text Settings"
+    },
+    {
+      "type": "liquid",
+      "id": "title",
+      "label": "Section Heading",
+      "default": "See Life Offshore in Action"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "Watch real offshore experiences, career insights, and success stories from professionals working in the offshore industry."
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#071B3A"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Gold)",
+      "default": "#D4A03A"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#B0B9C9"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Settings"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desk",
+      "min": 24, "max": 64, "step": 1, "unit": "px",
+      "label": "Title Font Size",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size_desk",
+      "min": 14, "max": 24, "step": 1, "unit": "px",
+      "label": "Subtitle Font Size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desk",
+      "min": 0, "max": 120, "step": 5, "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desk",
+      "min": 0, "max": 120, "step": 5, "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mob",
+      "min": 18, "max": 48, "step": 1, "unit": "px",
+      "label": "Title Font Size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size_mob",
+      "min": 12, "max": 20, "step": 1, "unit": "px",
+      "label": "Subtitle Font Size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mob",
+      "min": 0, "max": 80, "step": 5, "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mob",
+      "min": 0, "max": 80, "step": 5, "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Custom Video Thumbnail (Optional)",
+          "info": "If left blank, the official YouTube thumbnail will automatically be used."
+        },
+        {
+          "type": "select",
+          "id": "video_type",
+          "label": "Video Source Type",
+          "options": [
+            { "value": "youtube", "label": "YouTube" },
+            { "value": "mp4", "label": "MP4 (Self-Hosted)" }
+          ],
+          "default": "youtube"
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Video URL",
+          "info": "Paste standard YouTube link, Shorts link, or direct .mp4 link."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Offshore Video Showcase",
+      "blocks": [
+        { "type": "video" },
+        { "type": "video" },
+        { "type": "video" }
+      ]
+    }
+  ]
+}
+{% endschema %}

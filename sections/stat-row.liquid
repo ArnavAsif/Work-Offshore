@@ -1,0 +1,444 @@
+{% comment %}
+  ============================================================
+  WORK OFFSHORE — INLINE STATS ROW
+  Added: Premium Blur/Slide Reveal + Smart Number Counter
+  ============================================================
+{% endcomment %}
+
+<style>
+/* ============================================================
+   CSS VARIABLES (Mapped from Theme Editor)
+============================================================ */
+#shopify-section-{{ section.id }} {
+  --wo-st-bg: {{ section.settings.bg_color }};
+  --wo-st-divider: {{ section.settings.divider_color }};
+  --wo-st-label-color: {{ section.settings.label_color }};
+  
+  --wo-st-num-desk: {{ section.settings.num_size_desk }}px;
+  --wo-st-lbl-desk: {{ section.settings.lbl_size_desk }}px;
+  
+  --wo-st-num-mob: {{ section.settings.num_size_mob }}px;
+  --wo-st-lbl-mob: {{ section.settings.lbl_size_mob }}px;
+
+  --wo-st-pad-top-desk: {{ section.settings.pad_top_desk }}px;
+  --wo-st-pad-bot-desk: {{ section.settings.pad_bot_desk }}px;
+  
+  --wo-st-pad-top-mob: {{ section.settings.pad_top_mob }}px;
+  --wo-st-pad-bot-mob: {{ section.settings.pad_bot_mob }}px;
+}
+
+/* ============================================================
+   SECTION WRAPPER
+============================================================ */
+.wo-stats-sec {
+  background-color: var(--wo-st-bg);
+  padding: var(--wo-st-pad-top-desk) 20px var(--wo-st-pad-bot-desk);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+/* ============================================================
+   GRID LAYOUT
+============================================================ */
+.wo-stats-grid {
+  display: grid;
+  grid-template-columns: repeat({{ section.blocks.size }}, 1fr);
+  max-width: 1500px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+/* ============================================================
+   INDIVIDUAL STAT ITEM (WITH ANIMATION INITIAL STATE)
+============================================================ */
+.wo-stats-item {
+  text-align: center;
+  border-right: 1px solid var(--wo-st-divider);
+  padding: 0 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+  /* Initial state for animation */
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(8px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wo-stats-item:last-child {
+  border-right: none;
+}
+
+/* Stagger animation delays for each block */
+.wo-stats-item:nth-child(1) { transition-delay: 0.1s; }
+.wo-stats-item:nth-child(2) { transition-delay: 0.25s; }
+.wo-stats-item:nth-child(3) { transition-delay: 0.4s; }
+.wo-stats-item:nth-child(4) { transition-delay: 0.55s; }
+
+/* Triggered by JavaScript */
+.wo-stats-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* ============================================================
+   NUMBER TEXT & SHINE EFFECT
+============================================================ */
+.wo-stats-num {
+  position: relative;
+  display: inline-block;
+  font-size: var(--wo-st-num-desk);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px 0;
+  white-space: nowrap;
+  
+  /* Setup for shine effect */
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-size: 200% auto;
+}
+
+/* The Shine Animation (Applied via JS after slide-up) */
+.wo-stats-item.is-visible .wo-stats-num.do-shine {
+  animation: wo-shine 1.5s ease-in-out forwards;
+}
+
+@keyframes wo-shine {
+  0% { background-position: -100% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ============================================================
+   LABEL
+============================================================ */
+.wo-stats-lbl {
+  font-family: 'Space Mono', 'Courier New', Courier, monospace;
+  font-size: var(--wo-st-lbl-desk);
+  font-weight: 700;
+  color: var(--wo-st-label-color);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   RESPONSIVE (MOBILE)
+============================================================ */
+@media (max-width: 768px) {
+  .wo-stats-sec {
+    padding: var(--wo-st-pad-top-mob) 10px var(--wo-st-pad-bot-mob);
+  }
+  .wo-stats-item {
+    padding: 0 8px;
+  }
+  .wo-stats-num {
+    font-size: var(--wo-st-num-mob);
+    margin: 0 0 8px 0;
+    font-size: clamp(20px, 6vw, var(--wo-st-num-mob));
+  }
+  .wo-stats-lbl {
+    font-size: var(--wo-st-lbl-mob);
+    letter-spacing: 0.08em;
+    word-wrap: break-word;
+  }
+}
+</style>
+
+<section class="wo-stats-sec" id="wo-stats-{{ section.id }}">
+  <div class="wo-stats-grid">
+    
+    {%- for block in section.blocks -%}
+      <div class="wo-stats-item" {{ block.shopify_attributes }}>
+        <h3 class="wo-stats-num" 
+            data-raw="{{ block.settings.number }}" 
+            style="
+              color: {{ block.settings.number_color }};
+              background-image: linear-gradient(
+                -45deg, 
+                {{ block.settings.number_color }} 40%, 
+                #ffffff 50%, 
+                {{ block.settings.number_color }} 60%
+              );
+            ">
+          <!-- Text is rendered empty initially, JS will populate and animate it -->
+          {{ block.settings.number }}
+        </h3>
+        <p class="wo-stats-lbl">
+          {{ block.settings.label }}
+        </p>
+      </div>
+    {%- endfor -%}
+
+  </div>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT: SLIDE REVEAL + SMART NUMBER COUNTER
+============================================================ -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const section = document.getElementById('wo-stats-{{ section.id }}');
+  if (!section) return;
+
+  const items = section.querySelectorAll('.wo-stats-item');
+  let animated = false;
+
+  // Extremely Smart Counter Function (Preserves €, k, +, etc.)
+  function animateNumber(el) {
+    const rawText = el.getAttribute('data-raw');
+    
+    // Find the first numeric part with commas/dots (e.g., "120,000" from "€120,000k+")
+    const match = rawText.match(/([\d,\.]+)/);
+    
+    // If no numbers or very small number (like "2:4"), skip counter to avoid looking glitchy
+    if (!match) return; 
+    const numericStr = match[0].replace(/,/g, ''); // Remove commas for math
+    const targetNum = parseInt(numericStr, 10);
+    
+    if (isNaN(targetNum) || targetNum < 10) return; // Skip counter for small ratios
+
+    // Extract Prefix and Suffix
+    const prefix = rawText.substring(0, match.index);
+    const suffix = rawText.substring(match.index + match[0].length);
+
+    const duration = 2000; // 2 Seconds
+    const frameRate = 1000 / 60; // 60fps
+    const totalFrames = Math.round(duration / frameRate);
+    let frame = 0;
+
+    // Premium Easing Function (Starts fast, slows down smoothly)
+    const easeOutExpo = (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+
+    const counter = setInterval(() => {
+      frame++;
+      const progress = easeOutExpo(frame / totalFrames);
+      const currentNum = Math.round(targetNum * progress);
+
+      // Re-format with commas (US style)
+      const formattedNum = currentNum.toLocaleString('en-US');
+
+      el.innerText = prefix + formattedNum + suffix;
+
+      if (frame >= totalFrames) {
+        el.innerText = rawText; // Ensure exact final string just in case
+        clearInterval(counter);
+        
+        // Add shine effect class after counting is done
+        el.classList.add('do-shine');
+      }
+    }, frameRate);
+  }
+
+  // Intersection Observer to trigger when scrolled into view
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !animated) {
+        animated = true;
+        
+        items.forEach((item, index) => {
+          // 1. Add CSS class for Blur & Slide Up Reveal
+          item.classList.add('is-visible');
+          
+          // 2. Trigger JS Counter with slight stagger matching CSS
+          setTimeout(() => {
+            const numEl = item.querySelector('.wo-stats-num');
+            if(numEl) animateNumber(numEl);
+          }, index * 150 + 200); 
+        });
+
+        observer.unobserve(section);
+      }
+    });
+  }, { threshold: 0.3 }); // Trigger when 30% visible
+
+  observer.observe(section);
+});
+</script>
+
+{% schema %}
+{
+  "name": "WO Stats Row",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "━━ Colors ━━"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#0a0b0d"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider Line Color",
+      "default": "rgba(255,255,255,0.06)"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Small Label Color",
+      "default": "#8a8d98"
+    },
+    {
+      "type": "header",
+      "content": "━━ Typography (Desktop) ━━"
+    },
+    {
+      "type": "range",
+      "id": "num_size_desk",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Number Size",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "lbl_size_desk",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Label Size",
+      "default": 11
+    },
+    {
+      "type": "header",
+      "content": "━━ Typography (Mobile) ━━"
+    },
+    {
+      "type": "range",
+      "id": "num_size_mob",
+      "min": 16,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Number Size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "lbl_size_mob",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Label Size",
+      "default": 9
+    },
+    {
+      "type": "header",
+      "content": "━━ Padding ━━"
+    },
+    {
+      "type": "range",
+      "id": "pad_top_desk",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "pad_bot_desk",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "pad_top_mob",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "pad_bot_mob",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding (Mobile)",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistic",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Big Number Text",
+          "default": "500+"
+        },
+        {
+          "type": "color",
+          "id": "number_color",
+          "label": "Number Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Small Label Text",
+          "default": "OPEN POSITIONS"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WO Stats Row",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "number": "€120,000k+",
+            "number_color": "#e8a020",
+            "label": "AVG ANNUAL SALARY"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "2:4",
+            "number_color": "#ffffff",
+            "label": "ROTATION SCHEDULE"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "500+",
+            "number_color": "#ffffff",
+            "label": "OPEN POSITIONS"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

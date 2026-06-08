@@ -1,0 +1,1378 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "pagefly-home": {
+      "type": "pagefly-home",
+      "settings": {}
+    },
+    "hero_banner_v3_7pYPJY": {
+      "type": "hero-banner-v3",
+      "blocks": {
+        "hero_feature_rPLLhY": {
+          "type": "hero_feature",
+          "settings": {
+            "svg_icon": "",
+            "title": "Feature Title",
+            "text": "Feature description goes here."
+          }
+        },
+        "hero_feature_9MYcrN": {
+          "type": "hero_feature",
+          "settings": {
+            "svg_icon": "",
+            "title": "Feature Title",
+            "text": "Feature description goes here."
+          }
+        },
+        "hero_feature_zRG7dq": {
+          "type": "hero_feature",
+          "settings": {
+            "svg_icon": "",
+            "title": "Feature Title",
+            "text": "Feature description goes here."
+          }
+        },
+        "stat_block_hnahbw": {
+          "type": "stat_block",
+          "settings": {
+            "svg_icon": "",
+            "number": "300,000+",
+            "text": "People worldwide work on offshore platforms"
+          }
+        },
+        "stat_block_UgcLcz": {
+          "type": "stat_block",
+          "settings": {
+            "svg_icon": "",
+            "number": "300,000+",
+            "text": "People worldwide work on offshore platforms"
+          }
+        },
+        "stat_block_kzztVG": {
+          "type": "stat_block",
+          "settings": {
+            "svg_icon": "",
+            "number": "300,000+",
+            "text": "People worldwide work on offshore platforms"
+          }
+        },
+        "stat_block_EFUJk3": {
+          "type": "stat_block",
+          "settings": {
+            "svg_icon": "",
+            "number": "300,000+",
+            "text": "People worldwide work on offshore platforms"
+          }
+        },
+        "stat_block_8kmzaa": {
+          "type": "stat_block",
+          "settings": {
+            "svg_icon": "",
+            "number": "300,000+",
+            "text": "People worldwide work on offshore platforms"
+          }
+        }
+      },
+      "block_order": [
+        "hero_feature_rPLLhY",
+        "hero_feature_9MYcrN",
+        "hero_feature_zRG7dq",
+        "stat_block_hnahbw",
+        "stat_block_UgcLcz",
+        "stat_block_kzztVG",
+        "stat_block_EFUJk3",
+        "stat_block_8kmzaa"
+      ],
+      "disabled": true,
+      "name": "Custom Offshore Hero",
+      "settings": {
+        "bg_image": "shopify://shop_images/remove_eveything_and_just_give_202605310936.jpg",
+        "primary_color": "#e5b049",
+        "subtitle": "BETTER PAY. MORE FREEDOM. A LIFE FEW GET TO EXPERIENCE.",
+        "heading": "Start Your Offshore [Career in Norway]",
+        "description": "Learn the exact steps, prepare the right way and get hired for [high paying offshore jobs.]",
+        "btn1_text": "EXPLORE GUIDES",
+        "btn1_link": "",
+        "btn2_text": "VIEW PACKAGES",
+        "btn2_link": "",
+        "video_text": "WATCH INTRO",
+        "video_subtext": "See how it works",
+        "video_link": "",
+        "review_text": "Trusted by 1,000+ people who started their offshore career",
+        "heading_size_desktop": 60,
+        "subheading_size_desktop": 14,
+        "body_size_desktop": 18,
+        "heading_size_mobile": 40,
+        "subheading_size_mobile": 12,
+        "body_size_mobile": 16,
+        "padding_top_desktop": 100,
+        "padding_bottom_desktop": 150,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 120
+      }
+    },
+    "hero_banner_7pzRQG": {
+      "type": "hero-banner",
+      "blocks": {
+        "stat_Cx4YPe": {
+          "type": "stat",
+          "settings": {
+            "custom_svg": "",
+            "value": "€95,000+",
+            "label": "Average Offshore Salary"
+          }
+        },
+        "stat_FqNWG7": {
+          "type": "stat",
+          "settings": {
+            "custom_svg": "",
+            "value": "2/4",
+            "label": "Work Rotation (2 Weeks On, 4 Off)"
+          }
+        },
+        "stat_J6WKgB": {
+          "type": "stat",
+          "settings": {
+            "custom_svg": "",
+            "value": "12,500+",
+            "label": "Offshore Jobs Available"
+          }
+        },
+        "stat_ddGWGa": {
+          "type": "stat",
+          "settings": {
+            "custom_svg": "",
+            "value": "4.9/5",
+            "label": "From 2,000+ Success Stories"
+          }
+        },
+        "stat_zJxBKF": {
+          "type": "stat",
+          "settings": {
+            "custom_svg": "",
+            "value": "90+",
+            "label": "Countries Hiring"
+          }
+        }
+      },
+      "block_order": [
+        "stat_Cx4YPe",
+        "stat_FqNWG7",
+        "stat_J6WKgB",
+        "stat_ddGWGa",
+        "stat_zJxBKF"
+      ],
+      "custom_css": [
+        "div:empty {display: flex;}"
+      ],
+      "name": "Cinematic Hero",
+      "settings": {
+        "image_desktop": "shopify://shop_images/flip_the_img_i_want_202606061436.jpg",
+        "image_mobile": "shopify://shop_images/flip_this_img_2K_202606081122.jpg",
+        "enable_parallax": true,
+        "overlay_color": "#061014",
+        "overlay_opacity": 0,
+        "overlay_blur": 2,
+        "subtitle": "DREAM BIG. WORK OFFSHORE, LIVE FREELY.",
+        "title": "Start Your Offshore\n<span>Career in Norway</span>",
+        "text_alignment": "left",
+        "text": "<p>Learn the exact steps, prepare the right way and get hired<br> for <span>high paying offshore jobs.</span></p>",
+        "btn_1_text": "",
+        "btn_1_link": "",
+        "btn_2_text": "",
+        "btn_2_link": "",
+        "show_reviews": true,
+        "avatar_1": "shopify://shop_images/photo-1527980965255-d3b416303d12.avif",
+        "avatar_2": "shopify://shop_images/photo-1701615004837-40d8573b6652.avif",
+        "avatar_3": "shopify://shop_images/premium_photo-1690407617542-2f210cf20d7e.avif",
+        "avatar_4": "shopify://shop_images/premium_photo-1658527049634-15142565537a.avif",
+        "review_text": "Trusted by 1,000+ people who started their offshore career",
+        "color_review_text": "#ffffff",
+        "title_size_desktop": 80,
+        "subtitle_size_desktop": 14,
+        "text_size_desktop": 20,
+        "btn_size_desktop": 14,
+        "title_size_mobile": 56,
+        "subtitle_size_mobile": 12,
+        "text_size_mobile": 16,
+        "btn_size_mobile": 14,
+        "font_weight_title": "900",
+        "font_weight_text": "400",
+        "line_height_title": "1.05",
+        "line_height_text": "1.6",
+        "letter_spacing_title": 1,
+        "letter_spacing_subtitle": 2,
+        "color_title": "#ffffff",
+        "color_highlight": "#f8c53a",
+        "color_subtitle": "#f8c53a",
+        "color_text": "#ffffff",
+        "color_btn_primary_bg": "#f8c53a",
+        "color_btn_primary_text": "#000000",
+        "color_btn_secondary_border": "#ffffff",
+        "color_btn_secondary_text": "#ffffff",
+        "color_stats_bg": "#0f1419",
+        "color_stats_text": "#ffffff",
+        "color_pagination": "#ffffff",
+        "mobile_height": 90,
+        "content_max_width": 960,
+        "content_left_desktop": 80,
+        "content_left_mobile": 20,
+        "section_gap": 25,
+        "button_gap": 20,
+        "stats_bottom_spacing": 40,
+        "stats_border_radius": 16,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 30,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 10
+      }
+    },
+    "img_trust_RBGmWF": {
+      "type": "img-trust",
+      "blocks": {
+        "feature_eNgLhf": {
+          "type": "feature",
+          "settings": {
+            "title": "Proven Strategy"
+          }
+        },
+        "feature_KPwxEj": {
+          "type": "feature",
+          "settings": {
+            "title": "Industry Knowledge"
+          }
+        },
+        "feature_YFn6rg": {
+          "type": "feature",
+          "settings": {
+            "title": "Professional Support"
+          }
+        },
+        "feature_Dg8EY8": {
+          "type": "feature",
+          "settings": {
+            "title": "Real Results"
+          }
+        }
+      },
+      "block_order": [
+        "feature_eNgLhf",
+        "feature_KPwxEj",
+        "feature_YFn6rg",
+        "feature_Dg8EY8"
+      ],
+      "custom_css": [
+        ".itt-handwriting {color: #0b192c;}"
+      ],
+      "name": "Image & Trust Text",
+      "settings": {
+        "max_width": 1560,
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 80,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 50,
+        "subtitle": "YOUR FUTURE IS OFFSHORE",
+        "title": "We Help You Get Hired in the Norwegian Offshore Industry",
+        "text": "<p>Work Offshore is your trusted guide to enter the offshore oil and gas industry in Norway. We provide step-by-step guidance, professional CV services and career resources that help you stand out and get hired faster.</p>",
+        "btn_text": "LEARN MORE ABOUT US",
+        "btn_link": "shopify://pages/about-me-1",
+        "image": "shopify://shop_images/jsut_make_it_ar_16_9_202606061445.jpg",
+        "handwriting_text": "Real people.\nReal jobs.\nReal freedom.",
+        "show_trust_bar": true,
+        "avatar_1": "shopify://shop_images/photo-1527980965255-d3b416303d12.avif",
+        "avatar_2": "shopify://shop_images/photo-1701615004837-40d8573b6652.avif",
+        "avatar_3": "shopify://shop_images/premium_photo-1690407617542-2f210cf20d7e.avif",
+        "trust_text_bold": "Join thousands who changed their life",
+        "trust_text_sub": "with an offshore career",
+        "rating_score": "4.9/5",
+        "review_count_text": "From 1,000+ reviews",
+        "title_size_desk": 42,
+        "subtitle_size_desk": 14,
+        "text_size_desk": 16,
+        "handwriting_size_desk": 36,
+        "title_size_mob": 32,
+        "subtitle_size_mob": 12,
+        "text_size_mob": 15,
+        "handwriting_size_mob": 24,
+        "bg_color": "#fafafa",
+        "title_color": "#0b192c",
+        "text_color": "#555555",
+        "highlight_color": "#c79a3a",
+        "btn_bg": "#0b192c",
+        "btn_text_color": "#ffffff",
+        "feature_bg": "#ffffff",
+        "feature_border": "#eaeaea",
+        "card_bg": "#ffffff"
+      }
+    },
+    "path_timeline_W8Vpaw": {
+      "type": "path-timeline",
+      "blocks": {
+        "step_fQt9Xf": {
+          "type": "step",
+          "settings": {
+            "icon": "shopify://shop_images/library.png",
+            "title": "Learn",
+            "text": "Understand the roles, requirements, and lifestyle through our comprehensive guides."
+          }
+        },
+        "step_a3wir9": {
+          "type": "step",
+          "settings": {
+            "icon": "shopify://shop_images/check.png",
+            "title": "Prepare CV",
+            "text": "Optimize your resume for ATS systems used by major offshore oil & gas operators."
+          }
+        },
+        "step_xFYdFV": {
+          "type": "step",
+          "settings": {
+            "icon": "shopify://shop_images/apply.png",
+            "title": "Apply",
+            "text": "Target specific hiring hubs and recruitment windows with strategic precision."
+          }
+        },
+        "step_hfm3yQ": {
+          "type": "step",
+          "settings": {
+            "icon": "shopify://shop_images/employee.png",
+            "title": "Get Hired",
+            "text": "Ace the technical and psychological evaluations to secure your spot offshore."
+          }
+        }
+      },
+      "block_order": [
+        "step_fQt9Xf",
+        "step_a3wir9",
+        "step_xFYdFV",
+        "step_hfm3yQ"
+      ],
+      "name": "WO Path Timeline",
+      "settings": {
+        "eyebrow": "SIMPLE STEPS",
+        "title": "The Path to the Platform",
+        "subtitle": "Your journey to an offshore career made simple.",
+        "bg_color": "#041529",
+        "badge_bg_color": "#041529",
+        "accent_color": "#e8a020",
+        "eyebrow_color": "#e8a020",
+        "line_color": "#e8a020",
+        "text_color_main": "#fafafa",
+        "text_color_sub": "#ffffff",
+        "title_size_desktop": 42,
+        "subtitle_size_desktop": 15,
+        "step_title_size_desktop": 20,
+        "step_text_size_desktop": 13,
+        "title_size_mobile": 32,
+        "subtitle_size_mobile": 14,
+        "step_title_size_mobile": 18,
+        "step_text_size_mobile": 13,
+        "pad_top_desktop": 80,
+        "pad_bot_desktop": 80,
+        "pad_x_desktop": 40,
+        "pad_top_mobile": 40,
+        "pad_bot_mobile": 40,
+        "pad_x_mobile": 16
+      }
+    },
+    "custom_video_section_qRxgbX": {
+      "type": "custom-video-section",
+      "blocks": {
+        "video_HnHDE3": {
+          "type": "video",
+          "settings": {
+            "video_type": "youtube",
+            "video_url": "https://www.youtube.com/watch?v=611pS6tH40g&t=5s"
+          }
+        }
+      },
+      "block_order": [
+        "video_HnHDE3"
+      ],
+      "name": "Offshore Video Showcase",
+      "settings": {
+        "title": "Want to Work on a Norwegian Oil <br> Platform? <span style=\"color: #C79A3A\">Start Here</span>",
+        "subtitle": "",
+        "bg_color": "#fafafa",
+        "accent_color": "#bf1200",
+        "title_color": "#0b192c",
+        "subtitle_color": "#57606c",
+        "title_size_desk": 42,
+        "subtitle_size_desk": 18,
+        "padding_top_desk": 40,
+        "padding_bottom_desk": 80,
+        "title_size_mob": 28,
+        "subtitle_size_mob": 16,
+        "padding_top_mob": 40,
+        "padding_bottom_mob": 40
+      }
+    },
+    "stat_row_xEezpz": {
+      "type": "stat-row",
+      "blocks": {
+        "stat_DHETqG": {
+          "type": "stat",
+          "settings": {
+            "number": "€120,000k+",
+            "number_color": "#e8a020",
+            "label": "AVG ANNUAL SALARY"
+          }
+        },
+        "stat_awtx8N": {
+          "type": "stat",
+          "settings": {
+            "number": "2:4",
+            "number_color": "#ffffff",
+            "label": "ROTATION SCHEDULE"
+          }
+        },
+        "stat_H4FHVN": {
+          "type": "stat",
+          "settings": {
+            "number": "500+",
+            "number_color": "#ffffff",
+            "label": "OPEN POSITIONS"
+          }
+        }
+      },
+      "block_order": [
+        "stat_DHETqG",
+        "stat_awtx8N",
+        "stat_H4FHVN"
+      ],
+      "disabled": true,
+      "name": "WO Stats Row",
+      "settings": {
+        "bg_color": "#151618",
+        "divider_color": "#ffffff0f",
+        "label_color": "#8a8d98",
+        "num_size_desk": 56,
+        "lbl_size_desk": 11,
+        "num_size_mob": 28,
+        "lbl_size_mob": 9,
+        "pad_top_desk": 60,
+        "pad_bot_desk": 60,
+        "pad_top_mob": 40,
+        "pad_bot_mob": 40
+      }
+    },
+    "value_wo_MnPaME": {
+      "type": "value-wo",
+      "blocks": {
+        "card_RDXiRH": {
+          "type": "card",
+          "settings": {
+            "highlight": true,
+            "icon": "salary",
+            "custom_svg": "",
+            "title": "High Salary",
+            "text": "Exceptional compensation packages with offshore tax benefits that accelerate wealth building."
+          }
+        },
+        "card_gAXHkG": {
+          "type": "card",
+          "settings": {
+            "highlight": false,
+            "icon": "umbrella",
+            "custom_svg": "",
+            "title": "Freedom",
+            "text": "The 2:4 rotation gives you 8 months of vacation per year to travel, rest, or pursue passions."
+          }
+        },
+        "card_FQE4in": {
+          "type": "card",
+          "settings": {
+            "highlight": false,
+            "icon": "compass",
+            "custom_svg": "",
+            "title": "Adventure",
+            "text": "Work on the frontiers of engineering in one of the most challenging environments on Earth."
+          }
+        },
+        "card_dm8mcE": {
+          "type": "card",
+          "settings": {
+            "highlight": false,
+            "icon": "growth",
+            "custom_svg": "",
+            "title": "Growth",
+            "text": "Elite training and career progression paths that are impossible to find in traditional onshore roles."
+          }
+        }
+      },
+      "block_order": [
+        "card_RDXiRH",
+        "card_gAXHkG",
+        "card_FQE4in",
+        "card_dm8mcE"
+      ],
+      "disabled": true,
+      "name": "WO Value Proposition",
+      "settings": {
+        "subtitle": "THE VALUE PROPOSITION",
+        "title": "Why the Ocean Calls.",
+        "bg_color": "#050505",
+        "card_bg": "#0d1015",
+        "accent_color": "#e8a020",
+        "text_color_main": "#ffffff",
+        "text_color_sub": "#8a8d98",
+        "title_size_desktop": 42,
+        "card_title_size_desktop": 24,
+        "title_size_mobile": 32,
+        "card_title_size_mobile": 20,
+        "pad_top_desktop": 80,
+        "pad_bot_desktop": 80,
+        "pad_x_desktop": 40,
+        "pad_top_mobile": 40,
+        "pad_bot_mobile": 40,
+        "pad_x_mobile": 16
+      }
+    },
+    "img_and_text_KM6xhX": {
+      "type": "img-and-text",
+      "disabled": true,
+      "name": "WO Bento Image & Text",
+      "settings": {
+        "image_main": "shopify://shop_images/Gemini_Generated_Image_ehxs3tehxs3tehxs_8fbb94ae-849c-425f-945d-1c2992ab082a.png",
+        "enable_app_frame": true,
+        "app_bottom_text": "Offshore",
+        "image_sub": "shopify://shop_images/IMG_4190.jpg",
+        "title": "Your life, redefined.",
+        "text": "The ocean isn't just a workplace. It's the engine that powers the life you've always dreamed of.",
+        "bg_color": "#151618",
+        "box_bg_color": "#0b0c10",
+        "text_color_title": "#ffffff",
+        "text_color_sub": "#b5b7bc",
+        "title_size_desktop": 36,
+        "text_size_desktop": 14,
+        "title_size_mobile": 28,
+        "text_size_mobile": 13,
+        "pad_top_desktop": 80,
+        "pad_bot_desktop": 80,
+        "pad_x_desktop": 40,
+        "pad_top_mobile": 40,
+        "pad_bot_mobile": 40,
+        "pad_x_mobile": 16
+      }
+    },
+    "guides_services_jaKapm": {
+      "type": "guides-services",
+      "blocks": {
+        "card_aC7eMa": {
+          "type": "card",
+          "settings": {
+            "theme": "light",
+            "ribbon_text": "BESTSELLER",
+            "title": "Offshore Job Guide (PDF)",
+            "text": "",
+            "features": "Real company list\nStep-by-step job path\nCV & application strategies\nInsider job-hunting methods\nWhat life offshore is really like",
+            "price": "$39.90",
+            "compare_price": "",
+            "btn_text": "VIEW DETAILS",
+            "btn_link": "shopify://products/work-offshore-in-norway-the-real-guide-to-life-jobs-getting-hired"
+          }
+        },
+        "card_PVT6HK": {
+          "type": "card",
+          "settings": {
+            "theme": "dark",
+            "ribbon_text": "",
+            "title": "CV Rewrite",
+            "text": "",
+            "features": "CV Rewrite for Offshore Jobs\nFeedback from Ex-Recruiters\nJob-Winning Action Plan\nNorwegian + English Versions\nFast Turnaround",
+            "price": "$149.90",
+            "compare_price": "",
+            "btn_text": "VIEW DETAILS",
+            "btn_link": "shopify://products/cv-review"
+          }
+        },
+        "card_gtFzwf": {
+          "type": "card",
+          "settings": {
+            "theme": "light",
+            "ribbon_text": "MOST POPULAR",
+            "title": "Elite Offshore Career Package℠",
+            "text": "",
+            "features": "Professional CV + Cover Letter\nOffshore Career Roadmap\nPriority Job applications\nUnlimited support\nInterview Coaching\nHelp with choosing and booking courses.\nand much more",
+            "price": "$1099",
+            "compare_price": "$1299",
+            "btn_text": "VIEW DETAILS",
+            "btn_link": "shopify://products/elite-offshore-career-package"
+          }
+        }
+      },
+      "block_order": [
+        "card_aC7eMa",
+        "card_PVT6HK",
+        "card_gtFzwf"
+      ],
+      "name": "Guides & Services Pro",
+      "settings": {
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 100,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 50,
+        "subtitle": "OUR PRODUCTS",
+        "title": "Guides & Services to Boost Your Career",
+        "bg_color": "#041529",
+        "card_dark_bg": "#071219",
+        "heading_color": "#ffffff",
+        "highlight_color": "#e4a836",
+        "btn_text_color": "#000000"
+      }
+    },
+    "bento_masonry_chpgYm": {
+      "type": "bento-masonry",
+      "blocks": {
+        "image_XYQGqe": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC09722-web.webp",
+            "video": ""
+          }
+        },
+        "image_WBKHxr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_3552.avif",
+            "video": "https://cdn.shopify.com/videos/c/o/v/9f6a6906a53a4eb7b3ea77ecd56bc38e.mp4"
+          }
+        },
+        "image_B6cVd4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/dont_change_anything_else_just_202606061519.jpg",
+            "video": ""
+          }
+        },
+        "image_9kch4r": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/make_it_hd_2K_202606061508.jpg",
+            "video": ""
+          }
+        },
+        "image_gK9XWn": {
+          "type": "image",
+          "settings": {
+            "video": "https://cdn.shopify.com/videos/c/o/v/ecee55a8c1de4e03b9d86600500c8ca0.mp4"
+          }
+        },
+        "image_T9PBz4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_3557_458c19db-93c0-4a9d-adec-73cfd052134c.webp",
+            "video": "https://cdn.shopify.com/videos/c/o/v/af1350e0e75347498b09ea6eea798d14.mp4"
+          }
+        },
+        "image_tz7Yqh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/make_it_hdr_2K_202606061513_1.jpg",
+            "video": ""
+          }
+        },
+        "image_pTwaiL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Gjoa_platform-1024x662-1.webp",
+            "video": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_XYQGqe",
+        "image_WBKHxr",
+        "image_B6cVd4",
+        "image_9kch4r",
+        "image_gK9XWn",
+        "image_T9PBz4",
+        "image_tz7Yqh",
+        "image_pTwaiL"
+      ],
+      "name": "Bento Masonry",
+      "settings": {
+        "title": "Reflections Of Experiences",
+        "subtitle": "A visually engaging look back at our collaborative moments.",
+        "header_align": "center",
+        "header_margin": 40,
+        "title_color": "#fff",
+        "title_size_dt": 40,
+        "title_size_mb": 32,
+        "title_weight": "600",
+        "sub_color": "#ffffff",
+        "sub_size_dt": 18,
+        "sub_size_mb": 19,
+        "sub_weight": "400",
+        "container_width": 1540,
+        "cols_desktop": 4,
+        "row_height_dt": 240,
+        "gap_dt": 16,
+        "row_height_mb": 200,
+        "gap_mb": 12,
+        "bg_color": "#041529",
+        "border_radius": 24,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_top_mb": 20,
+        "padding_bottom_mb": 20,
+        "hover_zoom": 1.1
+      }
+    },
+    "custom_review_YCMciL": {
+      "type": "custom-review",
+      "blocks": {
+        "review_rHrmdE": {
+          "type": "review",
+          "settings": {
+            "name": "Celine",
+            "job": "Norway",
+            "quote": "I received very personalised help and despite many up and down even in the moments I was ready to give up the constant support from team and never ending work and trying different angles made my dream come true! I would like to thank entire team for countless hours on video call😅 this review is the least I can do to say thank you. Kisses from the North Sea"
+          }
+        },
+        "review_q9Gizh": {
+          "type": "review",
+          "settings": {
+            "name": "Jatinder Singh",
+            "job": "Norway",
+            "quote": "I am so glad i met you guys! Patricius and Magnus you are my heros, patience, consistency, not giving up on me. On my way to Stavanger for my 2nd trip to the rig!"
+          }
+        },
+        "review_7TEBBG": {
+          "type": "review",
+          "settings": {
+            "name": "Thor-Martin Beyer",
+            "job": "Norway",
+            "quote": "Finally a easy course where all the information is gatherd at one place, really well put togheter and definetly made my CV look so much more professional. I went from 0 replies from companies, to now have scheduled 3 interviews, crossing my fingers for a new job that will sort my economic situation alot 🤝 Thank you so much for all the help you gave me."
+          }
+        },
+        "review_eR6YJN": {
+          "type": "review",
+          "settings": {
+            "name": "Offshore Worker",
+            "job": "Norway",
+            "quote": "Long story short. Begining was very urcentain but mostly becaus of me daubting myself....once we got all paperwork in order and my confidence up it was smooth. I dont have a fix contract yet but the deal was to get job on the sea and I did, the rest is up to me, Greeting from Balkans"
+          }
+        },
+        "review_nQU6G3": {
+          "type": "review",
+          "settings": {
+            "name": "Sebastian",
+            "job": "Poland",
+            "quote": "Excellent 👌"
+          }
+        },
+        "review_BnJMNr": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/mic.png",
+            "name": "Mic",
+            "job": "Norway",
+            "quote": "Highly recommend. Full guide with lot of tips. We're still in touch with Patricius👆🏻"
+          }
+        },
+        "review_wDV4rf": {
+          "type": "review",
+          "settings": {
+            "name": "MichalP",
+            "job": "Egypt",
+            "quote": "Really helpful M8. He provided me to send CV to many companies."
+          }
+        },
+        "review_96zhPR": {
+          "type": "review",
+          "settings": {
+            "name": "Oliwia Jarosz",
+            "job": "Poland",
+            "quote": "Thank you for help"
+          }
+        }
+      },
+      "block_order": [
+        "review_rHrmdE",
+        "review_q9Gizh",
+        "review_7TEBBG",
+        "review_eR6YJN",
+        "review_nQU6G3",
+        "review_BnJMNr",
+        "review_wDV4rf",
+        "review_96zhPR"
+      ],
+      "name": "WO Grid Reviews",
+      "settings": {
+        "subtitle": "SUCCESS STORIES",
+        "title": "Real People. Real Results.",
+        "columns_desktop": "3",
+        "bg_color": "#fafafa",
+        "card_bg": "#ffffff",
+        "border_color": "#e2e4e8",
+        "accent_color": "#e8a020",
+        "text_color_main": "#0d1015",
+        "text_color_sub": "#444950",
+        "title_size_desktop": 40,
+        "text_size_desktop": 15,
+        "title_size_mobile": 30,
+        "text_size_mobile": 14,
+        "pad_top_desktop": 80,
+        "pad_bot_desktop": 80,
+        "pad_top_mobile": 48,
+        "pad_bot_mobile": 48
+      }
+    },
+    "product_showcase_xckrDp": {
+      "type": "product-showcase",
+      "name": "WO Product Showcase",
+      "settings": {
+        "subtitle": "STORE",
+        "title": "Premium Career Resources.",
+        "link_text": "View All Products",
+        "link_url": "",
+        "collection": "slider",
+        "product_limit": 4,
+        "highlight_index": 4,
+        "bg_color": "#041529",
+        "card_bg": "#111317",
+        "card_top_bg": "#1c1f26",
+        "accent_color": "#e8a020",
+        "text_color_main": "#ffffff",
+        "text_color_sub": "#8a8d98",
+        "text_color_hover": "#e8a020",
+        "btn_bg_color": "#ff8b21",
+        "btn_icon_color": "#ffffff",
+        "btn_hover_bg": "#ffffff26",
+        "btn_hover_icon": "#ffffff",
+        "btn_highlight_bg_color": "#e8a020",
+        "btn_highlight_icon_color": "#000000",
+        "btn_hl_hover_bg": "#f5b031",
+        "btn_hl_hover_icon": "#000000",
+        "title_size_desktop": 42,
+        "card_title_size_desktop": 18,
+        "title_size_mobile": 28,
+        "card_title_size_mobile": 16,
+        "pad_top_desktop": 80,
+        "pad_bot_desktop": 80,
+        "pad_x_desktop": 40,
+        "pad_top_mobile": 40,
+        "pad_bot_mobile": 40,
+        "pad_x_mobile": 16
+      }
+    },
+    "custom_comparison_section_F6jGMB": {
+      "type": "custom-comparison-section",
+      "blocks": {
+        "feature_33QwtX": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Professional CVs from Former Offshore Recruiters"
+          }
+        },
+        "feature_fXPh4N": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Weekly job postings in a private Telegram channel"
+          }
+        },
+        "feature_iwjEEB": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "List of verified companies that are actually hiring"
+          }
+        },
+        "feature_7fxkch": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Support and 1:1 consultations with a person working offshore"
+          }
+        },
+        "feature_rJWb7V": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Money back guarantee if you're not satisfied"
+          }
+        }
+      },
+      "block_order": [
+        "feature_33QwtX",
+        "feature_fXPh4N",
+        "feature_iwjEEB",
+        "feature_7fxkch",
+        "feature_rJWb7V"
+      ],
+      "name": "Comparison Table",
+      "settings": {
+        "title": "Why does [workoffshore] give youan advantage?",
+        "title_margin_bottom": 20,
+        "description": "<p>Most people trying to break into the offshore industry are doing it blindly - they search hundreds of websites, send CVs that get lost in the system, and wait weeks for a response. We provide you with a proven system that saves time, eliminates errors, and leads you straight to your destination .</p>",
+        "content_max_width": 600,
+        "description_max_width": 550,
+        "content_text_align": "left",
+        "content_text_align_mobile": "center",
+        "content_margin_bottom_mobile": 40,
+        "table_text_align": "flex-end",
+        "table_text_align_mobile": "center",
+        "container_width": 1540,
+        "layout_order": "text_first",
+        "text_align": "center",
+        "bg_color": "#fafafa",
+        "text_color": "#041529",
+        "accent_color": "#ff6b00",
+        "highlight_bg_color": "#2d2a3d",
+        "row_separator_color": "#1a1e23",
+        "check_bg_color": "#5dbb63",
+        "check_icon_color": "#ffffff",
+        "cross_bg_color": "#d14d4d",
+        "cross_icon_color": "#ffffff",
+        "brand_logo": "shopify://shop_images/WhatsApp_Image_2026-04-10_at_11.30.17_AM_1.png",
+        "brand_name": "",
+        "others_name": "on my own",
+        "h_size_dt": 40,
+        "h_size_mb": 28,
+        "p_size_dt": 18,
+        "p_size_mb": 16,
+        "feat_size_dt": 16,
+        "feat_size_mb": 14,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "mobile_padding_horizontal": 20,
+        "gap_desktop": 80
+      }
+    },
+    "animated_image_gallery_8wjbAP": {
+      "type": "animated-image-gallery",
+      "blocks": {
+        "image_W8cDxL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/FAF56662-95D3-4D1C-99CD-573788526ECE_1.jpg",
+            "title": "",
+            "description": "",
+            "alt": "",
+            "button_link": ""
+          }
+        },
+        "image_7kUW4Q": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/6122756707344650466_121.jpg",
+            "title": "",
+            "description": "",
+            "alt": "",
+            "button_link": ""
+          }
+        },
+        "image_G33F3G": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/6122756707344650467_121.jpg",
+            "title": "",
+            "description": "",
+            "alt": "",
+            "button_link": ""
+          }
+        },
+        "image_EhigQG": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/106b9e340362094fd146178097826953_jpg.png",
+            "title": "",
+            "description": "",
+            "alt": "",
+            "button_link": ""
+          }
+        },
+        "image_xEAjGD": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/91ffcfc79b9f54755d34277a94e3e440_jpg.jpg",
+            "title": "",
+            "description": "",
+            "alt": "",
+            "button_link": ""
+          }
+        },
+        "image_P9TX9r": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/99bb8653bad0c163d72ba78952fef873_jpg.jpg",
+            "title": "",
+            "description": "",
+            "alt": "",
+            "button_link": ""
+          }
+        },
+        "image_pKXRC8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/8a884dd86c5fc4cf39e97cc52a97d58f_jpg.jpg",
+            "title": "",
+            "description": "",
+            "alt": "",
+            "button_link": ""
+          }
+        },
+        "image_f6a4q8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/5753b609e2a024ec336a9ca21e2a1f28_jpg.jpg",
+            "title": "",
+            "description": "",
+            "alt": "",
+            "button_link": ""
+          }
+        },
+        "image_KWTVDi": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/6122756707344650468_121.jpg",
+            "title": "",
+            "description": "",
+            "alt": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_W8cDxL",
+        "image_7kUW4Q",
+        "image_G33F3G",
+        "image_EhigQG",
+        "image_xEAjGD",
+        "image_P9TX9r",
+        "image_pKXRC8",
+        "image_f6a4q8",
+        "image_KWTVDi"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {#galleryGrid-template--27967436652916__animated_image_gallery_8wjbAP {padding-left: 10px; padding-right: 10px; box-sizing: border-box; }}",
+        "@media screen and (max-width: 749px) {.gallery-section__heading {margin-top: 0px; }}"
+      ],
+      "name": "Interactive Infinite Gallery",
+      "settings": {
+        "section_mode": "gallery",
+        "heading": "Our Verified Customer",
+        "heading_size_desk": 40,
+        "heading_size_mob": 28,
+        "heading_color": "#0b192c",
+        "bg_color": "#fafafa",
+        "container_max_width_desktop": 1580,
+        "container_max_width_mobile": 480,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "side_padding": 0,
+        "desktop_layout": "slider",
+        "mobile_layout": "vertical",
+        "columns_desktop": 4,
+        "columns_mobile": 2,
+        "gap_desktop": 20,
+        "gap_mobile": 12,
+        "image_aspect_ratio_desktop": "portrait",
+        "image_aspect_ratio_mobile": "portrait",
+        "image_height_desktop": 400,
+        "image_height_mobile": 300,
+        "card_shape": "rectangle",
+        "card_bg_color": "#ffffff",
+        "card_border_width": 0,
+        "card_border_color": "rgba(0,0,0,0)",
+        "card_border_style": "solid",
+        "card_border_radius": 12,
+        "card_padding_desktop": "24px",
+        "card_padding_mobile": "16px",
+        "card_title_color": "#ffffff",
+        "card_desc_color": "#e0e0e0",
+        "card_title_size_desk": 20,
+        "card_title_size_mob": 16,
+        "card_desc_size_desk": 14,
+        "card_desc_size_mob": 12,
+        "btn_bg_color": "#ffffff",
+        "btn_text_color": "#1a1a1a",
+        "btn_border_color": "#ffffff",
+        "btn_border_width": 0,
+        "btn_border_radius": 8,
+        "btn_hover_bg_color": "#1a1a1a",
+        "btn_hover_text_color": "#ffffff",
+        "btn_hover_border_color": "#1a1a1a",
+        "btn_font_size_desk": 14,
+        "btn_font_size_mob": 12,
+        "btn_padding_desk": "10px 24px",
+        "btn_padding_mob": "8px 18px",
+        "initial_load": 8,
+        "batch_size": 4
+      }
+    },
+    "wo_custom_faq_LAFQeU": {
+      "type": "wo-custom-faq",
+      "blocks": {
+        "faq_8fNpMm": {
+          "type": "faq",
+          "settings": {
+            "question": "What are my chances of getting hired on the OIL platform?",
+            "answer": "<p>Most people absolutely have a real chance of getting hired, but a lot depends on the preparation.<br/><br/>Your experience, certificates, English level, and the quality of your CV all play a big role.<br/><br/>Many good candidates get rejected simply because they don’t know how the Norwegian offshore industry works.<br/><br/>Our goal is to help you become one of the best-prepared candidates possible for your situation.</p><p></p><p></p>"
+          }
+        },
+        "faq_tQytxx": {
+          "type": "faq",
+          "settings": {
+            "question": "Does age matter?",
+            "answer": "<p>In practice, age is usually not a major problem.<br/><br/>People of many different ages work offshore — from younger candidates starting their careers to highly experienced professionals.<br/><br/>We’ve had clients as young as 18 and others who got hired at 58.<br/><br/>What matters most is not your age, but whether you are properly prepared and have the right attitude.</p>"
+          }
+        },
+        "faq_j4cLwr": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does the Elite Program last?",
+            "answer": "<p>Our preparation process usually lasts around 12 weeks.This is normally enough time to prepare your documents, improve your applications, and start getting interviews.If you still don’t achieve results during that time, we continue helping you further.<br/><br/></p>"
+          }
+        },
+        "faq_MNFyPM": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I get hired without experience?",
+            "answer": "<p>Yes, absolutely.<br/>In that case, the goal is to prepare you properly and help you become a competitive candidate.<br/><br/>Sometimes this means taking short courses or gaining basic technical experience first.<br/><br/>Many people start from entry-level positions and build their offshore career step by step.<br/></p>"
+          }
+        },
+        "faq_UDzhx8": {
+          "type": "faq",
+          "settings": {
+            "question": "How effective are your services?",
+            "answer": "<p>Our main focus is the Elite Program, where we can give full attention to each candidate during both the preparation process and the recruitment journey itself.<br/><br/>To be completely transparent, over the last five months alone, more than 80 of our clients have successfully secured jobs on different projects across Norway.<br/><br/>Of course, results always depend on the candidate’s experience, motivation, and consistency, but our goal is to give every person the strongest possible preparation and real support throughout the process.<br/><br/>Realistically speaking, we are also one of the strongest and most effective companies helping foreigners prepare for and secure work on Norwegian projects within the offshore and industrial sectors.<br/><br/></p>"
+          }
+        },
+        "faq_3VrwKi": {
+          "type": "faq",
+          "settings": {
+            "question": "Is this only for jobs in Norway?",
+            "answer": "<p>🌍 The program is based on Norwegian offshore work, but the strategy works globally.<br/><br/>The application process, certificates (like BOSIET), and tips inside apply to offshore jobs in the UK, the Netherlands, Australia, US, and more. It’s a flexible system that works internationally  especially for beginners.</p>"
+          }
+        },
+        "faq_wagB3p": {
+          "type": "faq",
+          "settings": {
+            "question": "Where is the best place to apply for offshore jobs?",
+            "answer": "<p>📄Directly to the companies listed in the eBook and in our Telegram group. These are legitimate, verified employers — no middlemen, no agencies you don’t need.<br/><br/></p>"
+          }
+        },
+        "faq_MYYtUG": {
+          "type": "faq",
+          "settings": {
+            "question": "What courses are required to work offshore?",
+            "answer": "<p>The most important requirements are offshore medical approval and the BOSIET course (Basic Offshore Safety Induction and Emergency Training).<br/><br/>These confirm that you can safely and legally work offshore.<br/><br/></p>"
+          }
+        },
+        "faq_DD4HhU": {
+          "type": "faq",
+          "settings": {
+            "question": "Can women also join the program and work on Norwegian offshore platforms?",
+            "answer": "<p>Yes, absolutely.<br/><br/>More and more women are working on Norwegian offshore and industrial projects every year. Depending on the company and department, women can make up anywhere from around 15% to even 30% of the workforce.<br/><br/>Women have exactly the same requirements, opportunities, and standards as men, and work across many different departments and positions offshore.<br/><br/>For beginners, one of the most common starting paths is often roles such as housekeeping or catering, but many women also work in technical and industrial positions across the industry.<br/><br/></p>"
+          }
+        },
+        "faq_aaGBQM": {
+          "type": "faq",
+          "settings": {
+            "question": "How long will it take to get hired?",
+            "answer": "<p>⏳ It depends on your effort — but this program speeds things up.<br/><br/>Some people get hired within a few weeks after completing the right training and using what’s inside. You’ll avoid months of guesswork and wasted effort by following a clear path from day one.<br/><br/></p>"
+          }
+        },
+        "faq_KUaGWg": {
+          "type": "faq",
+          "settings": {
+            "question": "? Is this legit or just another scam?",
+            "answer": "<p>That’s a completely fair question, especially today when there are so many fake “gurus” and unrealistic promises online.<br/><br/>Our goal has always been simple: to provide real guidance for people who seriously want to work on Norwegian offshore and industrial projects.<br/><br/>We openly operate under our real identities, publicly share our work on social media, and focus on building a long-term reputation based on transparency and real results.Inside the program, you get:<br/><br/>• Access to verified companies and active job opportunities<br/>• Professional CV preparation adapted to Norwegian standards<br/>• Step-by-step guidance through the recruitment process<br/>• Access to our Telegram job network with updated offers<br/>• Direct support during your preparation journey<br/><br/>We also strongly encourage everyone to check our reviews on independent platforms like Trustpilot, where customers are required to verify their purchases and identities, helping ensure the reviews come from real people and genuine experiences.<br/><br/>Most importantly, we do not promise jobs, because no honest company can guarantee employment in a competitive industry.<br/><br/>What we do promise is serious preparation, honest communication, and support from people who genuinely understand how this industry works.<br/><br/>Over the last five months alone, more than 80 of our clients have successfully secured jobs on projects across Norway.<br/><br/></p>"
+          }
+        },
+        "faq_4a7pJ6": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you guarantee me a job if I buy your product?",
+            "answer": "<p>No honest company can legally or realistically guarantee someone a job in a competitive industry like offshore.<br/><br/>What we can guarantee is that you will not go through this process alone.Most people fail not because they are “not good enough,” but because they have no idea how the Norwegian industry actually works, where to apply, how to position themselves, or how to avoid wasting months making basic mistakes.<br/><br/>Our job is to dramatically increase your chances by giving you the exact system, strategy, guidance, and support that most people simply do not have access to on their own.<br/><br/>And for members of the Elite Program, we continue working with you until you successfully secure work on Norwegian projects.<br/><br/>The goal is not just to sell information, but to genuinely help you break into the industry the right way.<br/><br/></p>"
+          }
+        },
+        "faq_NAgG7y": {
+          "type": "faq",
+          "settings": {
+            "question": "How safe is my personal information?",
+            "answer": "<p>🧰We never share your CV or email — it’s used only for certified partners and job leads you opt into.<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_8fNpMm",
+        "faq_tQytxx",
+        "faq_j4cLwr",
+        "faq_MNFyPM",
+        "faq_UDzhx8",
+        "faq_3VrwKi",
+        "faq_wagB3p",
+        "faq_MYYtUG",
+        "faq_DD4HhU",
+        "faq_aaGBQM",
+        "faq_KUaGWg",
+        "faq_4a7pJ6",
+        "faq_NAgG7y"
+      ],
+      "custom_css": [
+        "div:empty {display: flex;}"
+      ],
+      "name": "WO FAQ + CTA",
+      "settings": {
+        "title": "Frequently Asked Questions",
+        "bg_image": "shopify://shop_images/DSC09722-web.webp",
+        "fallback_bg_color": "#0d1b2a",
+        "overlay_color": "#041529",
+        "overlay_opacity": 85,
+        "item_bg_color": "#0e1e35",
+        "item_border_color": "#1e3050",
+        "accent_color": "#e8a020",
+        "title_color": "#ffffff",
+        "question_color": "#d0d8e8",
+        "answer_color": "#8a9ab5",
+        "show_btn": true,
+        "btn_label": "VIEW ALL FAQS",
+        "btn_url": "shopify://pages/faq-dev",
+        "btn_bg_color": "rgba(0,0,0,0)",
+        "btn_text_color": "#ffffff",
+        "btn_border_color": "#ffffff",
+        "title_size_desktop": 36,
+        "q_size_desktop": 14,
+        "a_size_desktop": 14,
+        "title_size_mobile": 28,
+        "q_size_mobile": 14,
+        "a_size_mobile": 13,
+        "pad_top_desktop": 80,
+        "pad_bot_desktop": 80,
+        "pad_top_mobile": 45,
+        "pad_bot_mobile": 45
+      }
+    },
+    "results_wave_Mfh4MR": {
+      "type": "results-wave",
+      "disabled": true,
+      "name": "Results Wave Section",
+      "settings": {
+        "outer_bg": "#111318",
+        "band_bg": "#f0c030",
+        "wave_height": 100,
+        "wave_amplitude": 22,
+        "wave_frequency": 2,
+        "wave_speed": 7000,
+        "band_pad_v": 80,
+        "band_pad_h": 60,
+        "band_min_height": 380,
+        "stat_gap": 36,
+        "eyebrow": "Results",
+        "eyebrow_color": "#c0392b",
+        "eyebrow_size": 13,
+        "title": "PROVEN RESULTS",
+        "title_color": "#0d0f14",
+        "title_size": 48,
+        "body": "Over 300 people have trusted us and are already working on offshore platforms today. Thanks to our guidance, they landed their first contracts faster, increased their earnings, and gained the freedom they always dreamed of.",
+        "body_color": "#1a1c22",
+        "body_size": 15,
+        "s1_pct": 94,
+        "s1_txt": "Noticed that an improved CV significantly increased responses from offshore companies.",
+        "s2_pct": 92,
+        "s2_txt": "Received an interview invitation within the first 6 weeks of using the package.",
+        "s3_pct": 95,
+        "s3_txt": "Confirmed that Telegram access and job offers shortened their path to the first contract.",
+        "ring_size": 90,
+        "ring_stroke": 6,
+        "ring_track": "#0000001f",
+        "ring_color": "#0d0f14",
+        "ring_num_color": "#0d0f14",
+        "ring_num_size": 22,
+        "stat_text_color": "#1a1c22",
+        "stat_text_size": 14
+      }
+    },
+    "premium_cta_6KxRj7": {
+      "type": "premium-cta",
+      "custom_css": [
+        "div:empty {display: flex;}"
+      ],
+      "name": "WO Premium CTA v2",
+      "settings": {
+        "section_bg_alt": "Background",
+        "section_overlay_color": "#fff",
+        "section_overlay_opacity": 60,
+        "section_bg_grad": true,
+        "eyebrow": "",
+        "title": "Your New Life\nStarts Offshore.",
+        "text": "Stop trading all your time for half the money. Join the elite who work less and earn significantly more offshore.",
+        "show_stats": true,
+        "stat1_num": "3",
+        "stat1_suffix": "x",
+        "stat1_label": "Avg Salary Increase",
+        "stat2_num": "500",
+        "stat2_suffix": "+",
+        "stat2_label": "Professionals Placed",
+        "stat3_num": "48",
+        "stat3_suffix": "hr",
+        "stat3_label": "Avg Match Time",
+        "bg_image": "shopify://shop_images/make_it_hdr_2K_202606061512.jpg",
+        "img_alt": "Work Offshore opportunity",
+        "overlay_color": "#fff",
+        "overlay_opacity": 5,
+        "show_live_badge": false,
+        "live_badge_text": "Live Positions",
+        "img_badge_title": "",
+        "img_badge_sub": "",
+        "btn_text": "Secure Your Career Package",
+        "btn_url": "",
+        "secondary_text": "Browse open positions",
+        "secondary_url": "",
+        "show_trust": false,
+        "trust1": "100% Secure",
+        "trust2": "Fast Setup",
+        "trust3": "500+ Placed",
+        "bg_color": "#fafafa",
+        "title_color": "#000000",
+        "text_color": "#8a8f9e",
+        "accent_color": "#f0b83e",
+        "btn_bg_color": "#f0b83e",
+        "btn_text_color": "#000000",
+        "btn_glow_color": "#f0b83e",
+        "title_size_desk": 58,
+        "text_size_desk": 17,
+        "label_size_desk": 11,
+        "title_size_mob": 38,
+        "text_size_mob": 15,
+        "col_gap": 64,
+        "section_radius": 0,
+        "inner_radius": 16,
+        "pad_top_desk": 100,
+        "pad_bot_desk": 100,
+        "pad_top_mob": 70,
+        "pad_bot_mob": 70
+      }
+    }
+  },
+  "order": [
+    "pagefly-home",
+    "hero_banner_v3_7pYPJY",
+    "hero_banner_7pzRQG",
+    "img_trust_RBGmWF",
+    "path_timeline_W8Vpaw",
+    "custom_video_section_qRxgbX",
+    "stat_row_xEezpz",
+    "value_wo_MnPaME",
+    "img_and_text_KM6xhX",
+    "guides_services_jaKapm",
+    "bento_masonry_chpgYm",
+    "custom_review_YCMciL",
+    "product_showcase_xckrDp",
+    "custom_comparison_section_F6jGMB",
+    "animated_image_gallery_8wjbAP",
+    "wo_custom_faq_LAFQeU",
+    "results_wave_Mfh4MR",
+    "premium_cta_6KxRj7"
+  ]
+}
